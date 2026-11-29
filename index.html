@@ -51,22 +51,32 @@
 <!-- =========================================================
      01. MAIN
      ========================================================= -->
-<section class="sec hero" id="main" data-bg="#437FB0" data-theme="dark" data-num="01" data-title="Main">
-  <!-- 텍스트 패널 -->
-  <div class="hero__panel">
-    <img src="assets/images/logo-funkita-white.png" alt="FUNKITA" class="hero__logo" />
-    <h1 class="hero__lettering"><img src="assets/images/slogan-lettering-white.png" alt="TOO BOLD TO BLEND IN." /></h1>
-    <a href="#background" class="scroll-cue" data-scroll-to aria-label="다음 섹션으로">Scroll <i></i></a>
+<section class="sec hero" id="main" data-bg="#F4EDE3" data-theme="light" data-num="01" data-title="Main">
+  <div class="hero__top">
+    <p class="hero__corner">FUNKITA<br>BRAND CAMPAIGN<br>ARCHIVE</p>
+    <nav class="hero__nav" aria-label="바로가기">
+      <a href="#background" data-scroll-to>Background</a>
+      <a href="#visual" data-scroll-to>Visual</a>
+      <a href="#social" data-scroll-to>Social</a>
+      <a href="#offline" data-scroll-to>Offline</a>
+    </nav>
+    <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
   </div>
 
-  <!-- 수영복 이미지 슬라이드 : 이미지 교체 시 src / --pos(초점 위치)만 수정 -->
-  <div class="hero__slides" data-slides>
-    <figure class="hero__slide is-active" style="--pos: 62% 40%"><img src="assets/images/photo-03.jpg" alt="스월 패턴 수영복을 입고 풀사이드에 누운 모델" /></figure>
-    <figure class="hero__slide" style="--pos: 30% 50%"><img src="assets/images/photo-04.jpg" alt="데이지 패턴 수영복을 입은 모델들" loading="lazy" /></figure>
-    <figure class="hero__slide" style="--pos: 50% 55%"><img src="assets/images/feed-09.jpg" alt="FUNKITA 수영복 플랫레이" loading="lazy" /></figure>
-    <figure class="hero__slide" style="--pos: 50% 40%"><img src="assets/images/photo-01.jpg" alt="스월 패턴 수영복을 입은 모델" loading="lazy" /></figure>
-    <div class="hero__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+  <!-- 큰 FUNKITA 글자 : 수영복 패턴으로 채움 (이미지는 pattern 의 href 만 바꾸면 됨) -->
+  <div class="hero__stage">
+    <svg class="hero__word" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="heroFill" patternUnits="userSpaceOnUse" width="1000" height="300">
+          <image href="assets/images/photo-03.jpg" x="0" y="-130" width="1000" height="566" preserveAspectRatio="xMidYMid slice" />
+        </pattern>
+      </defs>
+      <text x="0" y="282" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#heroFill)">FUNKITA</text>
+    </svg>
+    <h1 class="hero__lettering"><img src="assets/images/slogan-lettering-black.png" alt="TOO BOLD TO BLEND IN." /></h1>
   </div>
+
+  <p class="hero__band"><span>ORIGINALITY / INCLUSIVITY / PERFORMANCE</span></p>
 </section>
 
 <!-- =========================================================

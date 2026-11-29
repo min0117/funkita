@@ -253,7 +253,7 @@
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    body.classList.add("is-dark");
+    body.classList.add("at-top");
     return;
   }
 
@@ -326,7 +326,7 @@
   const setBg = (color, dark) => {
     body.classList.toggle("is-dark", !!dark);
   };
-  body.classList.add("is-dark", "at-top");
+  body.classList.add("at-top");
 
   $$("main > [data-bg]").forEach((el) => {
     const apply = () => setBg(el.dataset.bg, el.dataset.theme === "dark");
@@ -347,13 +347,15 @@
   });
 
   /* ==================================================================
-     01 MAIN : 수영복 이미지가 먼저 열리고, 레터링이 이어서 등장
+     01 MAIN : 큰 FUNKITA 글자가 열리고, 레터링이 이어서 등장
      ================================================================== */
   (() => {
     gsap.timeline({ delay: 0.1 })
-      .fromTo(".hero__slides", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power4.inOut" })
-      .from(".hero__panel > *", { y: 30, autoAlpha: 0, duration: 1, stagger: 0.12 }, 0.6)
-      .set(".hero__slides", { clearProps: "clipPath" });
+      .from(".hero__top > *", { y: -20, autoAlpha: 0, duration: 0.9, stagger: 0.08 })
+      .fromTo(".hero__word", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power4.inOut" }, 0.1)
+      .from(".hero__lettering", { scale: 0.85, rotate: -6, autoAlpha: 0, duration: 1, ease: "back.out(1.6)" }, 0.9)
+      .from(".hero__band", { yPercent: 120, autoAlpha: 0, duration: 0.8 }, 1.2)
+      .set(".hero__word", { clearProps: "clipPath" });
     html.classList.remove("js");
   })();
 
