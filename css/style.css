@@ -329,7 +329,7 @@ body.at-top .header__current { opacity: 0; }
    05 VISUAL DIRECTION
    ========================================================================== */
 .mood__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); align-items: start; }
-.gref__strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); align-items: end; }
+.gref__strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); align-items: start; }
 .g { border-radius: var(--radius); overflow: hidden; }
 .g img { width: 100%; height: auto; }
 .clogo__pin { min-height: 100vh; display: flex; align-items: center; }
@@ -341,8 +341,8 @@ body.at-top .header__current { opacity: 0; }
 .mood__col:nth-child(2) { margin-top: 12vh; }
 .mood__col:nth-child(3) { margin-top: 4vh; padding: 0 6%; }
 .mood__col:nth-child(4) { margin-top: 18vh; }
-.mood__col:nth-child(1) .m:nth-child(3n+2) { width: 78%; margin-left: auto; }
-.mood__col:nth-child(4) .m:nth-child(3n+1) { width: 84%; }
+.mood__col:nth-child(1) .m:nth-child(even) { width: 78%; margin-left: auto; }
+.mood__col:nth-child(4) .m:nth-child(odd) { width: 84%; }
 .m { border-radius: var(--radius); overflow: hidden; }
 .m img { width: 100%; height: auto; transition: transform .9s var(--ease); }
 .m:hover img { transform: scale(1.03); }
