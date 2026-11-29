@@ -77,8 +77,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .line__in { display: block; }
 
 /* 첫 화면 깜빡임 방지 (GSAP 로드 후 해제) */
-.js .hero__top > *, .js .hero__lettering, .js .hero__hint { visibility: hidden; }
-
+.js .hero__top > *, .js .hero__lettering, .js 
 /* ---------- Sections ---------- */
 .sec { position: relative; padding: var(--sec) 0; background: var(--bg, transparent); }
 .sec[data-theme="dark"] { color: var(--ivory); }
@@ -175,17 +174,10 @@ body.at-top .header__logo { opacity: 0; pointer-events: none; }
 .hero__nav a { position: relative; }
 .hero__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .hero__nav a:hover::after { transform: scaleX(1); }
-.hero__stage { position: absolute; inset: calc(var(--header) + 8px) 0 52px; display: grid; place-items: center; pointer-events: none; }
-.hero__lettering { position: relative; z-index: 1; margin: 0; height: 100%; aspect-ratio: 1200 / 1030; max-width: calc(100vw - var(--g)); display: grid; place-items: center; pointer-events: auto; cursor: pointer; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+.hero__stage { position: absolute; inset: calc(var(--header) + 8px) 0 28px; display: grid; place-items: center; pointer-events: none; }
+.hero__lettering { position: relative; z-index: 1; margin: 0; height: 100%; aspect-ratio: 1200 / 1030; max-width: calc(100vw - var(--g)); display: grid; place-items: center; pointer-events: auto; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
 .hero__lettering svg { width: 100%; height: 100%; overflow: visible; transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 18px 30px rgba(51,58,64,.12)); }
-.hero__pic { opacity: 0; transition: opacity .9s var(--ease); }
-.hero__pic.is-on { opacity: 1; }
 .hero__top { position: relative; z-index: 2; }
-.hero__hint { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); font-family: var(--en); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color .3s; }
-.hero__hint:hover { color: var(--charcoal); }
-.hero__hint-num { color: var(--charcoal); }
-.hero.is-popping .hero__lettering svg { animation: heroPop .5s var(--ease); }
-@keyframes heroPop { 40% { scale: 1.04; } }
 body.at-top .header__current { opacity: 0; }
 
 .scroll-cue { position: absolute; left: 50%; transform: translateX(-50%); bottom: 28px; font-size: 12px; }
