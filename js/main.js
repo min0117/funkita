@@ -183,23 +183,46 @@
     }, { threshold: 0.5 }).observe(p);
   });
 
-  // 메인 수영복 이미지 슬라이드
+  // 메인 레터링 : 사진 전환(클릭·자동) + 마우스 기울기·패럴랙스
   (() => {
-    const wrap = $("[data-slides]");
-    if (!wrap) return;
-    const slides = $$(".hero__slide", wrap);
-    const dots = $$(".hero__dots i", wrap);
+    const hero = $(".hero");
+    const box = $("[data-hero-swap]");
+    if (!hero || !box) return;
+    const svg = $("svg", box);
+    const pics = $$(".hero__pic", box);
+    const pics_g = $(".hero__pics", box);
+    const num = $(".hero__hint-num");
     let idx = 0, timer = null;
-    const go = (n) => {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    const show = (n) => {
+      idx = (n + pics.length) % pics.length;
+      pics.forEach((p, i) => p.classList.toggle("is-on", i === idx));
+      if (num) num.textContent = String(idx + 1).padStart(2, "0");
+      hero.classList.remove("is-popping"); void hero.offsetWidth; hero.classList.add("is-popping");
     };
-    const start = () => { if (!timer && !reduceMotion) timer = setInterval(() => go(idx + 1), 4500); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()), { threshold: 0.2 }).observe(wrap);
-    // 다음 이미지 미리 불러오기
-    slides.forEach((s) => { const img = $("img", s); img.loading = "eager"; });
+    const auto = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => show(idx + 1), 5000); };
+    const next = () => { show(idx + 1); auto(); };
+    box.addEventListener("click", next);
+    $("[data-hero-next]")?.addEventListener("click", next);
+    new IntersectionObserver(([en]) => (en.isIntersecting ? auto() : clearInterval(timer)), { threshold: 0.3 }).observe(hero);
+
+    if (reduceMotion) return;
+    // 마우스 위치에 따라 레터링이 살짝 기울고, 안쪽 사진은 반대로 움직임
+    let tx = 0, ty = 0, x = 0, y = 0, raf = null;
+    const loop = () => {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      svg.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translate3d(${x * 14}px, ${y * 10}px, 0)`;
+      pics_g.setAttribute("transform", `translate(${-x * 70} ${-y * 70})`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(loop) : null;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width * 2 - 1;
+      ty = (e.clientY - r.top) / r.height * 2 - 1;
+      kick();
+    });
+    hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
   })();
 
   // 굿즈 돋보기
@@ -352,7 +375,10 @@
   (() => {
     gsap.timeline({ delay: 0.1 })
       .from(".hero__top > *", { y: -20, autoAlpha: 0, duration: 0.9, stagger: 0.08 })
-      .from(".hero__lettering", { scale: 0.88, rotate: -5, autoAlpha: 0, duration: 1.2, ease: "back.out(1.5)" }, 0.3);
+      .from(".hero__lettering", { scale: 0.88, rotate: -5, autoAlpha: 0, duration: 1.2, ease: "back.out(1.5)" }, 0.3)
+      .from(".hero__hint", { y: 12, autoAlpha: 0, duration: 0.6 }, 1.1);
+    // 스크롤하면 레터링이 커지며 사라짐
+    gsap.to(".hero__stage", { scale: 1.18, autoAlpha: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     html.classList.remove("js");
   })();
 

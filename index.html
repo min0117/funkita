@@ -63,19 +63,28 @@
     <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
   </div>
 
-  <!-- TOO BOLD TO BLEND IN. 레터링 모양으로 사진이 보임 (사진은 아래 두 번째 image 의 href 만 바꾸면 됨) -->
+  <!-- TOO BOLD TO BLEND IN. 레터링 모양으로 사진이 보임
+       · 사진 교체/추가 : 아래 hero__pic 의 href (첫 번째가 처음 보이는 사진)
+       · 마우스 이동 → 기울기 + 사진 패럴랙스 / 클릭·탭 → 다음 사진 / 자동 전환 -->
   <div class="hero__stage">
-    <h1 class="hero__lettering">
+    <h1 class="hero__lettering" data-hero-swap>
       <svg viewBox="0 0 1200 1030" role="img" aria-label="TOO BOLD TO BLEND IN.">
         <defs>
           <mask id="heroMask" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1030">
             <image href="assets/images/slogan-lettering-black.png" x="0" y="0" width="1200" height="1030" />
           </mask>
         </defs>
-        <image href="assets/images/mood-03.jpg" x="0" y="0" width="1200" height="1030" preserveAspectRatio="xMidYMid slice" mask="url(#heroMask)" />
+        <g mask="url(#heroMask)">
+          <g class="hero__pics">
+            <image class="hero__pic is-on" href="assets/images/mood-03.jpg" x="-80" y="-80" width="1360" height="1190" preserveAspectRatio="xMidYMid slice" />
+            <image class="hero__pic" href="assets/images/kv-sunglasses.jpg" x="-80" y="-80" width="1360" height="1190" preserveAspectRatio="xMidYMid slice" />
+            <image class="hero__pic" href="assets/images/feed-03.jpg" x="-80" y="-80" width="1360" height="1190" preserveAspectRatio="xMidYMid slice" />
+          </g>
+        </g>
       </svg>
     </h1>
   </div>
+  <button class="hero__hint" type="button" data-hero-next><span class="hero__hint-num">01</span> / 03 &nbsp;Click to swap</button>
 </section>
 
 <!-- =========================================================
