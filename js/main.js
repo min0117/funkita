@@ -262,7 +262,7 @@
      모션 원칙 : 짧은 거리(24–40px) · 부드러운 ease(power2/3.out) · 한 번만 재생
      ------------------------------------------------------------------ */
   gsap.registerPlugin(ScrollTrigger);
-  html.classList.add("has-gsap", "js-bg");
+  html.classList.add("has-gsap");
   gsap.defaults({ ease: "power3.out", duration: 1 });
 
   if (window.Lenis) {
@@ -324,10 +324,8 @@
      GLOBAL : 배경 컬러 전환(첫 화면·슬로건·엔딩) / 헤더 / 진행률
      ================================================================== */
   const setBg = (color, dark) => {
-    gsap.to(body, { backgroundColor: color, duration: 0.8, ease: "power2.out", overwrite: "auto" });
     body.classList.toggle("is-dark", !!dark);
   };
-  gsap.set(body, { backgroundColor: "#437FB0" });
   body.classList.add("is-dark", "at-top");
 
   $$("main > [data-bg]").forEach((el) => {
@@ -423,7 +421,6 @@
      ================================================================== */
   gsap.set(".m", { autoAlpha: 0, y: 30 });
   ScrollTrigger.batch(".m", { start: "top 92%", onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, overwrite: "auto" }) });
-  stagger(".g", ".gref__strip", { y: 40, stagger: 0.08 });
   stagger("[data-vrow]", ".vlist", { y: 24, stagger: 0.08 });
 
   // 캠페인 로고 : 기존 로고 → 슬로건 레터링 크로스페이드
