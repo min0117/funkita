@@ -63,20 +63,19 @@
     <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
   </div>
 
-  <!-- 큰 FUNKITA 글자 : 수영복 패턴으로 채움 (이미지는 pattern 의 href 만 바꾸면 됨) -->
+  <!-- TOO BOLD TO BLEND IN. 레터링 모양으로 사진이 보임 (사진은 아래 두 번째 image 의 href 만 바꾸면 됨) -->
   <div class="hero__stage">
-    <svg class="hero__word" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <pattern id="heroFill" patternUnits="userSpaceOnUse" width="1000" height="300">
-          <image href="assets/images/photo-03.jpg" x="0" y="-130" width="1000" height="566" preserveAspectRatio="xMidYMid slice" />
-        </pattern>
-      </defs>
-      <text x="0" y="282" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#heroFill)">FUNKITA</text>
-    </svg>
-    <h1 class="hero__lettering"><img src="assets/images/slogan-lettering-black.png" alt="TOO BOLD TO BLEND IN." /></h1>
+    <h1 class="hero__lettering">
+      <svg viewBox="0 0 1200 1030" role="img" aria-label="TOO BOLD TO BLEND IN.">
+        <defs>
+          <mask id="heroMask" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1030">
+            <image href="assets/images/slogan-lettering-black.png" x="0" y="0" width="1200" height="1030" />
+          </mask>
+        </defs>
+        <image href="assets/images/photo-03.jpg" x="0" y="0" width="1200" height="1030" preserveAspectRatio="xMidYMid slice" mask="url(#heroMask)" />
+      </svg>
+    </h1>
   </div>
-
-  <p class="hero__band"><span>ORIGINALITY / INCLUSIVITY / PERFORMANCE</span></p>
 </section>
 
 <!-- =========================================================

@@ -347,15 +347,12 @@
   });
 
   /* ==================================================================
-     01 MAIN : 큰 FUNKITA 글자가 열리고, 레터링이 이어서 등장
+     01 MAIN : 사진이 비치는 레터링 등장
      ================================================================== */
   (() => {
     gsap.timeline({ delay: 0.1 })
       .from(".hero__top > *", { y: -20, autoAlpha: 0, duration: 0.9, stagger: 0.08 })
-      .fromTo(".hero__word", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "power4.inOut" }, 0.1)
-      .from(".hero__lettering", { scale: 0.85, rotate: -6, autoAlpha: 0, duration: 1, ease: "back.out(1.6)" }, 0.9)
-      .from(".hero__band", { yPercent: 120, autoAlpha: 0, duration: 0.8 }, 1.2)
-      .set(".hero__word", { clearProps: "clipPath" });
+      .from(".hero__lettering", { scale: 0.88, rotate: -5, autoAlpha: 0, duration: 1.2, ease: "back.out(1.5)" }, 0.3);
     html.classList.remove("js");
   })();
 
