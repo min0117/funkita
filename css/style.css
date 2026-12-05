@@ -479,12 +479,17 @@ html.js .feed__grid.is-in img { clip-path: inset(0 0 0 0); }
 /* ==========================================================================
    10 OFFLINE
    ========================================================================== */
-.expand { --p: 1; height: 280vh; }
-.expand__sticky { --q: clamp(0, calc(var(--p) * 1.6), 1); position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.expand__media { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--q)) * 26%) calc((1 - var(--q)) * 32%)); }
-.expand__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.24 - var(--q) * .24)); }
-.expand__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(20,24,28,.55)); opacity: var(--q); pointer-events: none; }
-.expand__caption { --k: clamp(0, calc(var(--p) * 3 - 1.6), 1); position: absolute; left: var(--g); bottom: 6vh; z-index: 2; color: #fff; display: grid; gap: 10px; max-width: 760px; opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 30px)); }
+/* 팝업 스토어 : 화면에 들어오면 빠르게 펼쳐짐 */
+.expand { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+html.js .expand[data-reveal="pop"] { opacity: 1; transform: none; }
+.expand__sticky { position: absolute; inset: 0; }
+.expand__media { position: absolute; inset: 0; clip-path: inset(0); transition: clip-path .75s cubic-bezier(.65,0,.2,1); }
+.expand__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.expand__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(20,24,28,.55)); pointer-events: none; }
+html.js .expand:not(.is-in) .expand__media { clip-path: inset(22% 30%); }
+html.js .expand:not(.is-in) .expand__media img { transform: scale(1.2); }
+.expand__caption { position: absolute; left: var(--g); bottom: 6vh; z-index: 2; color: #fff; display: grid; gap: 10px; max-width: 760px; transition: opacity .5s .45s, transform .6s var(--ease) .45s; }
+html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY(24px); }
 .expand__caption .label, .expand__caption .label b, .expand__caption .label b::after { color: #fff; }
 .expand__caption h3 { font-weight: 700; font-size: clamp(28px, 3.4vw, 64px); line-height: 1.2; }
 .expand__caption p:last-child { font-size: 15px; opacity: .85; }
