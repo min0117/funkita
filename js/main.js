@@ -186,7 +186,7 @@
   const setCurrent = (sec) => {
     curNum.textContent = sec.dataset.num;
     curName.textContent = sec.dataset.title;
-    const id = sec.id === "slogan" ? "strategy" : sec.id;
+    const id = sec.id === "slogan" ? "planning" : sec.id;
     menuLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + id));
   };
   if ("IntersectionObserver" in window) {
