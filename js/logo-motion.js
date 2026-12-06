@@ -79,6 +79,32 @@
     const burstBox = document.createElement("div");
     burstBox.className = "lm__burst";
     root.insertBefore(burstBox, stage);
+    /* 파도 — 로고 아래에서 일렁이는 두 겹의 물결 (수영복 브랜드다운 바다 · 수영장) */
+    const sea = document.createElement("div");
+    sea.className = "lm__sea";
+    sea.innerHTML = '<i class="lm__wave lm__wave--back"></i><i class="lm__wave lm__wave--front"></i>';
+    root.insertBefore(sea, stage);
+    const swell = (amp = 1.5, dur = 1100) => sea.animate([
+      { transform: "scaleY(1)" }, { transform: `scaleY(${amp})`, offset: .3 }, { transform: `scaleY(${1 - (amp - 1) * .25})`, offset: .62 }, { transform: "scaleY(1)" },
+    ], { duration: dur, easing: "cubic-bezier(.3,.7,.4,1)" });
+    /* 물방울 — 파도에서 튀어오름 */
+    const splash = (n = 6) => {
+      const r = root.getBoundingClientRect();
+      for (let k = 0; k < n; k++) {
+        const el = document.createElement("i");
+        el.className = "lm__drop";
+        el.style.left = (12 + Math.random() * 76) + "%";
+        el.style.setProperty("--c", k % 3 ? "#FFFFFF" : "#BFE3EC");
+        sea.appendChild(el);
+        const h = r.height * (.12 + Math.random() * .2), dx = (Math.random() - .5) * r.width * .08;
+        const sc = .5 + Math.random() * .9;
+        el.animate([
+          { transform: `translate(0,0) scale(${sc})`, opacity: 1 },
+          { transform: `translate(${dx * .6}px, ${-h}px) scale(${sc})`, opacity: 1, offset: .45, easing: "cubic-bezier(.5,0,1,1)" },
+          { transform: `translate(${dx}px, 0) scale(${sc * .6})`, opacity: 0 },
+        ], { duration: 900 + Math.random() * 400, delay: k * 50, easing: "cubic-bezier(0,.6,.4,1)" }).onfinish = () => el.remove();
+      }
+    };
     /* 별만 — 포인트 컬러로 몇 개만, 크기는 작게 · 크게 섞어서 */
     const COLORS = ["#E8BC50", "#E58CA4", "#FFFFFF", "#64B2C4", "#F4EDE3", "#F2A07B"];
     const burst = (n = 6) => {
@@ -112,8 +138,9 @@
         const [delay, kind] = PLAN[p.dataset.part] || [0, "pop"];
         anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       });
+      anims.push(sea.animate([{ translate: "0 100%" }, { translate: "0 0" }], { duration: 1100, delay: 60, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
-      setTimeout(() => burst(7), last - 200);
+      setTimeout(() => { burst(6); swell(1.7, 1300); splash(8); }, last - 200);
       clearTimeout(loopT);
       loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
     };
@@ -133,7 +160,9 @@
       ticks.forEach((t, i) => t.animate([
         { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
       ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
-      burst(4);
+      burst(3);
+      swell(1.35, 1000);
+      splash(4);
       if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
       clearTimeout(loopT);
       loopT = setTimeout(() => { if (inView && !document.hidden) boing(); else loopT = setTimeout(boing, 1500); }, 3800);

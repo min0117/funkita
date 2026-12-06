@@ -536,6 +536,14 @@ html.js .palette.is-in .swatch { clip-path: inset(0 0 0 0); }
 .roll__c::after { top: 100%; }
 a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before, button:hover .roll__c::after { transform: translateY(-100%); }
 
+/* 로고 모션 — 파도 */
+.lm__sea { position: absolute; left: 0; right: 0; bottom: 0; height: 17%; z-index: 1; pointer-events: none; transform-origin: 50% 100%; translate: 0 100%; }
+.lm__wave { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background-repeat: repeat-x; background-size: 240px 100%; }
+.lm__wave--back { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2260%22%20viewBox%3D%220%200%20240%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%20V60%20H0%20Z%22%20fill%3D%22%236E9FCB%22/%3E%3C/svg%3E"); bottom: 18%; animation: lmWave 9s linear infinite reverse; }
+.lm__wave--front { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2260%22%20viewBox%3D%220%200%20240%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%20V60%20H0%20Z%22%20fill%3D%22%2364B2C4%22/%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22/%3E%3C/svg%3E"); animation: lmWave 6s linear infinite; }
+@keyframes lmWave { to { background-position-x: 240px; } }
+.lm__drop { position: absolute; bottom: 60%; width: clamp(8px, .9vw, 14px); aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+
 /* 로고 모션 — 별 버스트 (색은 --c) */
 .lm__star { position: absolute; left: 0; top: 0; width: clamp(30px, 3.4vw, 60px); aspect-ratio: 1; opacity: 0; background: var(--c); -webkit-mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; }
 .lm__f { overflow: visible; }
