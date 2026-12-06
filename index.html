@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F2EEE7" />
   <link rel="icon" href="assets/images/slogan-lettering-black.png" />
   <link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261206u" />
+  <link rel="stylesheet" href="css/style.css?v=20261207b" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -36,20 +36,18 @@
 <main>
 
 <!-- =====================================================================
-     MAIN
-     ===================================================================== -->
-<!-- =====================================================================
-     MAIN — BREAK THE PATTERN (js/hero.js)
-     · 인트로 : 채도 낮은 같은 패턴 격자 → 화려한 패턴 하나가 배열을 벗어남
-               → 주변 타일이 밀려나며 흩어짐 → 화보가 화면 위로 펼쳐지고 → 캠페인 로고 등장
-     · 스크롤 : 타이틀은 위로 빠르게, 워드마크는 옆으로 느리게, 화보는 마스크가 열리며 전체 화면 → 다음 섹션
-     · 화보 교체 : .hero__shot img / 패턴 타일 이미지 : hero.js 의 BASE · POPS
+     MAIN — THE ODD ONE OUT (js/hero.js)
+     · 인트로 : 똑같은 무채색 패턴 레인이 줄지어 섬 → 단 하나의 레인이 색을 되찾고 줄을 이탈
+               → 나머지 레인은 아래로 빠지고, 이탈한 패턴이 줌아웃되며 그 패턴을 입은 화보로 펼쳐짐
+               → 캠페인 레터링이 화면 밖에서 조각조각 날아 들어옴
+     · 스크롤 : 레터링 조각이 각자 다른 방향 · 속도로 화면 경계를 넘어 흩어짐
+               → 화보가 전체 화면으로 확장 → 블루 레인이 차오르며 다음 섹션(캠페인 로고)으로 이어짐
+     · 모바일 : 포스터 한 장으로 고정 (스크롤 연출 없음)
      ===================================================================== -->
 <section class="room hero" id="main" data-num="00" data-title="Main">
   <div class="hero__sticky">
-    <div class="hero__band" aria-hidden="true"><img src="assets/images/logo-funkita-white.png" alt="" class="hero__wordmark" /></div>
-    <div class="hero__tiles" aria-hidden="true"></div>
-    <div class="hero__shot"><img src="assets/images/photo-01.jpg" alt="FUNKITA 캠페인 화보 — 웨이브 패턴 수영복" /></div>
+    <div class="hero__lanes" aria-hidden="true"></div>
+    <div class="hero__shot"><img src="assets/images/photo-01.jpg" alt="FUNKITA 캠페인 화보 — 웨이브 패턴 수영복" /><p class="hero__shotcap"><b>01</b>The odd one out</p></div>
     <h1 class="hero__title" aria-label="TOO BOLD TO BLEND IN.">
       <span class="hl" aria-hidden="true">
         <span class="hp" data-part="too" style="left:2.417%;top:7.184%;width:78.417%"><img src="assets/images/logo-parts/black-too.png" alt="" /></span>
@@ -67,14 +65,11 @@
       </span>
     </h1>
     <div class="hero__ui">
-      <p class="hk hk--tl">FUNKITA<br />Brand Campaign — 2026</p>
-      <p class="hk hk--tr"><b>00</b>&nbsp;/&nbsp;03</p>
+      <p class="hk hk--tl">FUNKITA — Brand Campaign 2026<br /><span>Experience Design · Park Minseo</span></p>
       <p class="hero__msg">평범함에 섞이기엔<br />너무 대담하니까.</p>
-      <p class="hk hk--cap"><b>01</b>&nbsp;Break the pattern</p>
-      <p class="hk hk--credit">Experience Design<br />Park Minseo</p>
       <div class="hero__scroll"><span>Scroll</span><i></i></div>
     </div>
-    <div class="hero__ink" aria-hidden="true"></div>
+    <div class="hero__next" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -172,21 +167,24 @@
     </div>
   </div>
 
-  <!-- 5.3 Color System -->
-  <div class="colors">
-    <header class="section-head section-head--split wrap">
-      <p class="label"><b>2.2</b>Color System · 컬러 시스템</p>
-      <p class="body section-head__desc">수영장을 연상시키는 부드러운 블루를 메인으로, 코랄·핑크·옐로를 포인트 컬러로 활용해 FUNKITA만의 유쾌하고 레트로한 분위기를 강조한다.</p>
-    </header>
-    <div class="palette" data-reveal>
-      <button class="swatch" style="--c:#437FB0" data-hex="#437FB0"><b>#437FB0</b><span>Main</span></button>
-      <button class="swatch" style="--c:#64B2C4" data-hex="#64B2C4"><b>#64B2C4</b><span>Main</span></button>
-      <button class="swatch" style="--c:#E58CA4" data-hex="#E58CA4"><b>#E58CA4</b><span>Point</span></button>
-      <button class="swatch swatch--light" style="--c:#F4EDE3" data-hex="#F4EDE3"><b>#F4EDE3</b><span>Neutral</span></button>
-      <button class="swatch" style="--c:#E8BC50" data-hex="#E8BC50"><b>#E8BC50</b><span>Point</span></button>
-      <button class="swatch swatch--dark" style="--c:#333A40" data-hex="#333A40"><b>#333A40</b><span>Charcoal</span></button>
+  <!-- 2.2 Color System : 컬러 → 그 컬러가 나온 수영복 패턴 → 민트 갤러리 벽으로 전환 (main.js : .colors) -->
+  <div class="colors" data-progress="sticky">
+    <div class="colors__sticky">
+      <div class="palette">
+        <button class="swatch" style="--c:#437FB0" data-hex="#437FB0"><i class="swatch__pat" style="background-image:url(assets/images/photo-05.jpg);background-position:9% 100%;background-size:auto 230%"></i><span class="swatch__lab"><b>#437FB0</b><span>Main · Daisy</span></span></button>
+        <button class="swatch" style="--c:#64B2C4" data-hex="#64B2C4"><i class="swatch__pat" style="background-image:url(assets/images/feed-01.jpg);background-position:30% 0%;background-size:auto 330%"></i><span class="swatch__lab"><b>#64B2C4</b><span>Main · Pool</span></span></button>
+        <button class="swatch" style="--c:#E58CA4" data-hex="#E58CA4"><i class="swatch__pat" style="background-image:url(assets/images/photo-01.jpg);background-position:44% 100%;background-size:auto 230%"></i><span class="swatch__lab"><b>#E58CA4</b><span>Point · Wave</span></span></button>
+        <button class="swatch swatch--light" style="--c:#F4EDE3" data-hex="#F4EDE3"><i class="swatch__pat" style="background-image:url(assets/images/kv-sunglasses.jpg);background-position:60% 70%;background-size:auto 150%"></i><span class="swatch__lab"><b>#F4EDE3</b><span>Neutral · Sand</span></span></button>
+        <button class="swatch" style="--c:#E8BC50" data-hex="#E8BC50"><i class="swatch__pat" style="background-image:url(assets/images/poster-02.jpg);background-position:50% 74%;background-size:auto 230%"></i><span class="swatch__lab"><b>#E8BC50</b><span>Point · Tie-dye</span></span></button>
+        <button class="swatch swatch--dark" style="--c:#333A40" data-hex="#333A40"><i class="swatch__pat" style="background-image:url(assets/images/feed-09.jpg);background-position:56% 58%;background-size:auto 300%"></i><span class="swatch__lab"><b>#333A40</b><span>Charcoal · Pixel</span></span></button>
+      </div>
+      <header class="colors__head">
+        <p class="label"><b>2.2</b>Color System · 컬러 시스템</p>
+        <p class="body">수영장을 연상시키는 부드러운 블루를 메인으로, 코랄·핑크·옐로를 포인트 컬러로 활용해 FUNKITA만의 유쾌하고 레트로한 분위기를 강조한다.</p>
+        <p class="colors__step"><span class="is-on">Color</span><span>Pattern</span></p>
+      </header>
+      <p class="colors__hint">컬러칩을 클릭하면 HEX 코드가 복사됩니다.</p>
     </div>
-    <p class="hint wrap">컬러칩을 클릭하면 HEX 코드가 복사됩니다.</p>
   </div>
 
 </section>
@@ -195,19 +193,20 @@
      07 CONTENTS & MOCKUPS
      ===================================================================== -->
 <section class="room" id="contents" data-num="03" data-title="Contents &amp; Mockups">
-  <!-- 7.1 Posters -->
-  <div class="posters" data-progress="sticky">
-    <div class="posters__sticky">
-      <div class="posters__head">
-        <p class="label"><b>3.1</b>Campaign Poster · 캠페인 포스터</p>
-        <p class="body">화려한 패턴 수영복을 착용한 다양한 모델의 역동적이고 유쾌한 모습을 담는다. 로우 앵글과 과감한 포즈로 개성을 강조한다.</p>
+  <!-- 3.1 Posters : 민트 갤러리 벽 — 세로 스크롤 → 가로로 걸린 대형 포스터 (모바일은 스와이프) -->
+  <div class="posters hscroll" data-hscroll>
+    <div class="hscroll__sticky">
+      <div class="hscroll__track">
+        <div class="posters__intro">
+          <p class="label"><b>3.1</b>Campaign Poster · 캠페인 포스터</p>
+          <p class="posters__count"><span>03</span>Posters</p>
+          <p class="body">화려한 패턴 수영복을 착용한 다양한 모델의 역동적이고 유쾌한 모습을 담는다. 로우 앵글과 과감한 포즈로 개성을 강조한다.</p>
+        </div>
+        <figure class="pst pst--1"><div class="pst__frame"><img src="assets/images/poster-01.jpg" alt="캠페인 포스터 1 — 드럼" data-zoom /></div><figcaption><b>No. 01</b>Drum<span>캠페인 포스터 1 — 드럼</span></figcaption></figure>
+        <figure class="pst pst--2"><div class="pst__frame"><img src="assets/images/poster-02.jpg" alt="캠페인 포스터 2 — 걸려 있는 수영복" data-zoom /></div><figcaption><b>No. 02</b>Hanging Suit<span>캠페인 포스터 2 — 걸려 있는 수영복</span></figcaption></figure>
+        <figure class="pst pst--3"><div class="pst__frame"><img src="assets/images/poster-03.jpg" alt="캠페인 포스터 3 — 비치볼" data-zoom /></div><figcaption><b>No. 03</b>Beach Ball<span>캠페인 포스터 3 — 비치볼</span></figcaption></figure>
+        <p class="posters__end">TOO BOLD<br />TO BLEND IN.</p>
       </div>
-      <div class="posters__stage">
-        <figure class="pst pst--1"><img src="assets/images/poster-01.jpg" alt="캠페인 포스터 1 — 드럼" data-zoom /></figure>
-        <figure class="pst pst--3"><img src="assets/images/poster-03.jpg" alt="캠페인 포스터 3 — 비치볼" data-zoom /></figure>
-        <figure class="pst pst--2"><img src="assets/images/poster-02.jpg" alt="캠페인 포스터 2 — 걸려 있는 수영복" data-zoom /></figure>
-      </div>
-      <p class="posters__count"><span>03</span> Posters</p>
     </div>
   </div>
 
@@ -254,6 +253,7 @@
   </div>
 
   <!-- 7.4 Instagram Story -->
+  <div class="stories-room">
   <div class="stories wrap">
     <header class="stories__head">
       <p class="label"><b>3.4</b>Instagram Story · 스토리 3장 (영상)</p>
@@ -286,6 +286,8 @@
         </div>
       </div>
     </div>
+  </div>
+
   </div>
 
   <!-- 7.5 Web & App : 스크롤하면 브라우저 · 폰 안의 페이지가 함께 스크롤됨 -->
@@ -416,8 +418,8 @@
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=20261206n"></script>
-<script src="js/logo-motion.js?v=20261206u"></script>
-<script src="js/hero.js?v=20261206u"></script>
+<script src="js/main.js?v=20261207b"></script>
+<script src="js/logo-motion.js?v=20261207b"></script>
+<script src="js/hero.js?v=20261207b"></script>
 </body>
 </html>

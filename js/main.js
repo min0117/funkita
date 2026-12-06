@@ -100,6 +100,7 @@
   const hscrolls = $$("[data-hscroll]").map((el) => ({ el, track: $(".hscroll__track", el), dist: 0 }));
   const progressBar = $(".progress__bar");
   const clogoSteps = $$(".clogo__steps li");
+  const colorSteps = $$(".colors__step span");
   let vh = window.innerHeight;
 
   function measure() {
@@ -136,6 +137,10 @@
         const on = clamp((p - 0.22) * 2.2) > 0.5 ? 1 : 0;
         clogoSteps.forEach((li, i) => li.classList.toggle("is-on", i === on));
       }
+      if (el.classList.contains("colors")) {
+        const on = p > 0.3 ? 1 : 0;
+        colorSteps.forEach((sp, i) => sp.classList.toggle("is-on", i === on));
+      }
     });
 
     scrub.forEach(({ el, words }) => {
@@ -170,7 +175,7 @@
   window.addEventListener("load", () => { measure(); update(); });
 
   if (reduce) {
-    progressEls.forEach((el) => el.style.setProperty("--p", el.dataset.progress === "exit" ? 0 : 1));
+    progressEls.forEach((el) => el.style.setProperty("--p", el.dataset.progress === "exit" ? 0 : el.classList.contains("colors") ? 0.5 : 1));
     clogoSteps.forEach((li, i) => li.classList.toggle("is-on", i === 1));
     scrub.forEach(({ words }) => words.forEach((w) => w.classList.add("on")));
   }
@@ -230,32 +235,6 @@
         n.replaceWith(frag);
       });
     });
-  })();
-
-  /* ------------------------------------------------------------------
-     5. 첫 화면 레터링 — 마우스 기울기 + 사진 패럴랙스
-     ------------------------------------------------------------------ */
-  (() => {
-    const hero = $(".hero");
-    const svg = $(".hero__lettering svg");
-    const pics = $(".hero__pics");
-    if (!hero || !svg || reduce) return;
-    let tx = 0, ty = 0, x = 0, y = 0, raf = null;
-    const loop = () => {
-      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      svg.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translate3d(${x * 14}px, ${y * 10}px, 0)`;
-      pics.setAttribute("transform", `translate(${-x * 34} ${-y * 34})`);
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(loop) : null;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = hero.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width * 2 - 1;
-      ty = (e.clientY - r.top) / r.height * 2 - 1;
-      kick();
-    });
-    hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); });
   })();
 
   /* ------------------------------------------------------------------
