@@ -392,6 +392,8 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .pkgs .pkg:nth-child(3) { grid-column: 2 / 7; }
 .pkgs .pkg:nth-child(4) { grid-column: 7 / 13; margin-top: 10vh; }
 .pkgs .pkg:nth-child(5) { grid-column: 4 / 10; margin-top: 4vh; }
+.pkgs .pkg:nth-child(6) { grid-column: 1 / 7; margin-top: 6vh; }
+.pkgs .pkg:nth-child(7) { grid-column: 7 / 13; margin-top: 16vh; }
 
 @media (max-width: 1100px) {
   .symbol { grid-template-columns: 1fr; }
