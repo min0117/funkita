@@ -850,6 +850,18 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   .shot--wide .shot__in { height: 34vh; }
 }
 
+
+/* 챕터 · 섹션 제목 : 작고 흐리게 (결과물이 주인공) */
+.chap { padding-top: clamp(90px, 9vw, 170px); padding-bottom: clamp(36px, 4vw, 80px); }
+.chap__title, .chap__title--long { font-size: clamp(30px, 3.8vw, 72px); line-height: .92; letter-spacing: -.02em; color: rgba(28,32,36,.2); }
+.display, .display--md { font-size: clamp(24px, 2.4vw, 46px); line-height: .95; letter-spacing: -.01em; color: rgba(28,32,36,.2); }
+.chap__meta, .label { opacity: .6; }
+.chap__meta { margin-bottom: clamp(16px, 2vw, 32px); }
+.booth__tags li, .event figcaption { font-size: clamp(16px, 1.5vw, 26px); }
+@media (max-width: 760px) {
+  .chap__title, .chap__title--long { font-size: 9vw; }
+}
+
 /* 움직임 줄이기 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
