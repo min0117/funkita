@@ -631,10 +631,17 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .lm__wash { position: absolute; inset: 0; z-index: 3; background: linear-gradient(100deg, transparent 20%, var(--pink) 20% 46%, var(--paper) 46% 60%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
 .lm__stage { position: absolute; z-index: 2; left: 50%; top: 45%; height: 78%; aspect-ratio: 1200 / 1030; margin: 0; translate: -50% -50%; transform-style: preserve-3d; will-change: transform; }
 .lm__f { position: absolute; display: block; }
+.lm__orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.lm__sw { fill: none; stroke-width: 30; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; }
+.lm__sw--blue { stroke: #9CC8EE; }
+.lm__sw--pink { stroke: var(--pink); }
+.lm__sw--blue { z-index: -1; }
+.lm__ticks { fill: none; stroke-width: 12; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lm__ticks--pink { stroke: #F4B6C8; } .lm__ticks--blue { stroke: #9CC8EE; }
 .lm__f img { width: 100%; display: block; filter: drop-shadow(0 10px 0 rgba(28,32,36,.14)); }
-.lm.is-idle .lm__f { animation: lmBob 2.8s ease-in-out var(--k, 0s) infinite; }
+.lm.is-idle .lm__f { animation: lmBob 3.4s ease-in-out var(--k, 0s) infinite; }
 .lm.is-idle .lm__f--star { animation: lmStar 6s linear infinite; }
-@keyframes lmBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3.5%) rotate(1.6deg); } }
+@keyframes lmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5%); } }
 @keyframes lmStar { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
 .lm__hint { position: absolute; z-index: 4; right: 20px; bottom: 16px; font-family: var(--en); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #fff; opacity: 0; transition: opacity .4s; }
 .lm.is-done .lm__hint, .lm:hover .lm__hint { opacity: .85; }
@@ -681,7 +688,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .devices__map { margin-top: 8px; border-top: 1px solid var(--rule); counter-reset: dm; }
 .devices__map li { counter-increment: dm; padding: 7px 0; border-bottom: 1px solid var(--rule); font-family: var(--en); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .devices__map li::before { content: "0" counter(dm) "  "; color: var(--pink); }
-.devices__stage { position: relative; width: min(58vw, 100vh); margin-left: 17vw; transform: translateY(2vh) scale(calc(.7 + var(--q) * .3)); }
+.devices__stage { position: relative; width: min(58vw, 100vh); margin-left: 17vw; transform: translateY(2vh); }
 .browser { background: #fff; box-shadow: 0 40px 100px rgba(28,32,36,.22); }
 .browser__bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: var(--paper-2); }
 .browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(28,32,36,.22); }

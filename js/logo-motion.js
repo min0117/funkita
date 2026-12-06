@@ -1,7 +1,7 @@
 /* ==========================================================================
    Campaign Logo Motion — TOO BOLD TO BLEND IN.
    레터링을 12조각으로 나눠(assets/images/logo-parts) 순서대로 등장시킨 뒤
-   물결처럼 흔들리는 대기 동작으로 이어짐. 클릭 / Replay 버튼으로 다시 재생.
+   통통 튀는 바운스 + 블루·핑크 궤도(원래 로고 모션)를 3.4초마다 반복. 클릭하면 처음부터 다시.
    마크업 : [data-logo-motion] > .lm__stage > .lm__f[data-part] > img
    ========================================================================== */
 (() => {
@@ -70,20 +70,40 @@
 
     const play = () => {
       root.classList.remove("is-idle", "is-done");
+      clearTimeout(loopT);
       anims.forEach((a) => a.cancel());
       anims = [];
       if (reduce) { root.classList.add("is-idle", "is-done"); return; }
       root.classList.add("is-playing");
-      // 배경 물결이 화면을 쓸고 지나감
-      const wash = root.querySelector(".lm__wash");
-      if (wash) anims.push(wash.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(100%)" }], { duration: 1300, easing: "cubic-bezier(.76,0,.24,1)" }));
       parts.forEach((p, i) => {
         const [delay, kind] = PLAN[p.dataset.part] || [0, "pop"];
         anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       });
       const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
-      setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); }, last);
+      clearTimeout(loopT);
+      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
     };
+
+    /* 원래 로고 모션의 '바운스' — 통통 튀며 커졌다 돌아오고, 블루·핑크 궤도가 감싸고, 작은 물방울 표시가 튐 */
+    const sws = [...root.querySelectorAll(".lm__sw")];
+    const ticks = [...root.querySelectorAll(".lm__ticks")];
+    const starImg = root.querySelector('[data-part="star"] img');
+    let loopT = null, inView = true;
+    const boing = () => {
+      if (reduce) return;
+      const E = "cubic-bezier(.3,1.4,.5,1)";
+      stage.animate([{ scale: 1 }, { scale: "1.12 .94", offset: .22 }, { scale: ".97 1.04", offset: .45 }, { scale: "1.02 .99", offset: .7 }, { scale: 1 }], { duration: 900, easing: "ease-out" });
+      sws.forEach((sw, i) => sw.animate([
+        { strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: .35 }, { strokeDashoffset: 0, opacity: 1, offset: .62 }, { strokeDashoffset: -100, opacity: 1 },
+      ], { duration: 1700, delay: 40 + i * 90, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
+      ticks.forEach((t, i) => t.animate([
+        { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
+      ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
+      if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
+      clearTimeout(loopT);
+      loopT = setTimeout(() => { if (inView && !document.hidden) boing(); else loopT = setTimeout(boing, 1500); }, 3800);
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; }, { threshold: .2 }).observe(root);
 
     // 마우스 위치에 따라 살짝 기울기
     if (!reduce) {
