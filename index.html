@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F2EEE7" />
   <link rel="icon" href="assets/images/slogan-lettering-black.png" />
   <link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261206n" />
+  <link rel="stylesheet" href="css/style.css?v=20261206p" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -77,7 +77,12 @@
         </span>
       </h1>
     </div>
-    <p class="hero__cue"><span>Scroll</span></p>
+    <p class="hero__cue"><span>Find the bold ones · Scroll to enter</span></p>
+    <!-- 팝업 스토어 입구 : 스크롤하면 아치형 문이 다가와 화면을 채움 -->
+    <div class="hero__portal" aria-hidden="true">
+      <div class="hero__door"><img src="assets/images/offline-popup.jpg" alt="" /></div>
+      <p class="hero__door-cap">Now entering · FUNKITA Pop-up Store</p>
+    </div>
     <div class="hero__fade" aria-hidden="true"></div>
   </div>
 </section>
@@ -237,6 +242,12 @@
 
   <!-- 7.3 Instagram Feed -->
   <div class="feed wrap">
+    <aside class="feed__side">
+      <div class="feed__sticky">
+        <p class="label"><b>3.3</b>Instagram Feed · 피드 9장</p>
+        <p class="body">유쾌한 오브제와 자유로운 포즈, 청량한 블루 톤을 활용해 FUNKITA만의 대담하고 펑키한 개성을 담은 인스타그램 피드를 구성했다.</p>
+      </div>
+    </aside>
     <div class="feed__grid" data-feed>
       <img src="assets/images/feed-01.jpg" alt="피드 1 — FUNKITA 비치볼" loading="lazy" data-zoom />
       <img src="assets/images/feed-02.jpg" alt="피드 2 — 드럼 연주" loading="lazy" data-zoom />
@@ -248,13 +259,7 @@
       <img src="assets/images/feed-08.jpg" alt="피드 8 — 비치볼 놀이" loading="lazy" data-zoom />
       <img src="assets/images/feed-09.jpg" alt="피드 9 — 수영복 플랫레이" loading="lazy" data-zoom />
     </div>
-    <aside class="feed__side">
-      <div class="feed__sticky">
-        <p class="label"><b>3.3</b>Instagram Feed · 피드 9장</p>
-        <p class="body">유쾌한 오브제와 자유로운 포즈, 청량한 블루 톤을 활용해 FUNKITA만의 대담하고 펑키한 개성을 담은 인스타그램 피드를 구성했다.</p>
-        <figure class="feed__phone"><img src="assets/images/feed-mockup.jpg" alt="인스타그램 피드 목업 — Funkita_Kr" loading="lazy" data-zoom /></figure>
-      </div>
-    </aside>
+    <figure class="feed__phone"><img src="assets/images/feed-mockup.jpg" alt="인스타그램 피드 목업 — Funkita_Kr" loading="lazy" data-zoom /></figure>
   </div>
 
   <!-- 7.4 Instagram Story -->
@@ -422,6 +427,6 @@
 
 <script src="js/main.js?v=20261206n"></script>
 <script src="js/logo-motion.js?v=20261206i"></script>
-<script src="js/hero.js?v=20261206k"></script>
+<script src="js/hero.js?v=20261206o"></script>
 </body>
 </html>
