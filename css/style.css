@@ -909,3 +909,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
 @media (max-width: 760px) { .hl { height: auto; width: 100%; } }
+
+/* 챕터 시작 화면 제거 후 간격 */
+#guide > :first-child, #contents > :first-child { margin-top: var(--space); }
+#logo > :first-child { margin-top: 0; }
