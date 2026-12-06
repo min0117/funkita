@@ -24,10 +24,10 @@
   const EI = "cubic-bezier(.7,0,.84,0)";
 
   /* 패턴 [이미지, 위치, 크기(레인 높이 기준)] */
-  const BASE = ["photo-05", "13% 100%", "auto 230%"];                 // 모두 같은 데이지 → 무채색
-  const BREAK = ["photo-01", "58% 100%", "auto 230%"];                // 줄을 이탈하는 웨이브
+  const BASE = ["fabric-daisy", "50% 50%", "auto 100%"];                 // 모두 같은 데이지 → 무채색
+  const BREAK = ["fabric-wave", "40% 50%", "auto 100%"];                // 줄을 이탈하는 웨이브
   /* 스와치 [이미지, 위치, 보여줄 원본 높이 비율, 이름] — 원본보다 크게 확대하지 않도록 px 로 계산 */
-  const SW = [["feed-09", "56% 56%", .32, "Pixel"], ["photo-03", "62% 97%", .26, "Wave"], ["photo-05", "7% 94%", .28, "Daisy"]];
+  const SW = [["fabric-pixel", "50% 45%", .55, "Pixel"], ["fabric-wave", "40% 50%", .55, "Wave"], ["fabric-daisy", "45% 40%", .55, "Daisy"]];
 
   const lanesBox = $(".hero__lanes");
   const shot = $(".hero__shot");

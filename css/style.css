@@ -119,7 +119,7 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 .lane::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: var(--paper); z-index: 3; }
 .lane.is-swatch::after { width: 100%; height: 2px; top: auto; }
 .lane i { position: absolute; inset: 0; background-repeat: no-repeat; }
-.lane .l-base { filter: grayscale(1) contrast(.8) brightness(1.1); }
+.lane .l-base { filter: grayscale(1) contrast(.62) brightness(1.75); }
 .lane .l-tint { background: var(--mblue); mix-blend-mode: multiply; opacity: .85; }
 .lane:nth-child(3n+2) .l-tint { background: var(--mint); }
 .lane .l-pop { opacity: 0; transition: opacity .16s linear; }
