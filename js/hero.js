@@ -1,149 +1,241 @@
 /* ==========================================================================
-   첫 화면 — "Dive into the pool"
-   1) 로딩 : 이미지를 불러오며 000 → 100, 끝나면 화면이 위아래로 열림
-   2) 3D 필드 : 캠페인 이미지(WORKS)가 깊이 다른 위치에서 계속 다가옴
-      마우스 = 시점 회전 / 스크롤 = 속도가 빨라지며 이미지 사이로 다이브
-   3) 레터링 : 흰색 조각 12개가 날아와 조립 → 물결처럼 흔들림 · 클릭하면 다시
+   MAIN — BREAK THE PATTERN
+   ① 0.0s  채도 낮은 같은 패턴(데이지)이 격자로 정렬되어 나타남
+   ② 0.65s 화려한 FUNKITA 패턴 하나가 색을 되찾으며 배열을 벗어남
+   ③ 0.9s  그 힘에 밀려 주변 타일이 위치·각도를 바꾸고, 일부는 제 색을 되찾음
+   ④ 1.7s  틀이 무너짐 — 대부분 화면 밖으로, 6장만 남아 포스터 구성 위치로
+           벗어난 패턴은 캠페인 화보로 펼쳐지고, 하단 워드마크 띠가 올라옴
+   ⑤ 2.3s  TOO BOLD TO BLEND IN. 로고가 조각마다 다른 방향에서 잘려 들어오며 완성
+   스크롤 : 타이틀↑(빠름) · 워드마크←(느림) · 타일 각자 다른 속도 · 화보 마스크 확장 → 잉크색 다음 섹션
    ========================================================================== */
 (() => {
   "use strict";
   const hero = document.querySelector(".hero");
   if (!hero) return;
+  const html = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mobile = () => window.innerWidth <= 760;
+  const $ = (s, c = hero) => c.querySelector(s);
+  const $$ = (s, c = hero) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const IMG = (n) => `url(assets/images/${n}.jpg)`;
 
-  /* 이미지 목록 [파일명, 가로/세로 비율] — assets/images/thumbs 의 작은 이미지 사용 */
-  const WORKS = [["poster-01",.752],["poster-02",.752],["poster-03",.752],["feed-01",.719],["feed-02",.719],["feed-03",.719],["feed-04",.719],["feed-05",.719],["feed-06",.719],["feed-07",.719],["feed-08",.719],["feed-09",.719],["photo-01",.683],["photo-02",1.765],["photo-03",1.765],["photo-04",1.591],["photo-05",.84],["kv-drum",1.2],["kv-ball",1],["kv-megaphone",1],["kv-sunglasses",1.094],["kv-sticks",1],["kv-drum-close",.979],["pkg-set",1.333],["pkg-towel",.8],["pkg-bottle",.8],["pkg-cap-keyring",1.25],["mockup-shoppingbag",.8],["mockup-billboard",1.5],["mockup-busstop",1.5],["mockup-shopwindow",1.5],["mockup-pool",1.5],["offline-popup",1.772],["offline-goods",1.338],["offline-photobooth",1.78],["offline-event",1.5],["story-01",.56],["story-02",.56],["story-03",.56],["web-pc",1.78]];
+  /* 패턴 이미지 : 기본(모두 같은 데이지 패턴) / 튀어나오는 패턴들 [이미지, 위치, 확대] */
+  const BASE = ["photo-05", "12% 96%", "330%"];
+  const BREAKER = ["photo-01", "62% 78%", "300%"];          // 배열을 벗어나는 웨이브 패턴
+  const POPS = [["feed-09", "62% 58%", "260%"], ["feed-06", "55% 86%", "260%"], ["feed-04", "62% 72%", "250%"], ["photo-03", "48% 72%", "320%"], ["feed-08", "78% 80%", "280%"], ["photo-05", "80% 92%", "330%"], ["reason-originality", "45% 55%", "220%"], ["brand-funkita", "45% 55%", "240%"]];
 
-  /* ---------------- 3D 필드 만들기 ---------------- */
-  const field = hero.querySelector(".hero__field");
-  const DEPTH = 5200, NEAR = 600;          // 가장 먼 곳 / 가장 가까운 곳 (px)
-  // 섞어서 배치 (같은 종류가 붙지 않도록)
-  // 정돈 : 대표 이미지 18장만 사용
-  const PICK = ["poster-01","feed-02","photo-01","pkg-set","mockup-billboard","poster-02","feed-08","photo-04","offline-popup","feed-05","kv-ball","poster-03","photo-02","mockup-shoppingbag","feed-01","pkg-towel","offline-event","story-02"];
-  const list = PICK.map((n) => WORKS.find((w) => w[0] === n)).filter(Boolean);
-  const cards = list.map(([name, ratio], i) => {
-    const el = document.createElement("figure");
-    el.className = "card";
-    const img = document.createElement("img");
-    img.src = `assets/images/thumbs/${name}.jpg`;
-    img.alt = "";
-    img.decoding = "async";
-    el.appendChild(img);
-    field.appendChild(el);
-    // 화면 가운데(레터링 자리)를 살짝 비워 두고 둘레에 배치
-    const ang = i * 2.39996;                      // 황금각으로 고르게 퍼뜨림
-    const rad = .62 + ((i * 37) % 100) / 100 * .38;   // 가운데(레터링 자리)는 비움
-    const base = ratio >= 1 ? 260 : 190;
-    return { el, ratio, w: base * (.8 + ((i * 53) % 40) / 100), ax: Math.cos(ang) * rad, ay: Math.sin(ang) * rad, z: -DEPTH + (i / list.length) * (DEPTH + NEAR) };
-  });
+  const tilesBox = $(".hero__tiles");
+  const shot = $(".hero__shot");
+  const shotImg = $(".hero__shot img");
+  const band = $(".hero__band");
+  const wordmark = $(".hero__wordmark");
+  const title = $(".hero__title");
+  const parts = $$(".hp");
+  const ink = $(".hero__ink");
+  const ui = $(".hero__ui");
+
+  /* ---------------- 레이아웃 (화면 크기별 최종 포스터 구성) ---------------- */
   const layout = () => {
-    const W = window.innerWidth, H = window.innerHeight, k = mobile() ? .55 : 1;
-    cards.forEach((c) => {
-      c.x = c.ax * W * .62; c.y = c.ay * H * .62;
-      c.el.style.width = c.w * k + "px";
-      c.el.style.height = (c.w * k) / c.ratio + "px";
-      c.el.style.marginLeft = -(c.w * k) / 2 + "px";
-      c.el.style.marginTop = -(c.w * k) / c.ratio / 2 + "px";
-    });
+    const W = window.innerWidth, H = window.innerHeight;
+    const m = W <= 760, t = !m && W <= 1100;
+    const grid = m ? { cols: 4, rows: 6 } : t ? { cols: 6, rows: 5 } : { cols: 8, rows: 4 };
+    const pad = m ? .06 : .05, gap = Math.max(6, W * .009);
+    const gw = W * (1 - pad * 2), gh = H * (m ? .76 : .74), gx = W * pad, gy = H * (m ? .13 : .14);
+    const cw = (gw - gap * (grid.cols - 1)) / grid.cols, ch = (gh - gap * (grid.rows - 1)) / grid.rows;
+    const shotR = m ? { x: W * .3, y: H * .1, w: W * .66, h: H * .58 }
+               : t ? { x: W * .42, y: H * .07, w: W * .5, h: H * .99 }
+                   : { x: W * .43, y: H * .08, w: W * .37, h: H * .98 };   // 아래로 화면 밖까지
+    // 남는 6장 [x, y, 너비, 각도, 스크롤 속도] (vw/vh 비율)
+    const S = m
+      ? [[.03, .58, .18, -8, .5], [.74, .7, .22, 9, 1.1], [.06, .8, .18, 6, .8], [.8, .2, .16, 12, .35], [.62, .9, .16, -6, 1.3], [.58, .03, .13, -12, .6]]
+      : [[.86, .24, .1, 7, .5], [.91, .55, .11, -10, .9], [.37, .03, .065, -12, .35], [.02, .63, .085, 9, 1.2], [.8, .76, .12, -5, 1.4], [.41, .83, .075, 14, .75]];
+    return { W, H, grid, gap, gx, gy, cw, ch, shotR, S };
   };
-  layout();
-  window.addEventListener("resize", layout);
+  let L = layout();
 
-  /* ---------------- 루프 : 이동 · 마우스 · 스크롤 ---------------- */
-  const hl = hero.querySelector(".hl");
-  const stars = [...hero.querySelectorAll(".hero__stars img")];
-  let tx = 0, ty = 0, mx = 0, my = 0, visible = true, last = performance.now();
-
-  const frame = (now) => {
-    const dt = Math.min(50, now - last); last = now;
-    if (visible) {
-      const p = parseFloat(getComputedStyle(hero).getPropertyValue("--p")) || 0;
-      mx += (tx - mx) * .05; my += (ty - my) * .05;
-      const speed = (reduce ? 0 : .045) + p * p * 3.2;   // px/ms
-      field.style.transform = `rotateY(${mx * 6}deg) rotateX(${-my * 5}deg)`;
-      cards.forEach((c) => {
-        c.z += speed * dt;
-        if (c.z > NEAR) c.z -= DEPTH + NEAR;
-        const near = clamp((NEAR - c.z) / 500);         // 너무 가까우면 사라짐
-        const far = clamp((c.z + DEPTH) / 1400);        // 멀리서 서서히 나타남
-        c.el.style.opacity = (near * far * .9).toFixed(3);
-        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, ${c.z.toFixed(1)}px)`;
-      });
-      stars.forEach((s) => { const d = parseFloat(s.style.getPropertyValue("--d")) || 1; s.style.translate = `${-mx * 60 * d}px ${-my * 50 * d}px`; });
-      if (hl) hl.style.transform = `perspective(1200px) rotateY(${mx * 5}deg) rotateX(${-my * 4}deg)`;
+  /* ---------------- 타일 만들기 ---------------- */
+  const tiles = [];
+  const build = () => {
+    tilesBox.innerHTML = "";
+    tiles.length = 0;
+    const { cols, rows } = L.grid;
+    const bi = Math.floor(rows / 2 - .5) * cols + Math.floor(cols * .62);   // 벗어날 타일 위치
+    let pi = 0;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c;
+      const el = document.createElement("div");
+      el.className = "tile";
+      const pop = i === bi ? BREAKER : POPS[pi++ % POPS.length];
+      el.innerHTML = `<i class="t-base" style="background-image:${IMG(BASE[0])};background-position:${BASE[1]};background-size:${BASE[2]}"></i><i class="t-pop" style="background-image:${IMG(pop[0])};background-position:${pop[1]};background-size:${pop[2]}"></i>`;
+      const x = L.gx + c * (L.cw + L.gap), y = L.gy + r * (L.ch + L.gap);
+      Object.assign(el.style, { left: x + "px", top: y + "px", width: L.cw + "px", height: L.ch + "px" });
+      tilesBox.appendChild(el);
+      tiles.push({ el, r, c, i, x, y, cx: x + L.cw / 2, cy: y + L.ch / 2, breaker: i === bi });
     }
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
-
-  hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    tx = (e.clientX - r.left) / r.width * 2 - 1;
-    ty = (e.clientY - r.top) / window.innerHeight * 2 - 1;
-  });
-  hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
-  if (!reduce && window.DeviceOrientationEvent) {
-    window.addEventListener("deviceorientation", (e) => {
-      if (e.gamma == null) return;
-      tx = clamp(e.gamma / 30, -1, 1); ty = clamp((e.beta - 45) / 30, -1, 1);
+    // 남을 6장 : 벗어난 타일과 가까운 순서가 아닌, 화면 곳곳에서 고름
+    const others = tiles.filter((t) => !t.breaker);
+    const step = Math.floor(others.length / L.S.length);
+    others.forEach((t, k) => { t.keep = k % step === 1 && Math.floor(k / step) < L.S.length ? Math.floor(k / step) : -1; });
+    others.filter((t) => t.keep >= 0).forEach((t) => {
+      const no = document.createElement("span"); no.className = "tile__no"; no.textContent = String(t.keep + 1).padStart(2, "0"); t.el.appendChild(no);
     });
-  }
-
-  /* ---------------- 레터링 조립 ---------------- */
-  const parts = [...hero.querySelectorAll(".hp")];
-  const PLAN = { too: [0, "drop"], b1: [300, "pop"], o: [380, "pop"], l: [460, "pop"], d1: [540, "pop"], to: [780, "swing"], b2: [980, "rise"], len: [1060, "rise"], d2: [1140, "rise"], in: [1220, "rise"], dot: [1500, "bounce"], star: [1700, "spin"] };
-  const KF = {
-    drop:   [{ transform: "translateY(-160%) rotate(-10deg)", opacity: 0 }, { transform: "translateY(6%) scale(1.06,.9)", opacity: 1, offset: .55 }, { transform: "translateY(-3%) scale(.97,1.04)", offset: .75 }, { transform: "none", opacity: 1 }],
-    pop:    [{ transform: "scale(0) rotate(-30deg)", opacity: 0 }, { transform: "scale(1.2) rotate(8deg)", opacity: 1, offset: .6 }, { transform: "scale(.95) rotate(-2deg)", offset: .8 }, { transform: "none", opacity: 1 }],
-    swing:  [{ transform: "translateX(-180%) rotate(-40deg)", opacity: 0 }, { transform: "translateX(8%) rotate(10deg)", opacity: 1, offset: .6 }, { transform: "translateX(-3%) rotate(-4deg)", offset: .8 }, { transform: "none", opacity: 1 }],
-    rise:   [{ transform: "translateY(160%) scale(.8,1.2)", opacity: 0 }, { transform: "translateY(-10%) scale(1.04,.94)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }],
-    bounce: [{ transform: "translateY(-600%)", opacity: 0 }, { transform: "translateY(0) scale(1.3,.7)", opacity: 1, offset: .45 }, { transform: "translateY(-140%) scale(.9,1.1)", offset: .65 }, { transform: "translateY(0) scale(1.12,.9)", offset: .82 }, { transform: "none", opacity: 1 }],
-    spin:   [{ transform: "scale(0) rotate(-540deg)", opacity: 0 }, { transform: "scale(1.35) rotate(20deg)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }],
   };
-  const DUR = { drop: 950, pop: 640, swing: 780, rise: 720, bounce: 950, spin: 1050 };
-  let anims = [], idleT;
-  const assemble = (delay0 = 0) => {
-    clearTimeout(idleT);
-    hero.classList.remove("is-idle");
-    anims.forEach((a) => a.cancel());
-    if (reduce) { hero.classList.add("is-idle"); return; }
-    anims = parts.map((p) => {
-      const [d, kind] = PLAN[p.dataset.part] || [0, "pop"];
-      return p.animate(KF[kind], { duration: DUR[kind], delay: delay0 + d, easing: "cubic-bezier(.22,.8,.2,1)", fill: "backwards" });
+
+  const finalRect = (k) => { const s = L.S[k]; const w = L.W * s[2]; return { x: L.W * s[0], y: L.H * s[1], w, h: w * 1.3, rot: s[3], speed: s[4] }; };
+  const insetOf = (r) => `inset(${r.y}px ${L.W - r.x - r.w}px ${L.H - r.y - r.h}px ${r.x}px)`;
+
+  /* ---------------- 최종 상태 바로 적용 (인트로 생략 · 리사이즈) ---------------- */
+  const placeFinal = () => {
+    tiles.forEach((t) => {
+      t.el.getAnimations().forEach((a) => a.cancel());
+      if (t.keep >= 0) {
+        const f = finalRect(t.keep);
+        Object.assign(t.el.style, { left: f.x + "px", top: f.y + "px", width: f.w + "px", height: f.h + "px", transform: `rotate(${f.rot}deg)`, clipPath: "inset(0)", opacity: 1 });
+        t.speed = f.speed;
+      } else t.el.style.display = "none";
     });
-    const end = Math.max(...anims.map((a) => a.effect.getTiming().delay + a.effect.getTiming().duration));
-    idleT = setTimeout(() => hero.classList.add("is-idle"), end);
+    [shot, band, wordmark, ...parts.map((p) => p.querySelector("img")), ...parts].forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
+    band.style.clipPath = "inset(0)";
+    shot.style.clipPath = "none";
+    parts.forEach((p) => { p.style.opacity = 1; });
+    html.classList.add("is-intro-done");
+    html.classList.remove("is-intro");
+    done = true;
+    onScroll();
   };
-  hero.querySelector(".hero__lettering")?.addEventListener("click", () => assemble(0));
 
-  /* ---------------- 로딩 화면 ---------------- */
-  const loader = document.querySelector(".loader");
-  const countEl = loader?.querySelector(".loader__count span");
-  const imgs = [...field.querySelectorAll("img"), ...hero.querySelectorAll(".hp img")];
-  let loaded = 0, shown = 0, done = false;
-  const t0 = performance.now();
-  const MIN = reduce ? 0 : 1300;              // 최소 노출 시간
-  const tick = () => {
-    if (done) return;
-    const target = Math.min(loaded / imgs.length, (performance.now() - t0) / MIN);
-    shown += (target * 100 - shown) * .12;
-    if (countEl) countEl.textContent = String(Math.round(shown)).padStart(3, "0");
-    if (target >= 1 && shown > 99.4) return finish();
-    requestAnimationFrame(tick);
+  /* ---------------- 인트로 ---------------- */
+  let done = false;
+  const EO = "cubic-bezier(.16,1,.3,1)";       // 강하게 시작해 부드럽게 멈춤
+  const EI = "cubic-bezier(.7,0,.84,0)";        // 점점 빨라지며 빠져나감
+  const intro = () => {
+    if (reduce) { placeFinal(); return; }
+    html.classList.add("is-intro");
+    window.scrollTo(0, 0);
+    const B = tiles.find((t) => t.breaker);
+
+    // ① 격자 등장 : 위에서부터 한 줄씩 잘려 들어옴
+    tiles.forEach((t) => t.el.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+      { duration: 480, delay: t.r * 70 + t.c * 18, easing: EO, fill: "forwards" }));
+
+    // ② 하나의 패턴이 색을 되찾고 배열을 벗어남
+    const bx = L.W * .035, by = -L.H * .05;
+    setTimeout(() => B.el.classList.add("is-pop"), 620);
+    B.el.style.zIndex = 5;
+    B.el.animate([{ transform: "none" }, { transform: `translate(${bx}px, ${by}px) rotate(-9deg) scale(1.22)` }],
+      { duration: 700, delay: 650, easing: EO, fill: "forwards" });
+
+    // ③ 밀려나는 주변 타일 (거리에 따라 늦게, 약하게)
+    tiles.forEach((t) => {
+      if (t.breaker) return;
+      const dx = t.cx - B.cx, dy = t.cy - B.cy, d = Math.hypot(dx, dy) || 1;
+      const f = Math.exp(-d / (L.W * .28));
+      const push = L.W * .07 * f + 10;
+      const rot = ((t.i * 37) % 29 - 14) * (.35 + f);
+      t.px = dx / d * push; t.py = dy / d * push; t.rot = rot;
+      t.el.animate([{ transform: "none" }, { transform: `translate(${t.px}px, ${t.py}px) rotate(${rot}deg)` }],
+        { duration: 760, delay: 880 + d * .45, easing: EO, fill: "forwards" });
+      if ((t.i % 3 === 0 && f > .25) || t.keep % 2 === 0) setTimeout(() => t.el.classList.add("is-pop"), 950 + d * .45);
+    });
+
+    // ④ 틀이 무너짐 : 남는 6장은 포스터 위치로, 나머지는 화면 밖으로
+    setTimeout(() => {
+      if (done) return;
+      tiles.forEach((t) => {
+        if (t.breaker) return;
+        const cur = `translate(${t.px}px, ${t.py}px) rotate(${t.rot}deg)`;
+        if (t.keep >= 0) {
+          const f = finalRect(t.keep);
+          t.speed = f.speed;
+          t.el.getAnimations().forEach((a) => a.cancel());
+          t.el.style.clipPath = "inset(0)";
+          t.el.animate([
+            { left: t.x + t.px + "px", top: t.y + t.py + "px", width: L.cw + "px", height: L.ch + "px", transform: `rotate(${t.rot}deg)` },
+            { left: f.x + "px", top: f.y + "px", width: f.w + "px", height: f.h + "px", transform: `rotate(${f.rot}deg)` },
+          ], { duration: 900, delay: (t.keep * 40), easing: EO, fill: "forwards" });
+        } else {
+          const dx = t.cx - L.W / 2, dy = t.cy - L.H / 2, d = Math.hypot(dx, dy) || 1;
+          const far = Math.max(L.W, L.H) * 1.1;
+          t.el.animate([{ transform: cur, opacity: 1 }, { transform: `translate(${t.px + dx / d * far}px, ${t.py + dy / d * far}px) rotate(${t.rot * 3}deg)`, opacity: 1 }],
+            { duration: 650, delay: (1 - d / L.W) * 160, easing: EI, fill: "forwards" });
+        }
+      });
+      // 벗어난 패턴 → 화보로 펼쳐짐 (화보 상자는 최종 위치에 두고, 벗어난 타일 자리부터 잘라서 엶)
+      onBox(0);
+      const r = B.el.getBoundingClientRect();
+      const S = L.shotR;
+      const from = `inset(${r.top - S.y}px ${S.x + S.w - r.right}px ${S.y + S.h - r.bottom}px ${r.left - S.x}px)`;
+      shot.style.clipPath = from;
+      const a = shot.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px)" }],
+        { duration: 950, easing: EO, fill: "forwards" });
+      shotImg.animate([{ transform: "scale(1.35)" }, { transform: "scale(1.06)" }], { duration: 1300, easing: EO, fill: "forwards" });
+      B.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 120, fill: "forwards" });
+      a.onfinish = () => { shot.style.clipPath = "none"; a.cancel(); onBox(0); };
+      // 워드마크 띠
+      band.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 800, delay: 200, easing: EO, fill: "forwards" });
+      wordmark.animate([{ transform: "translateX(38%)" }, { transform: "translateX(0)" }], { duration: 1200, delay: 200, easing: EO, fill: "forwards" });
+    }, 1700);
+
+    // ⑤ 캠페인 로고 : 조각마다 다른 방향에서 잘려 들어옴 (기울어진 틀 → 제자리)
+    const DIRS = [["inset(0 100% 0 0)", "-16%", "0", -10], ["inset(100% 0 0 0)", "0", "22%", 8], ["inset(0 0 100% 0)", "0", "-22%", -8], ["inset(0 0 0 100%)", "16%", "0", 10]];
+    parts.forEach((p, i) => {
+      const [clip, tx, ty, sk] = DIRS[i % 4];
+      const star = p.dataset.part === "star";
+      p.style.opacity = 1;
+      p.animate(star
+        ? [{ transform: "rotate(-120deg) scale(.3)", clipPath: "inset(0)" , opacity: 0 }, { transform: "rotate(14deg) scale(1.15)", opacity: 1, offset: .7 }, { transform: "none", clipPath: "inset(0)", opacity: 1 }]
+        : [{ clipPath: clip, transform: `translate(${tx}, ${ty}) skewX(${sk}deg)` }, { clipPath: "inset(0 0 0 0)", transform: "none" }],
+        { duration: star ? 650 : 560, delay: 2300 + (star ? 700 : i * 55), easing: EO, fill: "backwards" });
+    });
+
+    setTimeout(() => { if (done) return; html.classList.add("is-intro-done"); html.classList.remove("is-intro"); done = true; onScroll(); }, 3450);
   };
-  const finish = () => {
-    if (done) return; done = true;
-    if (countEl) countEl.textContent = "100";
-    document.documentElement.classList.add("is-loaded");
-    assemble(reduce ? 0 : 500);
-    setTimeout(() => loader?.remove(), 1600);
+
+  /* 화보 상자 : e=0 최종 포스터 위치 → e=1 화면 전체 */
+  const onBox = (e) => {
+    const r = L.shotR;
+    const x = r.x * (1 - e), y = r.y * (1 - e), w = r.w + (L.W - r.w) * e, h = r.h + (L.H - r.h) * e;
+    Object.assign(shot.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
   };
-  imgs.forEach((img) => {
-    if (img.complete) loaded++;
-    else { img.addEventListener("load", () => loaded++, { once: true }); img.addEventListener("error", () => loaded++, { once: true }); }
+
+  /* ---------------- 스크롤 ---------------- */
+  const onScroll = () => {
+    if (!done) return;
+    const top = hero.getBoundingClientRect().top;
+    const p = clamp(-top / Math.max(1, hero.offsetHeight - L.H));
+    // 타이틀 : 빠르게 위로 빠짐
+    title.style.transform = `translate3d(0, ${-p * 1.25 * L.H}px, 0) rotate(${-p * 5}deg)`;
+    // 워드마크 띠 : 느리게 옆으로
+    band.style.transform = `translate3d(0, ${p * .25 * L.H}px, 0)`;
+    wordmark.style.translate = `${-p * 35}vw 0`;
+    // 타일 : 각자 다른 속도로 위로
+    tiles.forEach((t) => { if (t.keep >= 0) t.el.style.translate = `0 ${-p * (t.speed || 1) * L.H}px`; });
+    // 화보 : 마스크가 열리며 전체 화면으로
+    onBox(smooth(clamp(p / .55)));
+    shotImg.style.translate = `0 ${-p * 6}%`;
+    // UI 흐려짐
+    ui.style.setProperty("--ui", (1 - clamp(p * 5)).toFixed(3));
+    ui.style.opacity = (1 - clamp(p * 5)).toFixed(3);
+    // 잉크색 막이 아래에서 올라와 다음 섹션(01 캠페인 로고)과 이어짐
+    const k = smooth(clamp((p - .62) / .33));
+    ink.style.clipPath = `inset(${(1 - k) * 100}% 0 0 0)`;
+  };
+  let ticking = false;
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+  let rt;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { const old = L; L = layout(); if (old.grid.cols !== L.grid.cols) build(); if (done) placeFinal(); }, 150);
   });
-  if (!loader) finish(); else { requestAnimationFrame(tick); setTimeout(finish, 6000); } // 6초가 지나면 그냥 열기
+
+  /* ---------------- 시작 : 핵심 이미지만 먼저 불러오고 인트로 ---------------- */
+  build();
+  const need = [BASE[0], BREAKER[0], ...POPS.map((p) => p[0]), "photo-01"].filter((v, i, a) => a.indexOf(v) === i);
+  let left = need.length, started = false;
+  const go = () => { if (started) return; started = true; intro(); };
+  need.forEach((n) => { const im = new Image(); im.onload = im.onerror = () => { if (--left === 0) go(); }; im.src = `assets/images/${n}.jpg`; });
+  setTimeout(go, 2500);
+  // 인트로 중 클릭하면 바로 완성 화면으로
+  hero.addEventListener("click", () => { if (!done && started) placeFinal(); });
 })();
