@@ -55,9 +55,6 @@
   const hl = hero.querySelector(".hl");
   const stars = [...hero.querySelectorAll(".hero__stars img")];
   let tx = 0, ty = 0, mx = 0, my = 0, visible = true, last = performance.now();
-  let px = -9999, py = -9999;                       // 마우스 화면 좌표
-  let autoT = 0, autoIdx = -1;                      // 마우스가 없을 때 하나씩 저절로 살아남
-  const hasMouse = window.matchMedia("(hover: hover)").matches;
 
   const frame = (now) => {
     const dt = Math.min(50, now - last); last = now;
@@ -74,26 +71,6 @@
         c.el.style.opacity = (near * far * .9).toFixed(3);
         c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, ${c.z.toFixed(1)}px)`;
       });
-      // TOO BOLD TO BLEND IN : 물빛에 섞여 있던 이미지가 마우스 가까이에서 제 색으로 살아남
-      if (hasMouse) {
-        cards.forEach((c) => {
-          const r = c.el.getBoundingClientRect();
-          const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
-          c.el.classList.toggle("is-bold", d < Math.max(160, r.width * .75));
-        });
-      } else if (now - autoT > 1400) {
-        autoT = now;
-        if (autoIdx >= 0) cards[autoIdx].el.classList.remove("is-bold");
-        const vis = cards.map((c, i) => [i, parseFloat(c.el.style.opacity)]).filter((x) => x[1] > .5);
-        if (vis.length) { autoIdx = vis[Math.floor(Math.random() * vis.length)][0]; cards[autoIdx].el.classList.add("is-bold"); }
-      }
-      // 팝업 스토어 입구 : 다이브 후반에 멀리서 다가와 화면을 채움
-      if (portal) {
-        const q = clamp((p - .18) / .62);
-        const e = q * q * (3 - 2 * q);
-        portal.style.setProperty("--q", e.toFixed(4));
-        portal.style.opacity = clamp((p - .14) * 6).toFixed(3);
-      }
       stars.forEach((s) => { const d = parseFloat(s.style.getPropertyValue("--d")) || 1; s.style.translate = `${-mx * 60 * d}px ${-my * 50 * d}px`; });
       if (hl) hl.style.transform = `perspective(1200px) rotateY(${mx * 5}deg) rotateX(${-my * 4}deg)`;
     }
@@ -102,14 +79,12 @@
   requestAnimationFrame(frame);
   if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(hero);
 
-  const portal = hero.querySelector(".hero__portal");
   hero.addEventListener("pointermove", (e) => {
-    px = e.clientX; py = e.clientY;
     const r = hero.getBoundingClientRect();
     tx = (e.clientX - r.left) / r.width * 2 - 1;
     ty = (e.clientY - r.top) / window.innerHeight * 2 - 1;
   });
-  hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; px = py = -9999; });
+  hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
   if (!reduce && window.DeviceOrientationEvent) {
     window.addEventListener("deviceorientation", (e) => {
       if (e.gamma == null) return;
