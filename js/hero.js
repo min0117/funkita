@@ -76,7 +76,7 @@
       const pop = i === L.breaker ? BREAK : k >= 0 ? SW[k] : null;
       el.innerHTML = `<i class="l-base" style="background-image:${IMG(BASE[0])};background-position:${BASE[1]};background-size:${BASE[2]}"></i><i class="l-tint"></i>`
         + (pop ? `<i class="l-pop" style="background-image:${IMG(pop[0])};background-position:${pop[1]};background-size:${k >= 0 ? `auto ${(L.sw[k].h / pop[2]).toFixed(0)}px` : pop[2]}"></i>` : "")
-        + (k >= 0 ? `<span class="lane__tag"><b>0${k + 1}</b>${SW[k][3]}</span>` : "");
+        + "";
       lanesBox.appendChild(el);
       lanes.push({ el, i, sw: k, breaker: i === L.breaker });
     }

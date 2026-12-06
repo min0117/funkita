@@ -137,18 +137,18 @@
       if (reduce) { root.classList.add("is-idle", "is-done", "is-full", "is-settled"); return; }
       root.classList.add("is-playing");
       // ① 아무것도 없는 상태에서 흰 글씨가 아래부터 물처럼 차오름
-      const FILL = 2250;
+      const FILL = 1450;
       anims.push(...fill(FILL));
       // ② 다 채워지는 순간 : 물이 꼭대기에 닿아 글자가 살짝 눌렸다 펴짐 + 별이 생김 + 작은 별들이 터짐
       const starI = parts.findIndex((p) => p.dataset.part === "star");
-      anims.push(imgs[starI].animate(KF.spin, { duration: 900, delay: FILL - 150, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
+      anims.push(imgs[starI].animate(KF.spin, { duration: 700, delay: FILL - 120, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       timers.push(setTimeout(() => {
         root.classList.add("is-full");
         stage.animate([{ scale: 1 }, { scale: "1.035 .965", offset: .3 }, { scale: ".99 1.015", offset: .65 }, { scale: 1 }], { duration: 650, easing: "ease-out" });
         burst(7);
         timers.push(setTimeout(() => root.classList.add("is-settled"), 350));
       }, FILL - 60));
-      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1900);
+      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1400);
     };
 
     /* 원래 로고 모션의 '바운스' — 통통 튀며 커졌다 돌아오고, 블루·핑크 궤도가 감싸고, 작은 물방울 표시가 튐 */
