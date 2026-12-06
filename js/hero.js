@@ -30,6 +30,7 @@
   const SW = [["fabric-pixel", "50% 45%", .55, "Pixel"], ["fabric-wave", "40% 50%", .55, "Wave"], ["fabric-daisy", "45% 40%", .55, "Daisy"]];
 
   const lanesBox = $(".hero__lanes");
+  const fillEl = $(".hero__fill");
   const shot = $(".hero__shot");
   const shotImg = $(".hero__shot img");
   const title = $(".hero__title");
@@ -80,8 +81,21 @@
       lanesBox.appendChild(el);
       lanes.push({ el, i, sw: k, breaker: i === L.breaker });
     }
+    paintFill();
     // 마지막에 차오르는 블루 레인 (다음 섹션으로 이어짐)
     next.style.clipPath = "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)";
+  };
+  /* 튀어나온 레인 = 전체 화면 원단의 한 조각 → 그대로 넓어지며 풀스크린이 됨 (가로 화면은 와이드 원단) */
+  const coverOf = () => {
+    const [n, iw, ih] = L.W > L.H ? ["fabric-wave-wide", 1536, 864] : ["fabric-wave", 960, 1280];
+    const sc = Math.max(L.W / iw, L.H / ih), bw = iw * sc, bh = ih * sc;
+    return { n, bw, bh, ox: (L.W - bw) / 2, oy: (L.H - bh) / 2 };
+  };
+  const paintFill = () => {
+    const c = coverOf();
+    Object.assign(fillEl.style, { backgroundImage: IMG(c.n), backgroundSize: `${c.bw}px ${c.bh}px`, backgroundPosition: `${c.ox}px ${c.oy}px` });
+    const B = lanes.find((l) => l.breaker);
+    if (B) Object.assign(B.el.querySelector(".l-pop").style, { backgroundImage: IMG(c.n), backgroundSize: `${c.bw}px ${c.bh}px`, backgroundPosition: `${c.ox - L.breaker * L.lw}px ${c.oy}px` });
   };
   const laneRect = (i) => ({ x: i * L.lw, y: 0, w: L.lw, h: L.H });
   const setRect = (el, r) => Object.assign(el.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
@@ -90,14 +104,10 @@
   let done = false;
   const LIFT = () => -L.H * .09;
   const placeFinal = () => {
-    lanes.forEach((l) => {
-      l.el.getAnimations().forEach((a) => a.cancel());
-      setRect(l.el, laneRect(l.i));
-      l.el.style.clipPath = "inset(0)";
-      l.el.style.display = "";
-      l.el.style.transform = l.breaker ? `translateY(${LIFT()}px)` : "";
-      l.el.classList.toggle("is-pop", l.breaker);
-    });
+    lanes.forEach((l) => { l.el.getAnimations().forEach((a) => a.cancel()); l.el.style.display = "none"; });
+    fillEl.getAnimations().forEach((a) => a.cancel());
+    fillEl.style.clipPath = "inset(0)";
+    fillEl.style.transform = "";
     parts.forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
     parts.forEach((p) => { p.style.opacity = 1; });
     html.classList.add("is-intro-done");
@@ -129,16 +139,19 @@
       l.el.animate([{ transform: "none" }, { transform: `translateY(${l.dy}px)` }], { duration: 700, delay: 880 + d * 50, easing: EO, fill: "forwards" });
     });
 
-    // ③ 밀려났던 레인은 다시 줄을 맞추고, 이탈한 레인만 튀어나온 채로 남음
+    // ③ 튀어나온 색 레인이 좌우로 쭉 넓어지며 화면 전체를 덮음
     setTimeout(() => {
       if (done) return;
-      lanes.forEach((l) => {
-        if (l.breaker) return;
-        const cur = `translateY(${l.dy || 0}px)`;
-        l.el.getAnimations().forEach((a) => a.cancel());
-        l.el.style.clipPath = "inset(0)";
-        l.el.animate([{ transform: cur }, { transform: "none" }], { duration: 700, easing: EO, fill: "forwards" });
-      });
+      const r = laneRect(L.breaker);
+      fillEl.style.clipPath = `inset(0px ${L.W - r.x - r.w}px 0px ${r.x}px)`;
+      fillEl.style.transform = `translateY(${lift}px)`;
+      B.el.style.visibility = "hidden";
+      const a = fillEl.animate([
+        { clipPath: `inset(0px ${L.W - r.x - r.w}px 0px ${r.x}px)`, transform: `translateY(${lift}px)` },
+        { clipPath: `inset(0px ${(L.W - r.x - r.w) * .55}px 0px ${r.x * .55}px)`, transform: `translateY(${lift * .25}px)`, offset: .35 },
+        { clipPath: "inset(0px 0px 0px 0px)", transform: "translateY(0px)" },
+      ], { duration: 950, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+      a.onfinish = () => { fillEl.style.clipPath = "inset(0)"; fillEl.style.transform = ""; a.cancel(); lanes.forEach((l) => { l.el.style.display = "none"; }); };
     }, 1500);
 
     // ④ 레터링 : 조각마다 화면 밖 다른 방향에서 날아 들어옴
@@ -150,10 +163,10 @@
         { transform: `translate(${f[0] * L.W * .9}px, ${f[1] * L.H * .9}px) rotate(${f[2] * (star ? 1 : 1.6)}deg)` },
         { transform: `translate(${-f[0] * 10}px, ${-f[1] * 10}px) rotate(${-f[2] * .08}deg)`, offset: .72 },
         { transform: "none" },
-      ], { duration: star ? 1000 : 820, delay: 1550 + (star ? 520 : i * 48), easing: EO, fill: "backwards" });
+      ], { duration: star ? 1000 : 820, delay: 2150 + (star ? 520 : i * 48), easing: EO, fill: "backwards" });
     });
 
-    setTimeout(() => { if (!done) placeFinal(); }, 2950);
+    setTimeout(() => { if (!done) placeFinal(); }, 3600);
   };
 
   /* ---------------- 스크롤 ---------------- */
@@ -205,7 +218,7 @@
 
   /* ---------------- 시작 : 필요한 이미지만 먼저 불러온 뒤 인트로 ---------------- */
   build();
-  const need = [BASE[0], BREAK[0], ...SW.map((s) => s[0])].filter((v, i, a) => a.indexOf(v) === i);
+  const need = [BASE[0], coverOf().n].filter((v, i, a) => a.indexOf(v) === i);
   let left = need.length, started = false;
   const go = () => { if (started) return; started = true; intro(); };
   need.forEach((n) => { const im = new Image(); im.onload = im.onerror = () => { if (--left === 0) go(); }; im.src = `assets/images/${n}.jpg`; });
