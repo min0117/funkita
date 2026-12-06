@@ -129,12 +129,14 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 .hero__nav a:hover::after { transform: scaleX(1); }
 .hero__stage { position: absolute; z-index: 2; inset: 76px 0 40px; display: grid; place-items: center; pointer-events: none; transform: translate3d(0, calc(var(--p) * -14vh), 0) scale(calc(1 - var(--p) * .16)); opacity: calc(1 - var(--p) * 1.15); }
 .hero__lettering { position: relative; z-index: 1; margin: 0; height: 100%; aspect-ratio: 1200 / 1030; max-width: calc(100vw - var(--g)); display: grid; place-items: center; pointer-events: auto; perspective: 1200px; }
-.hero__lettering svg { width: 100%; height: 100%; overflow: visible; transform-style: preserve-3d; will-change: transform; filter: drop-shadow(0 18px 30px rgba(28,32,36,.12)); }
+.hl { position: relative; display: block; height: 100%; aspect-ratio: 1200 / 1030; max-width: 100%; will-change: transform; filter: drop-shadow(0 18px 30px rgba(28,32,36,.12)); }
+.hp { position: absolute; display: block; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; will-change: transform; }
+.hp i { position: absolute; display: block; background: url("../assets/images/kv-sunglasses.jpg") center / cover no-repeat; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); }
 .hero__cue { position: absolute; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%); font-family: var(--en); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; opacity: calc(1 - var(--p) * 4); }
 html.js .hero__top > * { animation: heroIn 1.2s var(--ease) both; }
 html.js .hero__top > :nth-child(2) { animation-delay: .1s; } html.js .hero__top > :nth-child(3) { animation-delay: .2s; }
 /* 첫 화면 인터랙션 (js/hero.js) */
-.hp { transform-box: fill-box; transform-origin: 50% 50%; }
+.hp { transform-origin: 50% 50%; }
 .hero.is-idle .hp { animation: heroBob 3s ease-in-out var(--k, 0s) infinite; }
 .hero.is-idle .hp[data-part="star"] { animation: heroStar 7s linear infinite; }
 @keyframes heroBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4%) rotate(1.8deg); } }
@@ -867,3 +869,4 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+@media (max-width: 760px) { .hl { height: auto; width: 100%; } }

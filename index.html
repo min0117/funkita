@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F2EEE7" />
   <link rel="icon" href="assets/images/slogan-lettering-black.png" />
   <link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261206c" />
+  <link rel="stylesheet" href="css/style.css?v=20261206d" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -63,30 +63,22 @@
     <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:78%;--y:50%;--s:30px;--d:1.6;--r:12s" />
   </div>
   <div class="hero__stage">
-    <h1 class="hero__lettering">
-      <svg viewBox="0 0 1200 1030" role="img" aria-label="TOO BOLD TO BLEND IN.">
-        <defs>
-          <mask id="heroMask" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1030">
-            <image class="hp" data-part="too" style="--k:0.00s" href="assets/images/logo-parts/black-too.png" x="29" y="74" width="941" height="352" />
-            <image class="hp" data-part="b1" style="--k:-0.23s" href="assets/images/logo-parts/black-b1.png" x="26" y="395" width="342" height="408" />
-            <image class="hp" data-part="o" style="--k:-0.46s" href="assets/images/logo-parts/black-o.png" x="344" y="312" width="264" height="314" />
-            <image class="hp" data-part="l" style="--k:-0.69s" href="assets/images/logo-parts/black-l.png" x="592" y="302" width="237" height="296" />
-            <image class="hp" data-part="d1" style="--k:-0.92s" href="assets/images/logo-parts/black-d1.png" x="805" y="345" width="267" height="324" />
-            <image class="hp" data-part="to" style="--k:-1.15s" href="assets/images/logo-parts/black-to.png" x="386" y="603" width="271" height="150" />
-            <image class="hp" data-part="b2" style="--k:-1.38s" href="assets/images/logo-parts/black-b2.png" x="58" y="792" width="177" height="211" />
-            <image class="hp" data-part="len" style="--k:-1.61s" href="assets/images/logo-parts/black-len.png" x="229" y="730" width="414" height="251" />
-            <image class="hp" data-part="d2" style="--k:-1.84s" href="assets/images/logo-parts/black-d2.png" x="639" y="719" width="159" height="179" />
-            <image class="hp" data-part="in" style="--k:-2.07s" href="assets/images/logo-parts/black-in.png" x="796" y="640" width="271" height="248" />
-            <image class="hp" data-part="dot" style="--k:-2.30s" href="assets/images/logo-parts/black-dot.png" x="1066" y="796" width="63" height="63" />
-            <image class="hp" data-part="star" style="--k:-2.53s" href="assets/images/logo-parts/black-star.png" x="705" y="77" width="265" height="267" />
-          </mask>
-        </defs>
-        <g mask="url(#heroMask)">
-          <g class="hero__pics">
-            <image class="hero__pic" href="assets/images/kv-sunglasses.jpg" x="-40" y="-40" width="1280" height="1110" preserveAspectRatio="xMidYMid slice" />
-          </g>
-        </g>
-      </svg>
+    <h1 class="hero__lettering" aria-label="TOO BOLD TO BLEND IN.">
+      <!-- 레터링 조각 12개 : 조각 모양(mask)으로 같은 사진(.hp i)을 비춤 · 사진 교체 : css .hp i 의 background-image -->
+      <span class="hl" aria-hidden="true">
+          <span class="hp" data-part="too" style="left:2.417%;top:7.184%;width:78.417%;height:34.175%;--k:0.00s;-webkit-mask-image:url(assets/images/logo-parts/black-too.png);mask-image:url(assets/images/logo-parts/black-too.png)"><i style="left:-7.333%;top:-32.386%;width:136.026%;height:315.341%"></i></span>
+          <span class="hp" data-part="b1" style="left:2.167%;top:38.350%;width:28.500%;height:39.612%;--k:-0.23s;-webkit-mask-image:url(assets/images/logo-parts/black-b1.png);mask-image:url(assets/images/logo-parts/black-b1.png)"><i style="left:-19.298%;top:-106.618%;width:374.269%;height:272.059%"></i></span>
+          <span class="hp" data-part="o" style="left:28.667%;top:30.291%;width:22.000%;height:30.485%;--k:-0.46s;-webkit-mask-image:url(assets/images/logo-parts/black-o.png);mask-image:url(assets/images/logo-parts/black-o.png)"><i style="left:-145.455%;top:-112.102%;width:484.848%;height:353.503%"></i></span>
+          <span class="hp" data-part="l" style="left:49.333%;top:29.320%;width:19.750%;height:28.738%;--k:-0.69s;-webkit-mask-image:url(assets/images/logo-parts/black-l.png);mask-image:url(assets/images/logo-parts/black-l.png)"><i style="left:-266.667%;top:-115.541%;width:540.084%;height:375.000%"></i></span>
+          <span class="hp" data-part="d1" style="left:67.083%;top:33.495%;width:22.250%;height:31.456%;--k:-0.92s;-webkit-mask-image:url(assets/images/logo-parts/black-d1.png);mask-image:url(assets/images/logo-parts/black-d1.png)"><i style="left:-316.479%;top:-118.827%;width:479.401%;height:342.593%"></i></span>
+          <span class="hp" data-part="to" style="left:32.167%;top:58.544%;width:22.583%;height:14.563%;--k:-1.15s;-webkit-mask-image:url(assets/images/logo-parts/black-to.png);mask-image:url(assets/images/logo-parts/black-to.png)"><i style="left:-157.196%;top:-428.667%;width:472.325%;height:740.000%"></i></span>
+          <span class="hp" data-part="b2" style="left:4.833%;top:76.893%;width:14.750%;height:20.485%;--k:-1.38s;-webkit-mask-image:url(assets/images/logo-parts/black-b2.png);mask-image:url(assets/images/logo-parts/black-b2.png)"><i style="left:-55.367%;top:-394.313%;width:723.164%;height:526.066%"></i></span>
+          <span class="hp" data-part="len" style="left:19.083%;top:70.874%;width:34.500%;height:24.369%;--k:-1.61s;-webkit-mask-image:url(assets/images/logo-parts/black-len.png);mask-image:url(assets/images/logo-parts/black-len.png)"><i style="left:-64.976%;top:-306.773%;width:309.179%;height:442.231%"></i></span>
+          <span class="hp" data-part="d2" style="left:53.250%;top:69.806%;width:13.250%;height:17.379%;--k:-1.84s;-webkit-mask-image:url(assets/images/logo-parts/black-d2.png);mask-image:url(assets/images/logo-parts/black-d2.png)"><i style="left:-427.044%;top:-424.022%;width:805.031%;height:620.112%"></i></span>
+          <span class="hp" data-part="in" style="left:66.333%;top:62.136%;width:22.583%;height:24.078%;--k:-2.07s;-webkit-mask-image:url(assets/images/logo-parts/black-in.png);mask-image:url(assets/images/logo-parts/black-in.png)"><i style="left:-308.487%;top:-274.194%;width:472.325%;height:447.581%"></i></span>
+          <span class="hp" data-part="dot" style="left:88.833%;top:77.282%;width:5.250%;height:6.117%;--k:-2.30s;-webkit-mask-image:url(assets/images/logo-parts/black-dot.png);mask-image:url(assets/images/logo-parts/black-dot.png)"><i style="left:-1755.556%;top:-1326.984%;width:2031.746%;height:1761.905%"></i></span>
+          <span class="hp" data-part="star" style="left:58.750%;top:7.476%;width:22.083%;height:25.922%;--k:-2.53s;-webkit-mask-image:url(assets/images/logo-parts/black-star.png);mask-image:url(assets/images/logo-parts/black-star.png)"><i style="left:-281.132%;top:-43.820%;width:483.019%;height:415.730%"></i></span>
+      </span>
     </h1>
   </div>
   <p class="hero__cue">Move · Click · Scroll</p>
@@ -475,6 +467,6 @@
 
 <script src="js/main.js?v=20261206b"></script>
 <script src="js/logo-motion.js?v=20261206"></script>
-<script src="js/hero.js?v=20261206"></script>
+<script src="js/hero.js?v=20261206d"></script>
 </body>
 </html>

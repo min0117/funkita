@@ -78,10 +78,13 @@
 
   /* 3) 별 패럴랙스 -------------------------------------------------------- */
   const stars = [...hero.querySelectorAll(".hero__stars img")];
+  const hl = hero.querySelector(".hl");
   let tx = 0, ty = 0, x = 0, y = 0, raf = null;
   const loop = () => {
     x += (tx - x) * .06; y += (ty - y) * .06;
     stars.forEach((s) => { const d = parseFloat(s.style.getPropertyValue("--d")) || 1; s.style.translate = `${-x * 60 * d}px ${-y * 50 * d}px`; });
+    // 레터링 기울기 + 안쪽 사진 패럴랙스
+    if (hl) { hl.style.transform = `perspective(1200px) rotateY(${x * 9}deg) rotateX(${-y * 7}deg) translate3d(${x * 14}px, ${y * 10}px, 0)`; hl.style.setProperty("--mx", `${-x * 26}px`); hl.style.setProperty("--my", `${-y * 26}px`); }
     raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(loop) : null;
   };
 
