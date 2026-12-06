@@ -100,11 +100,11 @@
     window.addEventListener("resize", fit);
     /* 흰 물이 아래에서부터 출렁이며 차올라 글자를 채움 (수면은 하나로 이어짐) */
     const fill = (dur) => waters.map(({ w }) => w.animate([
-      { transform: "translateY(102%) rotate(0deg)" },
-      { transform: "translateY(70%) rotate(-2.5deg)", offset: .3 },
-      { transform: "translateY(38%) rotate(2deg)", offset: .62 },
-      { transform: "translateY(-10%) rotate(0deg)" },
-    ], { duration: dur, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "both" }));
+      { transform: "translateY(102%) rotate(0deg)", easing: "cubic-bezier(.3,.1,.6,.9)" },
+      { transform: "translateY(66%) rotate(-2.2deg)", offset: .34, easing: "cubic-bezier(.4,.2,.5,.95)" },
+      { transform: "translateY(30%) rotate(1.6deg)", offset: .7, easing: "cubic-bezier(.35,.3,.3,1)" },
+      { transform: "translateY(-12%) rotate(0deg)" },
+    ], { duration: dur, fill: "both" }));
     /* 별만 — 포인트 컬러로 몇 개만, 크기는 작게 · 크게 섞어서 */
     const COLORS = ["#E8BC50", "#E58CA4", "#FFFFFF", "#64B2C4", "#F4EDE3", "#F2A07B"];
     const burst = (n = 6) => {
@@ -127,21 +127,28 @@
         ], { duration: 1400 + Math.random() * 400, delay: k * 40, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => el.remove();
       }
     };
+    let timers = [];
     const play = () => {
-      root.classList.remove("is-idle", "is-done", "is-full");
+      root.classList.remove("is-idle", "is-done", "is-full", "is-settled");
       clearTimeout(loopT);
+      timers.forEach(clearTimeout); timers = [];
       anims.forEach((a) => a.cancel());
       anims = [];
-      if (reduce) { root.classList.add("is-idle", "is-done", "is-full"); return; }
+      if (reduce) { root.classList.add("is-idle", "is-done", "is-full", "is-settled"); return; }
       root.classList.add("is-playing");
       // ① 아무것도 없는 상태에서 흰 글씨가 아래부터 물처럼 차오름
-      const FILL = 2600;
+      const FILL = 2250;
       anims.push(...fill(FILL));
-      // ② 다 채워지는 순간 별이 생김 (+ 작은 별들이 터짐)
+      // ② 다 채워지는 순간 : 물이 꼭대기에 닿아 글자가 살짝 눌렸다 펴짐 + 별이 생김 + 작은 별들이 터짐
       const starI = parts.findIndex((p) => p.dataset.part === "star");
-      anims.push(imgs[starI].animate(KF.spin, { duration: 1000, delay: FILL - 80, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
-      setTimeout(() => { root.classList.add("is-full"); burst(7); }, FILL + 120);
-      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1400);
+      anims.push(imgs[starI].animate(KF.spin, { duration: 900, delay: FILL - 150, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
+      timers.push(setTimeout(() => {
+        root.classList.add("is-full");
+        stage.animate([{ scale: 1 }, { scale: "1.035 .965", offset: .3 }, { scale: ".99 1.015", offset: .65 }, { scale: 1 }], { duration: 650, easing: "ease-out" });
+        burst(7);
+        timers.push(setTimeout(() => root.classList.add("is-settled"), 350));
+      }, FILL - 60));
+      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1900);
     };
 
     /* 원래 로고 모션의 '바운스' — 통통 튀며 커졌다 돌아오고, 블루·핑크 궤도가 감싸고, 작은 물방울 표시가 튐 */
