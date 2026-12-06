@@ -125,9 +125,9 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
    ========================================================================== */
 .hero { --muted-blue: #8EAAB8; --mint: #AAC1BB; height: 320vh; background: var(--paper); }
 .hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
-/* 화면 폭 가득한 흰색 워드마크 */
-.hero__band { position: absolute; z-index: 4; left: 0; right: 0; top: 30vh; height: auto; overflow: visible; clip-path: inset(0 100% 0 0); pointer-events: none; }
-.hero__wordmark { display: block; width: 96vw; margin-left: 2vw; max-width: none; }
+/* 하단 워드마크 띠 (뮤트 블루) */
+.hero__band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 30%; background: var(--muted-blue); overflow: hidden; clip-path: inset(100% 0 0 0); }
+.hero__wordmark { position: absolute; left: -1.5%; bottom: -4%; width: 103%; max-width: none; opacity: .92; }
 /* 패턴 타일 */
 .hero__tiles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .tile { position: absolute; overflow: hidden; will-change: transform; clip-path: inset(100% 0 0 0); }
@@ -141,27 +141,25 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 /* 화보 : 화면 전체 크기 이미지를 clip-path 로 잘라 보여줌 */
 .hero__shot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 3; overflow: hidden; clip-path: inset(50% 50% 50% 50%); }
 .hero__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; transform-origin: 50% 30%; }
-/* 캠페인 로고 (흰색) — 워드마크 오른쪽 아래로 겹침 */
-.hero__title { position: absolute; z-index: 5; margin: 0; right: 3vw; top: 40vh; height: 56vh; aspect-ratio: 1200 / 1030; pointer-events: none; will-change: transform; filter: drop-shadow(0 6px 24px rgba(20,30,40,.25)); }
+/* 캠페인 로고 */
+.hero__title { position: absolute; z-index: 5; margin: 0; left: 3.5vw; top: 17vh; height: 72vh; aspect-ratio: 1200 / 1030; pointer-events: none; will-change: transform; }
 .hero__title .hl { position: absolute; inset: 0; }
 .hp { position: absolute; display: block; }
 .hp img { width: 100%; display: block; }
 html.js .hero__title .hp { opacity: 0; }
-/* 필름 그레인 */
-.hero__grain { position: absolute; inset: -50%; z-index: 4; pointer-events: none; opacity: 0; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain .9s steps(4) infinite; transition: opacity .8s; }
-html.is-intro-done .hero__grain { opacity: .55; }
-@keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-4%,3%); } 50% { transform: translate(3%,-5%); } 75% { transform: translate(-2%,-2%); } }
-.hero__shot::after { content: ""; position: absolute; inset: 0; background: rgba(28,40,52,.18); pointer-events: none; }
-/* 에디토리얼 UI — 위쪽 칼럼 + 아래 (Scroll) /00 */
-.hero__ui { position: absolute; inset: 0; z-index: 6; pointer-events: none; font-family: var(--en); text-transform: uppercase; color: #fff; }
-.hk { position: absolute; font-size: 12px; line-height: 1.35; letter-spacing: .02em; }
-.hk--c1 { left: 18vw; top: 30px; }
-.hk--c2 { left: 50vw; top: 30px; max-width: 26vw; }
-.hk--c3 { right: var(--g); top: 72px; text-align: right; }
-.hk--bl { left: var(--g); bottom: 24px; font-size: 14px; }
-.hk--br { right: var(--g); bottom: 24px; font-size: 14px; }
+/* 에디토리얼 UI */
+.hero__ui { position: absolute; inset: 0; z-index: 6; pointer-events: none; font-family: var(--en); text-transform: uppercase; color: var(--ink); }
+.hk { position: absolute; font-size: 11px; line-height: 1.45; letter-spacing: .08em; }
+.hk b { font-weight: 400; color: var(--pink); }
+.hk--tl { left: var(--g); top: 88px; }
+.hk--tr { right: var(--g); top: 88px; }
+.hk--cap { left: 43.5vw; top: calc(8vh - 22px); }
+.hk--credit { right: var(--g); top: 108px; text-align: right; color: var(--muted); }
+.hero__msg { position: absolute; left: var(--g); top: 128px; font-family: var(--kr); text-transform: none; font-weight: 700; font-size: clamp(14px, 1.05vw, 19px); line-height: 1.45; letter-spacing: -.01em; }
+.hero__scroll { position: absolute; left: 50%; bottom: 3.2vh; display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .14em; color: #fff; transform: translateX(-50%); }
+.hero__scroll i { position: relative; width: 64px; height: 1px; background: rgba(255,255,255,.45); overflow: hidden; }
+.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: #fff; animation: scrollLine 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes scrollLine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 html.js .hero__ui > * { opacity: 0; }
 html.is-intro-done .hero__ui > * { opacity: var(--ui, 1); transition: opacity .5s; }
 /* 다음 섹션(잉크색)으로 이어지는 막 */
@@ -170,14 +168,16 @@ html.is-intro-done .hero__ui > * { opacity: var(--ui, 1); transition: opacity .5
 html.is-intro { overflow: hidden; }
 html.is-intro body { overflow: hidden; }
 @media (max-width: 1100px) {
-  .hero__title { height: auto; width: 62vw; top: 46vh; }
-  .hk--c1 { left: var(--g); top: 70px; } .hk--c2 { left: 40vw; top: 70px; max-width: 40vw; } .hk--c3 { display: none; }
+  .hero__title { height: auto; width: 74vw; top: 14vh; }
+  .hk--cap { display: none; }
 }
 @media (max-width: 760px) {
-  .hero__band { top: 31vh; }
-  .hero__title { width: 86vw; right: 4vw; top: 44vh; }
-  .hk--c2 { left: var(--g); top: 112px; max-width: 80vw; }
-}
+  .hero__band { height: 22%; }
+  .hero__title { width: 92vw; left: 4vw; top: 34vh; }
+  .hk--tl { top: 70px; }
+  .hk--tr { top: 70px; }
+  .hk--credit { display: none; }
+  .hero__msg { top: 108px; font-size: 13px; }
 }
 
 /* ==========================================================================
