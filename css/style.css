@@ -480,7 +480,7 @@ html.js .patterns__strip.is-in i { clip-path: inset(0 0 0 0); }
 /* ==========================================================================
    08 SOCIAL
    ========================================================================== */
-.feed { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 80px); align-items: start; }
+.feed { margin-top: var(--space); clear: both; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 80px); align-items: start; }
 .feed__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .feed__grid img { width: 100%; aspect-ratio: .72; object-fit: cover; }
 html.js .feed__grid img { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-io); }
@@ -679,7 +679,8 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 
 /* 7.2 Extra mockups */
 .mockup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 30px); margin-top: clamp(80px, 10vw, 180px); }
-.mockup-pair .mockup:nth-child(2) { margin-top: 12vh; }
+.mockup-pair { align-items: start; }
+.mockup-pair .mockup:nth-child(2) { margin-top: 8vh; }
 
 /* 7.5 Web & App — 페이지가 스크롤됨 */
 .devices { --p: 1; height: 520vh; margin-top: var(--space); }
