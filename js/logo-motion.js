@@ -64,9 +64,55 @@
 
   function init(root) {
     const parts = [...root.querySelectorAll("[data-part]")];
-    const imgs = parts.map((p) => p.querySelector("img"));
+    // 글자 이미지 + 패턴 레이어를 함께 움직이도록 감싸기
+    const imgs = parts.map((p) => {
+      const w = document.createElement("span");
+      w.className = "lm__in";
+      const im = p.querySelector("img");
+      p.insertBefore(w, im); w.appendChild(im);
+      return w;
+    });
     const stage = root.querySelector(".lm__stage");
     let anims = [];
+
+    /* 화려하게 ① : 글자 조각마다 수영복 패턴 레이어 (조각 모양으로 잘림) */
+    const PATS = ["photo-01|62% 78%|320%", "feed-09|62% 58%|260%", "feed-06|55% 86%|280%", "photo-05|80% 92%|340%", "feed-04|62% 72%|260%", "photo-03|48% 72%|340%"];
+    const pats = parts.map((p, i) => {
+      const src = p.querySelector("img").getAttribute("src");
+      const [n, pos, size] = PATS[i % PATS.length].split("|");
+      const s = document.createElement("i");
+      s.className = "lm__pat";
+      s.style.cssText = `-webkit-mask-image:url(${src});mask-image:url(${src});background-image:url(assets/images/${n}.jpg);background-position:${pos};background-size:${size}`;
+      if (p.dataset.part !== "star") p.querySelector(".lm__in").appendChild(s);   // 별은 원래 노랑 유지
+      return s;
+    });
+    /* 화려하게 ② : 로고 뒤에서 터져 나오는 패턴 타일 · 별 */
+    const burstBox = document.createElement("div");
+    burstBox.className = "lm__burst";
+    root.insertBefore(burstBox, stage);
+    const BURST = ["poster-01", "feed-02", "photo-01", "feed-06", "poster-03", "feed-08", "photo-04", "feed-09", "photo-05", "feed-04"];
+    const burst = (n = 10) => {
+      const r = root.getBoundingClientRect();
+      for (let k = 0; k < n; k++) {
+        const star = k % 3 === 2;
+        const el = document.createElement(star ? "img" : "i");
+        if (star) { el.src = "assets/images/symbol-star.svg"; el.className = "lm__spark"; }
+        else { el.className = "lm__chip"; el.style.backgroundImage = `url(assets/images/thumbs/${BURST[(k + Math.floor(Math.random() * 10)) % BURST.length]}.jpg)`; }
+        burstBox.appendChild(el);
+        const ang = (k / n) * Math.PI * 2 + Math.random() * .5;
+        const dist = r.width * (.28 + Math.random() * .16);
+        const rot = (Math.random() - .5) * 80;
+        el.animate([
+          { transform: "translate(-50%,-50%) translate(0,0) scale(.2) rotate(0deg)", opacity: 0 },
+          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist * .6}px, ${Math.sin(ang) * dist * .45}px) scale(1) rotate(${rot * .5}deg)`, opacity: 1, offset: .35 },
+          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist * .75 + 30}px) scale(.85) rotate(${rot}deg)`, opacity: 0 },
+        ], { duration: 1500 + Math.random() * 400, delay: k * 18, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => el.remove();
+      }
+    };
+    /* 화려하게 ③ : 패턴이 글자를 훑고 지나감 */
+    const flash = (delay = 0) => pats.forEach((s, i) => s.animate([
+      { opacity: 0, backgroundPosition: s.style.backgroundPosition }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .7 }, { opacity: 0 },
+    ], { duration: 900, delay: delay + i * 45, easing: "ease-out" }));
 
     const play = () => {
       root.classList.remove("is-idle", "is-done");
@@ -79,14 +125,19 @@
         const [delay, kind] = PLAN[p.dataset.part] || [0, "pop"];
         anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       });
+      parts.forEach((p, i) => {
+        const [delay] = PLAN[p.dataset.part] || [0];
+        pats[i].animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 1100, delay: delay + 250, easing: "ease-in", fill: "backwards" });
+      });
       const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
+      setTimeout(() => burst(14), last - 200);
       clearTimeout(loopT);
       loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
     };
 
     /* 원래 로고 모션의 '바운스' — 통통 튀며 커졌다 돌아오고, 블루·핑크 궤도가 감싸고, 작은 물방울 표시가 튐 */
-    const sws = [...root.querySelectorAll(".lm__sw")];
-    const ticks = [...root.querySelectorAll(".lm__ticks")];
+    const sws = [];
+    const ticks = [];
     const starImg = root.querySelector('[data-part="star"] img');
     let loopT = null, inView = true;
     const boing = () => {
@@ -99,6 +150,8 @@
       ticks.forEach((t, i) => t.animate([
         { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
       ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
+      burst(10);
+      flash(60);
       if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
       clearTimeout(loopT);
       loopT = setTimeout(() => { if (inView && !document.hidden) boing(); else loopT = setTimeout(boing, 1500); }, 3800);

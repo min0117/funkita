@@ -43,13 +43,8 @@
     const pad = m ? .06 : .05, gap = Math.max(6, W * .009);
     const gw = W * (1 - pad * 2), gh = H * (m ? .76 : .74), gx = W * pad, gy = H * (m ? .13 : .14);
     const cw = (gw - gap * (grid.cols - 1)) / grid.cols, ch = (gh - gap * (grid.rows - 1)) / grid.rows;
-    const shotR = m ? { x: W * .3, y: H * .1, w: W * .66, h: H * .58 }
-               : t ? { x: W * .42, y: H * .07, w: W * .5, h: H * .99 }
-                   : { x: W * .43, y: H * .08, w: W * .37, h: H * .98 };   // 아래로 화면 밖까지
-    // 남는 6장 [x, y, 너비, 각도, 스크롤 속도] (vw/vh 비율)
-    const S = m
-      ? [[.03, .58, .18, -8, .5], [.74, .7, .22, 9, 1.1], [.06, .8, .18, 6, .8], [.8, .2, .16, 12, .35], [.62, .9, .16, -6, 1.3], [.58, .03, .13, -12, .6]]
-      : [[.86, .24, .1, 7, .5], [.91, .55, .11, -10, .9], [.37, .03, .065, -12, .35], [.02, .63, .085, 9, 1.2], [.8, .76, .12, -5, 1.4], [.41, .83, .075, 14, .75]];
+    const shotR = { x: 0, y: 0, w: W, h: H };                       // 화보는 화면 전체로
+    const S = [];                                                     // 남는 타일 없음 — 화보 한 장으로 정리
     return { W, H, grid, gap, gx, gy, cw, ch, shotR, S };
   };
   let L = layout();
@@ -173,8 +168,8 @@
       B.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 120, fill: "forwards" });
       a.onfinish = () => { shot.style.clipPath = "none"; a.cancel(); onBox(0); };
       // 워드마크 띠
-      band.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 800, delay: 200, easing: EO, fill: "forwards" });
-      wordmark.animate([{ transform: "translateX(38%)" }, { transform: "translateX(0)" }], { duration: 1200, delay: 200, easing: EO, fill: "forwards" });
+      band.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 900, delay: 350, easing: EO, fill: "forwards" });
+      wordmark.animate([{ transform: "translateX(18%) skewX(-12deg)" }, { transform: "none" }], { duration: 1100, delay: 350, easing: EO, fill: "forwards" });
     }, 1700);
 
     // ⑤ 캠페인 로고 : 조각마다 다른 방향에서 잘려 들어옴 (기울어진 틀 → 제자리)
@@ -207,18 +202,19 @@
     // 타이틀 : 빠르게 위로 빠짐
     title.style.transform = `translate3d(0, ${-p * 1.25 * L.H}px, 0) rotate(${-p * 5}deg)`;
     // 워드마크 띠 : 느리게 옆으로
-    band.style.transform = `translate3d(0, ${p * .25 * L.H}px, 0)`;
-    wordmark.style.translate = `${-p * 35}vw 0`;
+    band.style.transform = `translate3d(0, ${-p * .35 * L.H}px, 0)`;
+    wordmark.style.translate = `${-p * 45}vw 0`;
     // 타일 : 각자 다른 속도로 위로
     tiles.forEach((t) => { if (t.keep >= 0) t.el.style.translate = `0 ${-p * (t.speed || 1) * L.H}px`; });
     // 화보 : 마스크가 열리며 전체 화면으로
-    onBox(smooth(clamp(p / .55)));
-    shotImg.style.translate = `0 ${-p * 6}%`;
+    onBox(0);
+    shotImg.style.translate = `0 ${p * 8}%`;
+    shotImg.style.scale = String(1 + p * .12);
     // UI 흐려짐
     ui.style.setProperty("--ui", (1 - clamp(p * 5)).toFixed(3));
     ui.style.opacity = (1 - clamp(p * 5)).toFixed(3);
     // 잉크색 막이 아래에서 올라와 다음 섹션(01 캠페인 로고)과 이어짐
-    const k = smooth(clamp((p - .62) / .33));
+    const k = smooth(clamp((p - .5) / .45));
     ink.style.clipPath = `inset(${(1 - k) * 100}% 0 0 0)`;
   };
   let ticking = false;
