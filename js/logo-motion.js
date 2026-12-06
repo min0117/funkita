@@ -79,27 +79,56 @@
     const burstBox = document.createElement("div");
     burstBox.className = "lm__burst";
     root.insertBefore(burstBox, stage);
-    /* 파도 — 로고 아래에서 일렁이는 두 겹의 물결 (수영복 브랜드다운 바다 · 수영장) */
-    const sea = document.createElement("div");
-    sea.className = "lm__sea";
-    sea.innerHTML = '<i class="lm__wave lm__wave--back"></i><i class="lm__wave lm__wave--front"></i>';
-    root.insertBefore(sea, stage);
-    const swell = (amp = 1.5, dur = 1100) => sea.animate([
-      { transform: "scaleY(1)" }, { transform: `scaleY(${amp})`, offset: .3 }, { transform: `scaleY(${1 - (amp - 1) * .25})`, offset: .62 }, { transform: "scaleY(1)" },
-    ], { duration: dur, easing: "cubic-bezier(.3,.7,.4,1)" });
-    /* 물방울 — 파도에서 튀어오름 */
+    /* 파도 — 글자 안으로 물이 차오름. 조각마다 글자 모양으로 잘린 물 레이어를 두고,
+       물 레이어는 모두 '스테이지 전체' 좌표를 공유해 하나의 수면처럼 이어짐 */
+    const waters = [];
+    parts.forEach((p) => {
+      if (p.dataset.part === "star") return;               // 별은 노랑 그대로
+      const src = p.querySelector("img").getAttribute("src");
+      const f = document.createElement("i");
+      f.className = "lm__fill";
+      f.style.cssText = `-webkit-mask-image:url(${src});mask-image:url(${src})`;
+      f.innerHTML = '<i class="lm__water"><i class="lm__wave lm__wave--back"></i><i class="lm__wave lm__wave--front"></i></i>';
+      p.querySelector(".lm__in").appendChild(f);
+      waters.push({ p, w: f.firstChild });
+    });
+    const fit = () => {
+      const W = stage.offsetWidth, H = stage.offsetHeight;
+      waters.forEach(({ p, w }) => Object.assign(w.style, { left: -p.offsetLeft + "px", top: -p.offsetTop + "px", width: W + "px", height: H + "px" }));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    const LEVEL = "57%";                                    // 수면 높이 (스테이지 위에서부터)
+    const water = (kf, opt) => waters.map(({ w }) => w.animate(kf, opt));
+    const fill = () => water([
+      { transform: "translateY(100%) rotate(0deg)" },
+      { transform: "translateY(49%) rotate(-3deg)", offset: .55 },
+      { transform: "translateY(61%) rotate(2deg)", offset: .78 },
+      { transform: `translateY(${LEVEL}) rotate(0deg)` },
+    ], { duration: 1700, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
+    const slosh = () => water([
+      { transform: `translateY(${LEVEL}) rotate(0deg)` },
+      { transform: "translateY(50%) rotate(-4deg)", offset: .28 },
+      { transform: "translateY(62%) rotate(3deg)", offset: .6 },
+      { transform: `translateY(${LEVEL}) rotate(0deg)` },
+    ], { duration: 1300, easing: "ease-in-out", fill: "forwards" });
+    const empty = () => waters.forEach(({ w }) => { w.getAnimations().forEach((a) => a.cancel()); w.style.transform = "translateY(100%)"; });
+    /* 물방울 — 수면에서 튀어오름 */
+    const drops = document.createElement("div");
+    drops.className = "lm__drops";
+    stage.appendChild(drops);
     const splash = (n = 6) => {
-      const r = root.getBoundingClientRect();
+      const r = stage.getBoundingClientRect();
       for (let k = 0; k < n; k++) {
         const el = document.createElement("i");
         el.className = "lm__drop";
-        el.style.left = (12 + Math.random() * 76) + "%";
-        el.style.setProperty("--c", k % 3 ? "#FFFFFF" : "#BFE3EC");
-        sea.appendChild(el);
-        const h = r.height * (.12 + Math.random() * .2), dx = (Math.random() - .5) * r.width * .08;
+        el.style.left = (8 + Math.random() * 84) + "%";
+        el.style.setProperty("--c", k % 3 ? "#FFFFFF" : "#8DD3E0");
+        drops.appendChild(el);
+        const h = r.height * (.14 + Math.random() * .22), dx = (Math.random() - .5) * r.width * .1;
         const sc = .5 + Math.random() * .9;
         el.animate([
-          { transform: `translate(0,0) scale(${sc})`, opacity: 1 },
+          { transform: `translate(0,0) scale(${sc})`, opacity: 0 },
           { transform: `translate(${dx * .6}px, ${-h}px) scale(${sc})`, opacity: 1, offset: .45, easing: "cubic-bezier(.5,0,1,1)" },
           { transform: `translate(${dx}px, 0) scale(${sc * .6})`, opacity: 0 },
         ], { duration: 900 + Math.random() * 400, delay: k * 50, easing: "cubic-bezier(0,.6,.4,1)" }).onfinish = () => el.remove();
@@ -138,9 +167,9 @@
         const [delay, kind] = PLAN[p.dataset.part] || [0, "pop"];
         anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       });
-      anims.push(sea.animate([{ translate: "0 100%" }, { translate: "0 0" }], { duration: 1100, delay: 60, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
+      empty();
       const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
-      setTimeout(() => { burst(6); swell(1.7, 1300); splash(8); }, last - 200);
+      setTimeout(() => { burst(6); fill(); splash(8); }, last - 200);
       clearTimeout(loopT);
       loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
     };
@@ -161,7 +190,7 @@
         { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
       ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
       burst(3);
-      swell(1.35, 1000);
+      slosh();
       splash(4);
       if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
       clearTimeout(loopT);

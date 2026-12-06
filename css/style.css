@@ -536,13 +536,16 @@ html.js .palette.is-in .swatch { clip-path: inset(0 0 0 0); }
 .roll__c::after { top: 100%; }
 a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before, button:hover .roll__c::after { transform: translateY(-100%); }
 
-/* 로고 모션 — 파도 */
-.lm__sea { position: absolute; left: 0; right: 0; bottom: 0; height: 17%; z-index: 1; pointer-events: none; transform-origin: 50% 100%; translate: 0 100%; }
-.lm__wave { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background-repeat: repeat-x; background-size: 240px 100%; }
-.lm__wave--back { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2260%22%20viewBox%3D%220%200%20240%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%20V60%20H0%20Z%22%20fill%3D%22%236E9FCB%22/%3E%3C/svg%3E"); bottom: 18%; animation: lmWave 9s linear infinite reverse; }
-.lm__wave--front { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2260%22%20viewBox%3D%220%200%20240%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%20V60%20H0%20Z%22%20fill%3D%22%2364B2C4%22/%3E%3Cpath%20d%3D%22M0%2022%20C30%206%2090%206%20120%2022%20S210%2038%20240%2022%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22/%3E%3C/svg%3E"); animation: lmWave 6s linear infinite; }
-@keyframes lmWave { to { background-position-x: 240px; } }
-.lm__drop { position: absolute; bottom: 60%; width: clamp(8px, .9vw, 14px); aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+/* 로고 모션 — 글자 안으로 차오르는 물 (js/logo-motion.js) */
+.lm__fill { position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.lm__water { position: absolute; display: block; transform: translateY(100%); transform-origin: 50% 0; }
+.lm__water::after { content: ""; position: absolute; left: -20%; right: -20%; top: 5.5%; bottom: -60%; background: #8DD3E0; }
+.lm__wave { position: absolute; left: -20%; right: -20%; height: 6%; background-repeat: repeat-x; background-size: 25% 100%; z-index: 1; }
+.lm__wave--back { top: -1.5%; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2240%22%20viewBox%3D%220%200%20240%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2014%20C30%202%2090%202%20120%2014%20S210%2026%20240%2014%20V40%20H0%20Z%22%20fill%3D%22%23C9EAF0%22/%3E%3C/svg%3E"); animation: lmWave 5s linear infinite reverse; }
+.lm__wave--front { top: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2240%22%20viewBox%3D%220%200%20240%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2014%20C30%202%2090%202%20120%2014%20S210%2026%20240%2014%20V40%20H0%20Z%22%20fill%3D%22%238DD3E0%22/%3E%3Cpath%20d%3D%22M0%2014%20C30%202%2090%202%20120%2014%20S210%2026%20240%2014%22%20fill%3D%22none%22%20stroke%3D%22%232F7FA8%22%20stroke-width%3D%223%22/%3E%3C/svg%3E"); animation: lmWave 3.2s linear infinite; }
+@keyframes lmWave { to { background-position-x: 33.3333%; } }
+.lm__drops { position: absolute; left: 0; right: 0; top: 57%; height: 0; z-index: 3; pointer-events: none; }
+.lm__drop { position: absolute; top: 0; width: clamp(7px, .8vw, 13px); aspect-ratio: 1; border-radius: 50%; background: var(--c); }
 
 /* 로고 모션 — 별 버스트 (색은 --c) */
 .lm__star { position: absolute; left: 0; top: 0; width: clamp(30px, 3.4vw, 60px); aspect-ratio: 1; opacity: 0; background: var(--c); -webkit-mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; }
