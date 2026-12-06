@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F2EEE7" />
   <link rel="icon" href="assets/images/slogan-lettering-black.png" />
   <link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261206d" />
+  <link rel="stylesheet" href="css/style.css?v=20261206e" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -38,50 +38,58 @@
 <!-- =====================================================================
      MAIN
      ===================================================================== -->
-<section class="room hero" id="main" data-num="00" data-title="Main" data-progress="exit">
-  <div class="hero__top">
-    <p class="hero__corner">FUNKITA<br>BRAND CAMPAIGN<br>ARCHIVE</p>
-    <nav class="hero__nav" aria-label="바로가기">
-      <a href="#logo">Logo</a>
-      <a href="#guide">Visual</a>
-      <a href="#contents">Contents</a>
-    </nav>
-    <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
+<!-- 로딩 화면 (js/hero.js 가 이미지 로딩 후 열어 줌) -->
+<div class="loader" aria-hidden="true">
+  <img src="assets/images/logo-parts/white-star.png" alt="" class="loader__star" />
+  <p class="loader__count"><span>000</span></p>
+  <p class="loader__txt">TOO BOLD TO BLEND IN. — Loading the pool</p>
+</div>
+
+<section class="room hero" id="main" data-num="00" data-title="Main" data-progress="sticky">
+  <div class="hero__sticky">
+    <!-- 첫 화면 (js/hero.js)
+         · 깊은 수영장 배경 + 물빛 일렁임 (.hero__water)
+         · 캠페인 이미지 40장이 3D 공간을 떠다니며 다가옴 (.hero__field · 이미지 목록은 hero.js 의 WORKS)
+         · 마우스로 시점 이동 / 스크롤하면 이미지 사이로 빠르게 다이브
+         · 흰색 레터링 12조각이 날아와 조립 · 클릭하면 다시 조립 -->
+    <div class="hero__water" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero__space" aria-hidden="true"><div class="hero__field"></div></div>
+    <div class="hero__stars" aria-hidden="true">
+      <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:8%;--y:30%;--s:54px;--d:.6;--r:22s" />
+      <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:88%;--y:22%;--s:38px;--d:1.1;--r:16s" />
+      <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:14%;--y:80%;--s:32px;--d:1.4;--r:13s" />
+      <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:90%;--y:74%;--s:64px;--d:.8;--r:26s" />
+    </div>
+    <div class="hero__top">
+      <p class="hero__corner">FUNKITA<br>BRAND CAMPAIGN<br>ARCHIVE</p>
+      <nav class="hero__nav" aria-label="바로가기">
+        <a href="#logo">Logo</a>
+        <a href="#guide">Visual</a>
+        <a href="#contents">Contents</a>
+      </nav>
+      <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
+    </div>
+    <div class="hero__stage">
+      <h1 class="hero__lettering" aria-label="TOO BOLD TO BLEND IN.">
+        <span class="hl" aria-hidden="true">
+          <span class="hp" data-part="too" style="left:2.417%;top:7.184%;width:78.417%;--k:0.00s"><img src="assets/images/logo-parts/white-too.png" alt="" /></span>
+          <span class="hp" data-part="b1" style="left:2.167%;top:38.350%;width:28.500%;--k:-0.23s"><img src="assets/images/logo-parts/white-b1.png" alt="" /></span>
+          <span class="hp" data-part="o" style="left:28.667%;top:30.291%;width:22.000%;--k:-0.46s"><img src="assets/images/logo-parts/white-o.png" alt="" /></span>
+          <span class="hp" data-part="l" style="left:49.333%;top:29.320%;width:19.750%;--k:-0.69s"><img src="assets/images/logo-parts/white-l.png" alt="" /></span>
+          <span class="hp" data-part="d1" style="left:67.083%;top:33.495%;width:22.250%;--k:-0.92s"><img src="assets/images/logo-parts/white-d1.png" alt="" /></span>
+          <span class="hp" data-part="to" style="left:32.167%;top:58.544%;width:22.583%;--k:-1.15s"><img src="assets/images/logo-parts/white-to.png" alt="" /></span>
+          <span class="hp" data-part="b2" style="left:4.833%;top:76.893%;width:14.750%;--k:-1.38s"><img src="assets/images/logo-parts/white-b2.png" alt="" /></span>
+          <span class="hp" data-part="len" style="left:19.083%;top:70.874%;width:34.500%;--k:-1.61s"><img src="assets/images/logo-parts/white-len.png" alt="" /></span>
+          <span class="hp" data-part="d2" style="left:53.250%;top:69.806%;width:13.250%;--k:-1.84s"><img src="assets/images/logo-parts/white-d2.png" alt="" /></span>
+          <span class="hp" data-part="in" style="left:66.333%;top:62.136%;width:22.583%;--k:-2.07s"><img src="assets/images/logo-parts/white-in.png" alt="" /></span>
+          <span class="hp" data-part="dot" style="left:88.833%;top:77.282%;width:5.250%;--k:-2.30s"><img src="assets/images/logo-parts/white-dot.png" alt="" /></span>
+          <span class="hp" data-part="star" style="left:58.750%;top:7.476%;width:22.083%;--k:-2.53s"><img src="assets/images/logo-parts/white-star.png" alt="" /></span>
+        </span>
+      </h1>
+    </div>
+    <p class="hero__cue"><span>40 Works · Scroll to dive</span></p>
+    <div class="hero__fade" aria-hidden="true"></div>
   </div>
-  <!-- 첫 화면 인터랙션 (js/hero.js)
-       · 레터링 12조각이 날아와 조립 → 물결처럼 흔들림 · 클릭하면 다시 조립
-       · 마우스를 움직이면 캠페인 사진이 커서를 따라 튀어나옴 (.hero__trail)
-       · 노란 별이 떠다니며 마우스를 따라 움직임 (.hero__stars)
-       · 레터링 안 사진 교체 : hero__pic 의 href -->
-  <div class="hero__trail" aria-hidden="true"></div>
-  <div class="hero__stars" aria-hidden="true">
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:9%;--y:30%;--s:64px;--d:.6;--r:22s" />
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:86%;--y:24%;--s:44px;--d:1.1;--r:16s" />
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:15%;--y:78%;--s:38px;--d:1.4;--r:13s" />
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:90%;--y:72%;--s:76px;--d:.8;--r:26s" />
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:24%;--y:52%;--s:26px;--d:1.8;--r:11s" />
-    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:78%;--y:50%;--s:30px;--d:1.6;--r:12s" />
-  </div>
-  <div class="hero__stage">
-    <h1 class="hero__lettering" aria-label="TOO BOLD TO BLEND IN.">
-      <!-- 레터링 조각 12개 : 조각 모양(mask)으로 같은 사진(.hp i)을 비춤 · 사진 교체 : css .hp i 의 background-image -->
-      <span class="hl" aria-hidden="true">
-          <span class="hp" data-part="too" style="left:2.417%;top:7.184%;width:78.417%;height:34.175%;--k:0.00s;-webkit-mask-image:url(assets/images/logo-parts/black-too.png);mask-image:url(assets/images/logo-parts/black-too.png)"><i style="left:-7.333%;top:-32.386%;width:136.026%;height:315.341%"></i></span>
-          <span class="hp" data-part="b1" style="left:2.167%;top:38.350%;width:28.500%;height:39.612%;--k:-0.23s;-webkit-mask-image:url(assets/images/logo-parts/black-b1.png);mask-image:url(assets/images/logo-parts/black-b1.png)"><i style="left:-19.298%;top:-106.618%;width:374.269%;height:272.059%"></i></span>
-          <span class="hp" data-part="o" style="left:28.667%;top:30.291%;width:22.000%;height:30.485%;--k:-0.46s;-webkit-mask-image:url(assets/images/logo-parts/black-o.png);mask-image:url(assets/images/logo-parts/black-o.png)"><i style="left:-145.455%;top:-112.102%;width:484.848%;height:353.503%"></i></span>
-          <span class="hp" data-part="l" style="left:49.333%;top:29.320%;width:19.750%;height:28.738%;--k:-0.69s;-webkit-mask-image:url(assets/images/logo-parts/black-l.png);mask-image:url(assets/images/logo-parts/black-l.png)"><i style="left:-266.667%;top:-115.541%;width:540.084%;height:375.000%"></i></span>
-          <span class="hp" data-part="d1" style="left:67.083%;top:33.495%;width:22.250%;height:31.456%;--k:-0.92s;-webkit-mask-image:url(assets/images/logo-parts/black-d1.png);mask-image:url(assets/images/logo-parts/black-d1.png)"><i style="left:-316.479%;top:-118.827%;width:479.401%;height:342.593%"></i></span>
-          <span class="hp" data-part="to" style="left:32.167%;top:58.544%;width:22.583%;height:14.563%;--k:-1.15s;-webkit-mask-image:url(assets/images/logo-parts/black-to.png);mask-image:url(assets/images/logo-parts/black-to.png)"><i style="left:-157.196%;top:-428.667%;width:472.325%;height:740.000%"></i></span>
-          <span class="hp" data-part="b2" style="left:4.833%;top:76.893%;width:14.750%;height:20.485%;--k:-1.38s;-webkit-mask-image:url(assets/images/logo-parts/black-b2.png);mask-image:url(assets/images/logo-parts/black-b2.png)"><i style="left:-55.367%;top:-394.313%;width:723.164%;height:526.066%"></i></span>
-          <span class="hp" data-part="len" style="left:19.083%;top:70.874%;width:34.500%;height:24.369%;--k:-1.61s;-webkit-mask-image:url(assets/images/logo-parts/black-len.png);mask-image:url(assets/images/logo-parts/black-len.png)"><i style="left:-64.976%;top:-306.773%;width:309.179%;height:442.231%"></i></span>
-          <span class="hp" data-part="d2" style="left:53.250%;top:69.806%;width:13.250%;height:17.379%;--k:-1.84s;-webkit-mask-image:url(assets/images/logo-parts/black-d2.png);mask-image:url(assets/images/logo-parts/black-d2.png)"><i style="left:-427.044%;top:-424.022%;width:805.031%;height:620.112%"></i></span>
-          <span class="hp" data-part="in" style="left:66.333%;top:62.136%;width:22.583%;height:24.078%;--k:-2.07s;-webkit-mask-image:url(assets/images/logo-parts/black-in.png);mask-image:url(assets/images/logo-parts/black-in.png)"><i style="left:-308.487%;top:-274.194%;width:472.325%;height:447.581%"></i></span>
-          <span class="hp" data-part="dot" style="left:88.833%;top:77.282%;width:5.250%;height:6.117%;--k:-2.30s;-webkit-mask-image:url(assets/images/logo-parts/black-dot.png);mask-image:url(assets/images/logo-parts/black-dot.png)"><i style="left:-1755.556%;top:-1326.984%;width:2031.746%;height:1761.905%"></i></span>
-          <span class="hp" data-part="star" style="left:58.750%;top:7.476%;width:22.083%;height:25.922%;--k:-2.53s;-webkit-mask-image:url(assets/images/logo-parts/black-star.png);mask-image:url(assets/images/logo-parts/black-star.png)"><i style="left:-281.132%;top:-43.820%;width:483.019%;height:415.730%"></i></span>
-      </span>
-    </h1>
-  </div>
-  <p class="hero__cue">Move · Click · Scroll</p>
 </section>
 
 <!-- =====================================================================
@@ -465,8 +473,8 @@
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=20261206b"></script>
+<script src="js/main.js?v=20261206e"></script>
 <script src="js/logo-motion.js?v=20261206"></script>
-<script src="js/hero.js?v=20261206d"></script>
+<script src="js/hero.js?v=20261206e"></script>
 </body>
 </html>

@@ -119,36 +119,61 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 /* ==========================================================================
    01 HERO (디자인 유지 + 스크롤 시 물러남)
    ========================================================================== */
-.hero { --p: 0; height: 100vh; height: 100svh; min-height: 620px; padding: 72px var(--g) 0; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); }
-.hero__top { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 24px; opacity: calc(1 - var(--p) * 2.4); }
-.hero__corner { font-family: var(--en); font-size: clamp(20px, 2.1vw, 40px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
+/* 첫 화면 — Dive into the pool (js/hero.js) */
+.hero { --p: 0; height: 260vh; background: #0B2C45; color: var(--paper); }
+.hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; padding: 72px var(--g) 0;
+  background: radial-gradient(120% 90% at 50% 40%, #2D78AE 0%, #17507E 38%, #0B2C45 78%, #071C2D 100%); }
+/* 물빛 일렁임 */
+.hero__water { position: absolute; inset: -20%; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: .55; }
+.hero__water i { position: absolute; inset: 0; background:
+    radial-gradient(closest-side, rgba(140,220,255,.45), transparent) 10% 20% / 38% 30% no-repeat,
+    radial-gradient(closest-side, rgba(229,140,164,.28), transparent) 80% 70% / 44% 36% no-repeat,
+    radial-gradient(closest-side, rgba(160,235,255,.35), transparent) 60% 15% / 30% 26% no-repeat;
+  filter: blur(30px); animation: water 14s ease-in-out infinite alternate; }
+.hero__water i:nth-child(2) { animation-duration: 19s; animation-direction: alternate-reverse; transform: rotate(120deg); }
+.hero__water i:nth-child(3) { animation-duration: 23s; transform: rotate(240deg); opacity: .7; }
+@keyframes water { 0% { translate: -6% -4%; scale: 1; } 50% { translate: 5% 6%; scale: 1.15; } 100% { translate: -3% 8%; scale: .95; } }
+/* 3D 이미지 필드 */
+.hero__space { position: absolute; inset: 0; z-index: 1; perspective: 1000px; perspective-origin: 50% 50%; pointer-events: none; }
+.hero__field { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.card { position: absolute; left: 0; top: 0; margin: 0; will-change: transform, opacity; opacity: 0; box-shadow: 0 30px 60px rgba(3,15,26,.45); }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 가장자리 비네팅 */
+.hero__sticky::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(80% 70% at 50% 50%, transparent 55%, rgba(5,20,33,.55) 100%); }
+.hero__top { position: relative; z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 24px; opacity: calc(1 - var(--p) * 3); }
+.hero__corner { font-family: var(--en); font-size: clamp(18px, 1.8vw, 34px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
 .hero__corner--r { text-align: right; }
 .hero__nav { display: flex; gap: clamp(20px, 2.6vw, 52px); font-size: 15px; padding-top: 4px; }
 .hero__nav a { position: relative; }
 .hero__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 .hero__nav a:hover::after { transform: scaleX(1); }
-.hero__stage { position: absolute; z-index: 2; inset: 76px 0 40px; display: grid; place-items: center; pointer-events: none; transform: translate3d(0, calc(var(--p) * -14vh), 0) scale(calc(1 - var(--p) * .16)); opacity: calc(1 - var(--p) * 1.15); }
-.hero__lettering { position: relative; z-index: 1; margin: 0; height: 100%; aspect-ratio: 1200 / 1030; max-width: calc(100vw - var(--g)); display: grid; place-items: center; pointer-events: auto; perspective: 1200px; }
-.hl { position: relative; display: block; height: 100%; aspect-ratio: 1200 / 1030; max-width: 100%; will-change: transform; filter: drop-shadow(0 18px 30px rgba(28,32,36,.12)); }
-.hp { position: absolute; display: block; overflow: hidden; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; will-change: transform; }
-.hp i { position: absolute; display: block; background: url("../assets/images/kv-sunglasses.jpg") center / cover no-repeat; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); }
-.hero__cue { position: absolute; z-index: 2; left: 50%; bottom: 16px; transform: translateX(-50%); font-family: var(--en); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; opacity: calc(1 - var(--p) * 4); }
-html.js .hero__top > * { animation: heroIn 1.2s var(--ease) both; }
-html.js .hero__top > :nth-child(2) { animation-delay: .1s; } html.js .hero__top > :nth-child(3) { animation-delay: .2s; }
-/* 첫 화면 인터랙션 (js/hero.js) */
-.hp { transform-origin: 50% 50%; }
+.hero__stage { position: absolute; z-index: 3; inset: 90px 0 60px; display: grid; place-items: center; pointer-events: none; transform: scale(calc(1 + var(--p) * 1.4)); opacity: calc(1 - var(--p) * 2.2); }
+.hero__lettering { position: relative; margin: 0; height: 78%; aspect-ratio: 1200 / 1030; max-width: calc(100vw - var(--g) * 2); display: grid; place-items: center; pointer-events: auto; cursor: pointer; }
+.hl { position: relative; display: block; height: 100%; aspect-ratio: 1200 / 1030; max-width: 100%; will-change: transform; filter: drop-shadow(0 16px 30px rgba(3,15,26,.45)); }
+.hp { position: absolute; display: block; transform-origin: 50% 50%; will-change: transform; }
+.hp img { width: 100%; display: block; }
 .hero.is-idle .hp { animation: heroBob 3s ease-in-out var(--k, 0s) infinite; }
 .hero.is-idle .hp[data-part="star"] { animation: heroStar 7s linear infinite; }
 @keyframes heroBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4%) rotate(1.8deg); } }
 @keyframes heroStar { to { transform: rotate(360deg); } }
-.hero__lettering { cursor: pointer; }
-.hero__trail { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-.hero__trail img { position: absolute; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 18px 40px rgba(28,32,36,.25); will-change: transform, opacity; }
-.hero__stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: calc(1 - var(--p) * 2); }
-.hero__stars img { position: absolute; left: var(--x); top: var(--y); width: var(--s); animation: heroStar var(--r) linear infinite, starIn .9s var(--ease) both; animation-delay: 0s, calc(1.6s + var(--d) * .3s); }
-@keyframes starIn { from { opacity: 0; scale: 0; } }
+.hero__stars { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: calc(1 - var(--p) * 2); }
+.hero__stars img { position: absolute; left: var(--x); top: var(--y); width: var(--s); animation: heroStar var(--r) linear infinite; }
+.hero__cue { position: absolute; z-index: 4; left: 0; right: 0; bottom: 22px; text-align: center; font-family: var(--en); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,238,231,.7); opacity: calc(1 - var(--p) * 5); }
+.hero__cue span { display: inline-block; animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translateY(6px); opacity: .55; } }
+.hero__fade { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: var(--paper); opacity: clamp(0, calc((var(--p) - .62) * 2.8), 1); }
+body.at-top .header { color: var(--paper); mix-blend-mode: normal; }
+/* 로딩 화면 */
+.loader { position: fixed; z-index: 300; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; background: #0B2C45; color: var(--paper); clip-path: inset(0 0 0 0); transition: clip-path 1.1s cubic-bezier(.76,0,.24,1) .15s; }
+.loader__star { width: 54px; animation: heroStar 2.4s linear infinite; }
+.loader__count { font-family: var(--en); font-size: clamp(70px, 13vw, 220px); line-height: .85; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.loader__txt { font-family: var(--en); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+html.is-loaded .loader { clip-path: inset(50% 0 50% 0); }
+html.is-loaded .loader > * { opacity: 0; transition: opacity .3s; }
+html.js .hero__top > * { animation: heroIn 1.2s var(--ease) both; animation-play-state: paused; }
+html.is-loaded .hero__top > * { animation-play-state: running; animation-delay: .6s; }
+html.is-loaded .hero__top > :nth-child(2) { animation-delay: .7s; } html.is-loaded .hero__top > :nth-child(3) { animation-delay: .8s; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(-18px); } }
-@keyframes heroPop { from { opacity: 0; transform: scale(.88) rotate(-5deg); } }
 
 /* ==========================================================================
    02 BACKGROUND
@@ -792,6 +817,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   .hero__nav { display: none; }
   .hero__corner { font-size: clamp(15px, 4.4vw, 24px); }
   .hero__lettering { height: auto; width: 100%; }
+  .hero__stage { inset: 110px 0 70px; }
   .chap__title, .chap__title--long { font-size: clamp(40px, 12.4vw, 80px); }
   .chap__meta, .chap--right .chap__meta { flex-direction: column; gap: 6px; }
   .section-head--split { grid-template-columns: 1fr; gap: 18px; }

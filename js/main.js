@@ -123,7 +123,7 @@
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - vh;
     progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    body.classList.toggle("at-top", y < vh * 0.6);
+    body.classList.toggle("at-top", y < Math.max(vh * 0.6, ($(".hero")?.offsetHeight || 0) - vh * 1.25));
 
     if (reduce) return;
 
