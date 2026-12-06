@@ -386,7 +386,7 @@ html.js .sw.on { color: var(--ink); }
 .specimens { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
 .specimen { display: grid; align-content: start; gap: 14px; padding: 30px 0 0; overflow: hidden; }
 .specimen + .specimen { padding-left: clamp(20px, 3vw, 60px); border-left: 1px solid var(--rule); }
-.specimen__glyph { display: block; font-size: clamp(150px, 27vw, 520px); line-height: .9; letter-spacing: -.05em; will-change: transform; }
+.specimen__glyph { display: block; font-size: clamp(90px, 11vw, 200px); line-height: .9; letter-spacing: -.05em; will-change: transform; }
 .specimen--en .specimen__glyph { font-family: var(--en); }
 .specimen--kr .specimen__glyph { font-weight: 700; }
 .specimen__name { padding-top: 18px; border-top: 1px solid var(--rule); font-family: var(--en); font-size: clamp(20px, 1.8vw, 34px); text-transform: uppercase; }
@@ -856,7 +856,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   .arow__media { height: 42vh; }
   .specimens { grid-template-columns: 1fr; }
   .specimen + .specimen { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: 30px; }
-  .specimen__glyph { font-size: 44vw; }
+  .specimen__glyph { font-size: 26vw; }
   .palette { flex-direction: column; height: auto; }
   .swatch { min-height: 84px; }
   .objects { grid-template-columns: 1fr 1fr; }
