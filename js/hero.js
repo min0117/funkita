@@ -18,9 +18,11 @@
 
   /* ---------------- 3D 필드 만들기 ---------------- */
   const field = hero.querySelector(".hero__field");
-  const DEPTH = 5200, NEAR = 700;          // 가장 먼 곳 / 가장 가까운 곳 (px)
+  const DEPTH = 5200, NEAR = 600;          // 가장 먼 곳 / 가장 가까운 곳 (px)
   // 섞어서 배치 (같은 종류가 붙지 않도록)
-  const list = WORKS.map((w, i) => [w, (i * 7) % WORKS.length]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  // 정돈 : 대표 이미지 18장만 사용
+  const PICK = ["poster-01","feed-02","photo-01","pkg-set","mockup-billboard","poster-02","feed-08","photo-04","offline-popup","feed-05","kv-ball","poster-03","photo-02","mockup-shoppingbag","feed-01","pkg-towel","offline-event","story-02"];
+  const list = PICK.map((n) => WORKS.find((w) => w[0] === n)).filter(Boolean);
   const cards = list.map(([name, ratio], i) => {
     const el = document.createElement("figure");
     el.className = "card";
@@ -32,8 +34,8 @@
     field.appendChild(el);
     // 화면 가운데(레터링 자리)를 살짝 비워 두고 둘레에 배치
     const ang = i * 2.39996;                      // 황금각으로 고르게 퍼뜨림
-    const rad = .38 + ((i * 37) % 100) / 100 * .62;
-    const base = ratio >= 1 ? 300 : 210;
+    const rad = .62 + ((i * 37) % 100) / 100 * .38;   // 가운데(레터링 자리)는 비움
+    const base = ratio >= 1 ? 260 : 190;
     return { el, ratio, w: base * (.8 + ((i * 53) % 40) / 100), ax: Math.cos(ang) * rad, ay: Math.sin(ang) * rad, z: -DEPTH + (i / list.length) * (DEPTH + NEAR) };
   });
   const layout = () => {
@@ -59,18 +61,18 @@
     if (visible) {
       const p = parseFloat(getComputedStyle(hero).getPropertyValue("--p")) || 0;
       mx += (tx - mx) * .05; my += (ty - my) * .05;
-      const speed = (reduce ? 0 : .09) + p * p * 3.2;   // px/ms
-      field.style.transform = `rotateY(${mx * 10}deg) rotateX(${-my * 8}deg)`;
+      const speed = (reduce ? 0 : .045) + p * p * 3.2;   // px/ms
+      field.style.transform = `rotateY(${mx * 6}deg) rotateX(${-my * 5}deg)`;
       cards.forEach((c) => {
         c.z += speed * dt;
         if (c.z > NEAR) c.z -= DEPTH + NEAR;
         const near = clamp((NEAR - c.z) / 500);         // 너무 가까우면 사라짐
         const far = clamp((c.z + DEPTH) / 1400);        // 멀리서 서서히 나타남
-        c.el.style.opacity = (near * far).toFixed(3);
+        c.el.style.opacity = (near * far * .9).toFixed(3);
         c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, ${c.z.toFixed(1)}px)`;
       });
       stars.forEach((s) => { const d = parseFloat(s.style.getPropertyValue("--d")) || 1; s.style.translate = `${-mx * 60 * d}px ${-my * 50 * d}px`; });
-      if (hl) hl.style.transform = `perspective(1200px) rotateY(${mx * 8}deg) rotateX(${-my * 6}deg)`;
+      if (hl) hl.style.transform = `perspective(1200px) rotateY(${mx * 5}deg) rotateX(${-my * 4}deg)`;
     }
     requestAnimationFrame(frame);
   };
