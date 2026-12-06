@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F2EEE7" />
   <link rel="icon" href="assets/images/slogan-lettering-black.png" />
   <link rel="preload" href="assets/fonts/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261206" />
+  <link rel="stylesheet" href="css/style.css?v=20261206b" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -48,13 +48,37 @@
     </nav>
     <p class="hero__corner hero__corner--r">EXPERIENCE DESIGN<br>PARK MINSEO<br>2026</p>
   </div>
-  <!-- TOO BOLD TO BLEND IN. 레터링 모양으로 사진이 보임 · 사진 교체 : hero__pic 의 href -->
+  <!-- 첫 화면 인터랙션 (js/hero.js)
+       · 레터링 12조각이 날아와 조립 → 물결처럼 흔들림 · 클릭하면 다시 조립
+       · 마우스를 움직이면 캠페인 사진이 커서를 따라 튀어나옴 (.hero__trail)
+       · 노란 별이 떠다니며 마우스를 따라 움직임 (.hero__stars)
+       · 레터링 안 사진 교체 : hero__pic 의 href -->
+  <div class="hero__trail" aria-hidden="true"></div>
+  <div class="hero__stars" aria-hidden="true">
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:9%;--y:30%;--s:64px;--d:.6;--r:22s" />
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:86%;--y:24%;--s:44px;--d:1.1;--r:16s" />
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:15%;--y:78%;--s:38px;--d:1.4;--r:13s" />
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:90%;--y:72%;--s:76px;--d:.8;--r:26s" />
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:24%;--y:52%;--s:26px;--d:1.8;--r:11s" />
+    <img src="assets/images/logo-parts/white-star.png" alt="" style="--x:78%;--y:50%;--s:30px;--d:1.6;--r:12s" />
+  </div>
   <div class="hero__stage">
     <h1 class="hero__lettering">
       <svg viewBox="0 0 1200 1030" role="img" aria-label="TOO BOLD TO BLEND IN.">
         <defs>
           <mask id="heroMask" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1030">
-            <image href="assets/images/slogan-lettering-black.png" x="0" y="0" width="1200" height="1030" />
+            <image class="hp" data-part="too" style="--k:0.00s" href="assets/images/logo-parts/black-too.png" x="29" y="74" width="941" height="352" />
+            <image class="hp" data-part="b1" style="--k:-0.23s" href="assets/images/logo-parts/black-b1.png" x="26" y="395" width="342" height="408" />
+            <image class="hp" data-part="o" style="--k:-0.46s" href="assets/images/logo-parts/black-o.png" x="344" y="312" width="264" height="314" />
+            <image class="hp" data-part="l" style="--k:-0.69s" href="assets/images/logo-parts/black-l.png" x="592" y="302" width="237" height="296" />
+            <image class="hp" data-part="d1" style="--k:-0.92s" href="assets/images/logo-parts/black-d1.png" x="805" y="345" width="267" height="324" />
+            <image class="hp" data-part="to" style="--k:-1.15s" href="assets/images/logo-parts/black-to.png" x="386" y="603" width="271" height="150" />
+            <image class="hp" data-part="b2" style="--k:-1.38s" href="assets/images/logo-parts/black-b2.png" x="58" y="792" width="177" height="211" />
+            <image class="hp" data-part="len" style="--k:-1.61s" href="assets/images/logo-parts/black-len.png" x="229" y="730" width="414" height="251" />
+            <image class="hp" data-part="d2" style="--k:-1.84s" href="assets/images/logo-parts/black-d2.png" x="639" y="719" width="159" height="179" />
+            <image class="hp" data-part="in" style="--k:-2.07s" href="assets/images/logo-parts/black-in.png" x="796" y="640" width="271" height="248" />
+            <image class="hp" data-part="dot" style="--k:-2.30s" href="assets/images/logo-parts/black-dot.png" x="1066" y="796" width="63" height="63" />
+            <image class="hp" data-part="star" style="--k:-2.53s" href="assets/images/logo-parts/black-star.png" x="705" y="77" width="265" height="267" />
           </mask>
         </defs>
         <g mask="url(#heroMask)">
@@ -65,17 +89,7 @@
       </svg>
     </h1>
   </div>
-  <p class="hero__cue">Scroll to enter the exhibition</p>
-</section>
-
-<!-- 목차 : 평가 구성 7단계 -->
-<section class="room contents-index wrap" id="index" data-num="00" data-title="Contents">
-  <p class="label"><b>Index</b>Case Study · 구성</p>
-  <ol class="toc">
-    <li><a href="#logo"><span>01</span><b>Logo &amp; Symbol</b><em>캠페인 로고 · 심볼 · 모션</em></a></li>
-    <li><a href="#guide"><span>02</span><b>Visual Guide</b><em>메인 로고 · 서체 · 컬러 시스템</em></a></li>
-    <li><a href="#contents"><span>03</span><b>Contents &amp; Mockups</b><em>포스터 · 인스타그램 · 웹/앱 · 오프라인 · 굿즈 &amp; 패키지</em></a></li>
-  </ol>
+  <p class="hero__cue">Move · Click · Scroll</p>
 </section>
 
 <!-- =====================================================================
@@ -459,7 +473,8 @@
 </div>
 <div class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=20261206"></script>
+<script src="js/main.js?v=20261206b"></script>
 <script src="js/logo-motion.js?v=20261206"></script>
+<script src="js/hero.js?v=20261206"></script>
 </body>
 </html>
