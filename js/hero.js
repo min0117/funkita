@@ -57,8 +57,8 @@
     const sw = m
       ? [0, 1, 2].map((i) => ({ x: 0, y: H * .2 * i, w: W * .36, h: H * .2 }))
       : [0, 1, 2].map((i) => { const x0 = shotR.x + shotR.w; return { x: x0, y: H / 3 * i, w: W - x0, h: H / 3 }; });
-    const breaker = m ? 3 : t ? 4 : 6;
-    const swLanes = m ? [0, 1, 2] : [n - 3, n - 2, n - 1];
+    const breaker = m ? 4 : t ? 5 : 6;
+    const swLanes = [];                                        // 스와치 없음 — 레인 화면 그대로 마무리
     return { W, H, m, t, n, lw, shotR, sw, breaker, swLanes };
   };
   let L = layout();
@@ -88,21 +88,21 @@
 
   /* ---------------- 최종 포스터 상태 ---------------- */
   let done = false;
+  const LIFT = () => -L.H * .09;
   const placeFinal = () => {
     lanes.forEach((l) => {
       l.el.getAnimations().forEach((a) => a.cancel());
-      l.el.style.transform = "";
-      if (l.sw >= 0) { setRect(l.el, L.sw[l.sw]); l.el.style.clipPath = "inset(0)"; l.el.classList.add("is-pop", "is-swatch"); l.el.style.display = ""; }
-      else l.el.style.display = "none";
+      setRect(l.el, laneRect(l.i));
+      l.el.style.clipPath = "inset(0)";
+      l.el.style.display = "";
+      l.el.style.transform = l.breaker ? `translateY(${LIFT()}px)` : "";
+      l.el.classList.toggle("is-pop", l.breaker);
     });
-    [shot, shotImg, ...parts].forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
-    setRect(shot, L.shotR);
-    shot.style.clipPath = "inset(0)";
+    parts.forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
     parts.forEach((p) => { p.style.opacity = 1; });
     html.classList.add("is-intro-done");
     html.classList.remove("is-intro");
     done = true;
-    onScroll();
   };
 
   /* ---------------- 인트로 ---------------- */
@@ -118,7 +118,7 @@
       { duration: 640, delay: l.i * 45, easing: EO, fill: "forwards" }));
 
     // ② 하나만 색을 되찾고 줄을 이탈 — 주변 레인은 밀려서 출렁임
-    const lift = -L.H * .09;
+    const lift = LIFT();
     setTimeout(() => B.el.classList.add("is-pop"), 780);
     B.el.style.zIndex = 4;
     B.el.animate([{ transform: "none" }, { transform: `translateY(${lift}px)` }], { duration: 620, delay: 800, easing: EO, fill: "forwards" });
@@ -129,7 +129,7 @@
       l.el.animate([{ transform: "none" }, { transform: `translateY(${l.dy}px)` }], { duration: 700, delay: 880 + d * 50, easing: EO, fill: "forwards" });
     });
 
-    // ③ 틀이 정리됨 : 나머지는 아래로 빠지고, 3개는 스와치로, 이탈한 패턴은 화보로
+    // ③ 밀려났던 레인은 다시 줄을 맞추고, 이탈한 레인만 튀어나온 채로 남음
     setTimeout(() => {
       if (done) return;
       lanes.forEach((l) => {
@@ -137,29 +137,9 @@
         const cur = `translateY(${l.dy || 0}px)`;
         l.el.getAnimations().forEach((a) => a.cancel());
         l.el.style.clipPath = "inset(0)";
-        if (l.sw >= 0) {
-          const f = L.sw[l.sw], r = laneRect(l.i);
-          l.el.classList.add("is-swatch");
-          l.el.animate([
-            { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px", transform: cur },
-            { left: f.x + "px", top: f.y + "px", width: f.w + "px", height: f.h + "px", transform: "none" },
-          ], { duration: 900, delay: 120 + l.sw * 70, easing: EO, fill: "forwards" });
-          setTimeout(() => l.el.classList.add("is-pop"), 260 + l.sw * 110);
-        } else {
-          l.el.animate([{ transform: cur }, { transform: `translateY(${L.H * 1.05}px)` }],
-            { duration: 620, delay: l.i * 38, easing: EI, fill: "forwards" });
-        }
+        l.el.animate([{ transform: cur }, { transform: "none" }], { duration: 700, easing: EO, fill: "forwards" });
       });
-      // 이탈한 패턴 자리에서 화보가 열림 (패턴 → 그 패턴을 입은 사람으로 줌아웃)
-      setRect(shot, L.shotR);
-      const r = laneRect(L.breaker), S = L.shotR;
-      const top = Math.max(0, r.y + lift - S.y), bot = Math.max(0, S.y + S.h - (r.y + r.h + lift));
-      const from = `inset(${top}px ${S.x + S.w - (r.x + r.w)}px ${bot}px ${r.x - S.x}px)`;
-      const a = shot.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 1000, easing: EO, fill: "forwards" });
-      shotImg.animate([{ transform: "scale(2.4)" }, { transform: "scale(1)" }], { duration: 1500, easing: EO });
-      B.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 140, fill: "forwards" });
-      a.onfinish = () => { shot.style.clipPath = "inset(0)"; a.cancel(); };
-    }, 1450);
+    }, 1500);
 
     // ④ 레터링 : 조각마다 화면 밖 다른 방향에서 날아 들어옴
     parts.forEach((p, i) => {
@@ -170,10 +150,10 @@
         { transform: `translate(${f[0] * L.W * .9}px, ${f[1] * L.H * .9}px) rotate(${f[2] * (star ? 1 : 1.6)}deg)` },
         { transform: `translate(${-f[0] * 10}px, ${-f[1] * 10}px) rotate(${-f[2] * .08}deg)`, offset: .72 },
         { transform: "none" },
-      ], { duration: star ? 1000 : 820, delay: 2000 + (star ? 520 : i * 48), easing: EO, fill: "backwards" });
+      ], { duration: star ? 1000 : 820, delay: 1550 + (star ? 520 : i * 48), easing: EO, fill: "backwards" });
     });
 
-    setTimeout(() => { if (!done) placeFinal(); }, 3300);
+    setTimeout(() => { if (!done) placeFinal(); }, 2950);
   };
 
   /* ---------------- 스크롤 ---------------- */

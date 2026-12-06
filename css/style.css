@@ -119,8 +119,8 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 .lane::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: var(--paper); z-index: 3; }
 .lane.is-swatch::after { width: 100%; height: 2px; top: auto; }
 .lane i { position: absolute; inset: 0; background-repeat: no-repeat; }
-.lane .l-base { filter: grayscale(1) contrast(.62) brightness(1.75); }
-.lane .l-tint { background: var(--mblue); mix-blend-mode: multiply; opacity: .85; }
+.lane .l-base { filter: grayscale(1) contrast(.38) brightness(2.5); }
+.lane .l-tint { background: var(--mblue); mix-blend-mode: multiply; opacity: .7; }
 .lane:nth-child(3n+2) .l-tint { background: var(--mint); }
 .lane .l-pop { opacity: 0; transition: opacity .16s linear; }
 .lane.is-pop .l-pop { opacity: 1; }
@@ -134,7 +134,8 @@ html.is-intro-done .lane__tag { opacity: 1; }
 .hero__shotcap b { font-weight: 400; color: var(--yellow); }
 html.is-intro-done .hero__shotcap { opacity: 1; }
 /* 캠페인 레터링 : 화면 높이 기준으로 크게 */
-.hero__title { position: absolute; z-index: 5; margin: 0; left: 2.4vw; top: 10vh; height: 78vh; aspect-ratio: 1200 / 1030; pointer-events: none; }
+.hero__title { position: absolute; z-index: 5; margin: 0; left: 50%; top: 50%; translate: -50% -48%; height: min(76vh, 70vw); aspect-ratio: 1200 / 1030; pointer-events: none; }
+.hero__shot { display: none; }
 .hero__title .hl { position: absolute; inset: 0; }
 .hp { position: absolute; display: block; will-change: transform, translate; }
 .hp img { width: 100%; display: block; }
@@ -145,9 +146,9 @@ html.js .hero__title .hp { opacity: 0; }
 .hk span { color: var(--muted); }
 .hk--tl { left: var(--g); top: 24px; }
 .hero__msg { position: absolute; left: var(--g); bottom: 3.6vh; font-family: var(--kr); text-transform: none; font-weight: 700; font-size: clamp(14px, 1.05vw, 18px); line-height: 1.45; letter-spacing: -.01em; }
-.hero__scroll { position: absolute; left: calc(50vw + 17vw); bottom: 3.6vh; display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .14em; color: #fff; transform: translateX(-50%); }
-.hero__scroll i { position: relative; width: 56px; height: 1px; background: rgba(255,255,255,.45); overflow: hidden; }
-.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: #fff; animation: scrollLine 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+.hero__scroll { position: absolute; right: var(--g); bottom: 3.6vh; display: flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .14em; color: var(--ink); }
+.hero__scroll i { position: relative; width: 56px; height: 1px; background: rgba(28,32,36,.25); overflow: hidden; }
+.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: var(--ink); animation: scrollLine 1.8s cubic-bezier(.65,0,.35,1) infinite; }
 @keyframes scrollLine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
 html.js .hero__ui > * { opacity: 0; transition: opacity .6s; }
 html.is-intro-done .hero__ui > * { opacity: 1; }
@@ -155,11 +156,10 @@ html.is-intro-done .hero__ui > * { opacity: 1; }
 .hero__next { position: absolute; inset: 0; z-index: 8; background: var(--mblue); pointer-events: none; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
 html.is-intro, html.is-intro body { overflow: hidden; }
 @media (max-width: 1100px) {
-  .hero__title { height: auto; width: 62vw; top: 14vh; }
-  .hero__scroll { left: 64vw; }
+  .hero__title { height: auto; width: 74vw; }
 }
 /* 휴대폰 · 세로 태블릿 : 고정 포스터 */
-.hero.is-static .hero__title { height: auto; width: min(92vw, calc(36svh * 1.165)); left: 4vw; top: 55%; }
+.hero.is-static .hero__title { height: auto; width: min(90vw, calc(60svh * 1.165)); }
 .hero.is-static .hero__scroll { display: none; }
 .hero.is-static .hero__msg { bottom: 2.6vh; }
 .hero.is-static .lane__tag { left: 8px; bottom: 8px; font-size: 9px; }
