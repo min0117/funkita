@@ -98,42 +98,13 @@
     };
     fit();
     window.addEventListener("resize", fit);
-    const LEVEL = "57%";                                    // 수면 높이 (스테이지 위에서부터)
-    const water = (kf, opt) => waters.map(({ w }) => w.animate(kf, opt));
-    const fill = () => water([
-      { transform: "translateY(100%) rotate(0deg)" },
-      { transform: "translateY(49%) rotate(-3deg)", offset: .55 },
-      { transform: "translateY(61%) rotate(2deg)", offset: .78 },
-      { transform: `translateY(${LEVEL}) rotate(0deg)` },
-    ], { duration: 1700, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
-    const slosh = () => water([
-      { transform: `translateY(${LEVEL}) rotate(0deg)` },
-      { transform: "translateY(50%) rotate(-4deg)", offset: .28 },
-      { transform: "translateY(62%) rotate(3deg)", offset: .6 },
-      { transform: `translateY(${LEVEL}) rotate(0deg)` },
-    ], { duration: 1300, easing: "ease-in-out", fill: "forwards" });
-    const empty = () => waters.forEach(({ w }) => { w.getAnimations().forEach((a) => a.cancel()); w.style.transform = "translateY(100%)"; });
-    /* 물방울 — 수면에서 튀어오름 */
-    const drops = document.createElement("div");
-    drops.className = "lm__drops";
-    stage.appendChild(drops);
-    const splash = (n = 6) => {
-      const r = stage.getBoundingClientRect();
-      for (let k = 0; k < n; k++) {
-        const el = document.createElement("i");
-        el.className = "lm__drop";
-        el.style.left = (8 + Math.random() * 84) + "%";
-        el.style.setProperty("--c", k % 3 ? "#FFFFFF" : "#8DD3E0");
-        drops.appendChild(el);
-        const h = r.height * (.14 + Math.random() * .22), dx = (Math.random() - .5) * r.width * .1;
-        const sc = .5 + Math.random() * .9;
-        el.animate([
-          { transform: `translate(0,0) scale(${sc})`, opacity: 0 },
-          { transform: `translate(${dx * .6}px, ${-h}px) scale(${sc})`, opacity: 1, offset: .45, easing: "cubic-bezier(.5,0,1,1)" },
-          { transform: `translate(${dx}px, 0) scale(${sc * .6})`, opacity: 0 },
-        ], { duration: 900 + Math.random() * 400, delay: k * 50, easing: "cubic-bezier(0,.6,.4,1)" }).onfinish = () => el.remove();
-      }
-    };
+    /* 흰 물이 아래에서부터 출렁이며 차올라 글자를 채움 (수면은 하나로 이어짐) */
+    const fill = (dur) => waters.map(({ w }) => w.animate([
+      { transform: "translateY(102%) rotate(0deg)" },
+      { transform: "translateY(70%) rotate(-2.5deg)", offset: .3 },
+      { transform: "translateY(38%) rotate(2deg)", offset: .62 },
+      { transform: "translateY(-10%) rotate(0deg)" },
+    ], { duration: dur, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "both" }));
     /* 별만 — 포인트 컬러로 몇 개만, 크기는 작게 · 크게 섞어서 */
     const COLORS = ["#E8BC50", "#E58CA4", "#FFFFFF", "#64B2C4", "#F4EDE3", "#F2A07B"];
     const burst = (n = 6) => {
@@ -157,21 +128,20 @@
       }
     };
     const play = () => {
-      root.classList.remove("is-idle", "is-done");
+      root.classList.remove("is-idle", "is-done", "is-full");
       clearTimeout(loopT);
       anims.forEach((a) => a.cancel());
       anims = [];
-      if (reduce) { root.classList.add("is-idle", "is-done"); return; }
+      if (reduce) { root.classList.add("is-idle", "is-done", "is-full"); return; }
       root.classList.add("is-playing");
-      parts.forEach((p, i) => {
-        const [delay, kind] = PLAN[p.dataset.part] || [0, "pop"];
-        anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
-      });
-      empty();
-      const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
-      setTimeout(() => { burst(6); fill(); splash(8); }, last - 200);
-      clearTimeout(loopT);
-      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
+      // ① 아무것도 없는 상태에서 흰 글씨가 아래부터 물처럼 차오름
+      const FILL = 2600;
+      anims.push(...fill(FILL));
+      // ② 다 채워지는 순간 별이 생김 (+ 작은 별들이 터짐)
+      const starI = parts.findIndex((p) => p.dataset.part === "star");
+      anims.push(imgs[starI].animate(KF.spin, { duration: 1000, delay: FILL - 80, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
+      setTimeout(() => { root.classList.add("is-full"); burst(7); }, FILL + 120);
+      loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1400);
     };
 
     /* 원래 로고 모션의 '바운스' — 통통 튀며 커졌다 돌아오고, 블루·핑크 궤도가 감싸고, 작은 물방울 표시가 튐 */
@@ -190,8 +160,6 @@
         { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
       ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
       burst(3);
-      slosh();
-      splash(4);
       if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
       clearTimeout(loopT);
       loopT = setTimeout(() => { if (inView && !document.hidden) boing(); else loopT = setTimeout(boing, 1500); }, 3800);
