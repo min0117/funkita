@@ -202,6 +202,36 @@
   menuBtn.addEventListener("click", () => toggleMenu(!body.classList.contains("menu-open")));
   menuLinks.forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
 
+
+  /* ------------------------------------------------------------------
+     글자 롤 호버 — 마우스를 올리면 글자가 한 자씩 위로 굴러 바뀜
+     대상 : 인덱스 버튼 · 인덱스 메뉴 · Back to top
+     ------------------------------------------------------------------ */
+  (() => {
+    const targets = [$(".header__menu > span"), ...$$(".index-menu a"), $(".to-top")].filter(Boolean);
+    targets.forEach((el) => {
+      // 텍스트 노드만 글자 단위로 쪼갬 (<b> 번호 등은 그대로 둠)
+      [...el.childNodes].forEach((n) => {
+        if (n.nodeType !== 3 || !n.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        const wrap = document.createElement("span");
+        wrap.className = "roll";
+        wrap.setAttribute("aria-label", n.textContent.trim());
+        [...n.textContent].forEach((ch, i) => {
+          const c = document.createElement("span");
+          c.className = "roll__c";
+          c.setAttribute("aria-hidden", "true");
+          c.style.setProperty("--i", i);
+          c.dataset.ch = ch === " " ? "\u00a0" : ch;
+          c.textContent = ch === " " ? "\u00a0" : ch;
+          wrap.appendChild(c);
+        });
+        frag.appendChild(wrap);
+        n.replaceWith(frag);
+      });
+    });
+  })();
+
   /* ------------------------------------------------------------------
      5. 첫 화면 레터링 — 마우스 기울기 + 사진 패럴랙스
      ------------------------------------------------------------------ */

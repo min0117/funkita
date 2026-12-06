@@ -914,3 +914,11 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 /* 챕터 시작 화면 제거 후 간격 */
 #guide > :first-child, #contents > :first-child { margin-top: var(--space); }
 #logo > :first-child { margin-top: 0; }
+
+/* 글자 롤 호버 (js/main.js) — 글자 자리는 투명하게 두고, 안쪽 두 벌(::before 현재 / ::after 다음)이 위로 굴러감 */
+.roll { display: inline-flex; }
+.roll__c { position: relative; display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.15; -webkit-text-fill-color: transparent; }
+.roll__c::before, .roll__c::after { content: attr(data-ch); position: absolute; left: 0; -webkit-text-fill-color: currentColor; transition: transform .45s cubic-bezier(.65,0,.2,1) calc(var(--i) * 22ms); }
+.roll__c::before { top: 0; }
+.roll__c::after { top: 100%; }
+a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before, button:hover .roll__c::after { transform: translateY(-100%); }
