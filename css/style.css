@@ -564,3 +564,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .hero__ui .hk--tl { top: 18px; left: calc(var(--g) - 12px); }
 .hero__ui .hero__msg { left: calc(var(--g) - 12px); }
 .hero__ui .hero__scroll { right: calc(var(--g) - 12px); }
+
+/* 메인 원단 톤 다운 — 쨍한 색을 죽여 흰 레터링이 주인공이 되도록 (레인 조각도 같은 톤) */
+.hero__fill, .lane.is-pop .l-pop { filter: saturate(.58) brightness(.84) contrast(.88); }
+.hero__title .hp img { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
