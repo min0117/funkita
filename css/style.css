@@ -559,11 +559,13 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .lm__dot { position: absolute; left: 0; top: 0; width: clamp(16px, 1.8vw, 32px); aspect-ratio: 1; border-radius: 50%; background: var(--c); opacity: 0; }
 .lm__plus { position: absolute; left: 0; top: 0; width: clamp(22px, 2.4vw, 42px); aspect-ratio: 1; opacity: 0; background: linear-gradient(var(--c), var(--c)) center / 100% 5px no-repeat, linear-gradient(var(--c), var(--c)) center / 5px 100% no-repeat; }
 .lm__spark { position: absolute; left: 0; top: 0; width: clamp(34px, 3.8vw, 68px); max-width: none; opacity: 0; }
-/* 메인 : 원단 위 작은 글씨는 아이보리 라벨 위에 (가독성) */
-.hero__ui .hk, .hero__ui .hero__msg, .hero__ui .hero__scroll { background: var(--paper); padding: 8px 12px; }
-.hero__ui .hk--tl { top: 18px; left: calc(var(--g) - 12px); }
-.hero__ui .hero__msg { left: calc(var(--g) - 12px); }
-.hero__ui .hero__scroll { right: calc(var(--g) - 12px); }
+/* 메인 : 원단 위 작은 글씨 — 박스 없이 흰 글씨 + 아주 옅은 그림자 */
+.hero__ui { color: #fff; }
+.hero__ui .hk span { color: rgba(255,255,255,.85); }
+.hero__ui .hk, .hero__ui .hero__msg, .hero__ui .hero__scroll { text-shadow: 0 1px 3px rgba(20,28,36,.45); }
+.hero__ui .hero__scroll { color: #fff; }
+.hero__ui .hero__scroll i { background: rgba(255,255,255,.45); }
+.hero__ui .hero__scroll i::after { background: #fff; }
 
 /* 메인 원단 톤 다운 — 쨍한 색을 죽여 흰 레터링이 주인공이 되도록 (레인 조각도 같은 톤) */
 .hero__fill, .lane.is-pop .l-pop { filter: saturate(.58) brightness(.84) contrast(.88); }
