@@ -179,7 +179,8 @@
   /* ---------------- 스크롤 ---------------- */
   const onScroll = () => {
     if (!done) return;
-    if (L.m) { parts.forEach((p) => { p.style.translate = ""; p.style.rotate = ""; }); return; }
+    // 스크롤 연출 없음 — 메인은 포스터 한 장으로 고정 (레터링 흩어짐 · 화보 확장 제거)
+    return;
     const top = hero.getBoundingClientRect().top;
     const p = clamp(-top / Math.max(1, hero.offsetHeight - L.H));
     // 레터링 조각 : 각자 다른 방향 · 속도로 화면 경계를 넘어감 (점점 빨라짐)

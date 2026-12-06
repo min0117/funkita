@@ -110,7 +110,7 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
    MAIN — THE ODD ONE OUT (js/hero.js)
    레이어 : lanes 1 → shot(화보) 3 → title 5 → ui 6 → next(블루 레인) 8
    ========================================================================== */
-.hero { height: 340vh; background: var(--paper); }
+.hero { height: 100vh; height: 100svh; background: var(--paper); }
 .hero.is-static { height: 100vh; height: 100svh; }
 .hero__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--paper); }
 /* 패턴 레인 */
