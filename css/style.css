@@ -411,51 +411,41 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
   .lm__stage { height: 70%; }
 }
 
-/* ==========================================================================
-   2.2 COLOR → PATTERN (실험적 구성 · 콘셉트 → 결과물 전환)
-   ① 6개의 컬러 레인 ② 각 레인 안에서 그 컬러가 나온 수영복 패턴이 차오름
-   ③ 레인이 위 · 아래로 번갈아 빠지며 민트 갤러리 벽(3.1 포스터)이 드러남
-   --p : main.js 스크롤 엔진 (data-progress="sticky")
-   ========================================================================== */
-.colors { --p: 0; height: 330vh; margin-top: var(--space); background: var(--mint); }
-.colors__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(280px, 30vw) 1fr; }
-.colors__head { --e: clamp(0, calc((var(--p) - .7) / .2), 1); position: relative; z-index: 2; grid-column: 1; grid-row: 1; background: var(--paper); padding: 110px var(--g) 40px; display: grid; align-content: start; gap: 22px; transform: translateY(calc(var(--e) * -101%)); }
-.colors__step { display: flex; gap: 22px; margin-top: 10px; font-family: var(--en); font-size: 13px; text-transform: uppercase; }
-.colors__step span { opacity: .3; padding-bottom: 6px; border-bottom: 2px solid transparent; transition: opacity .4s; }
-.colors__step span.is-on { opacity: 1; border-color: var(--pink); }
-.colors__hint { position: absolute; z-index: 3; left: var(--g); bottom: 26px; font-family: var(--en); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); opacity: calc(1 - clamp(0, calc((var(--p) - .66) * 8), 1)); }
-.palette { grid-column: 2; grid-row: 1; display: flex; height: 100%; }
-.swatch { --k: clamp(0, calc((var(--p) - .12 - var(--i) * .05) / .24), 1); --e: clamp(0, calc((var(--p) - .68 - var(--i) * .022) / .2), 1);
-  flex: 1; position: relative; overflow: hidden; background: var(--c); color: #fff; text-align: left; transform: translateY(calc(var(--e) * var(--dir) * 101%)); transition: flex .7s var(--ease); }
-.swatch:nth-child(1) { --i: 0; --dir: -1; } .swatch:nth-child(2) { --i: 1; --dir: 1; } .swatch:nth-child(3) { --i: 2; --dir: -1; }
-.swatch:nth-child(4) { --i: 3; --dir: 1; } .swatch:nth-child(5) { --i: 4; --dir: -1; } .swatch:nth-child(6) { --i: 5; --dir: 1; }
-.swatch:hover, .swatch:focus-visible { flex: 1.7; }
-.swatch__pat { position: absolute; inset: 0; background-repeat: no-repeat; clip-path: inset(calc((1 - var(--k)) * 100%) 0 0 0); }
-.swatch__lab { position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; justify-items: start; gap: 6px; }
-.swatch__lab b { font-family: var(--en); font-weight: 400; font-size: clamp(13px, 1.1vw, 20px); background: var(--c); padding: 6px 9px; }
-.swatch__lab span { font-family: var(--en); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: #fff; color: var(--ink); padding: 3px 7px; white-space: nowrap; }
-.swatch--light .swatch__lab b { color: var(--ink); }
-#guide { position: relative; z-index: 1; }
+/* 2.2 Colors — 풀블리드 스트라이프 */
+.colors { margin-top: var(--space); }
+.palette { display: flex; height: clamp(320px, 68vh, 760px); }
+html.js .palette[data-reveal] { opacity: 1; transform: none; }
+.swatch { flex: 1; position: relative; background: var(--c); color: #fff; text-align: left; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; transition: flex .7s var(--ease), clip-path 1.2s var(--ease-io); }
+.swatch:hover, .swatch:focus-visible { flex: 2.2; }
+.swatch b { font-family: var(--en); font-weight: 400; font-size: clamp(14px, 1.2vw, 22px); }
+.swatch span { font-size: 12px; opacity: .8; }
+.swatch--light { color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+html.js .palette .swatch { clip-path: inset(100% 0 0 0); }
+html.js .palette.is-in .swatch { clip-path: inset(0 0 0 0); }
+.palette .swatch:nth-child(2) { transition-delay: 0s, .08s; } .palette .swatch:nth-child(3) { transition-delay: 0s, .16s; } .palette .swatch:nth-child(4) { transition-delay: 0s, .24s; } .palette .swatch:nth-child(5) { transition-delay: 0s, .32s; } .palette .swatch:nth-child(6) { transition-delay: 0s, .4s; }
+.colors > .hint { margin-top: 16px; }
 
-/* ==========================================================================
-   3.1 POSTERS — 민트 갤러리 벽, 가로로 걸린 대형 포스터
-   ========================================================================== */
-#contents > .posters:first-child { margin-top: 0; }
-.posters { background: var(--mint); }
-.posters .hscroll__track { background: transparent; gap: clamp(56px, 7vw, 140px); padding-right: 10vw; }
-.posters__intro { flex: none; width: clamp(260px, 24vw, 420px); display: grid; gap: 26px; }
-.posters__count { display: grid; font-family: var(--en); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-.posters__count span { font-size: clamp(110px, 13vw, 240px); line-height: .8; letter-spacing: -.05em; color: #fff; }
-.pst { flex: none; display: grid; gap: 16px; }
-.pst__frame { height: 74vh; aspect-ratio: 1129 / 1500; overflow: hidden; }
-.pst__frame img { width: 100%; height: 100%; object-fit: cover; }
-.pst--1 { align-self: flex-start; margin-top: 7vh; }
-.pst--2 .pst__frame { height: 86vh; }
-.pst--3 { align-self: flex-end; margin-bottom: 4vh; }
-.pst figcaption { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; font-family: var(--en); font-size: clamp(18px, 1.6vw, 28px); text-transform: uppercase; line-height: 1.1; }
-.pst figcaption b { font-weight: 400; font-size: 12px; color: var(--ink); opacity: .55; }
-.pst figcaption span { grid-column: 2; margin-top: 6px; font-family: var(--kr); font-weight: 500; font-size: 13px; text-transform: none; color: rgba(28,32,36,.62); }
-.posters__end { flex: none; font-family: var(--en); font-size: clamp(52px, 7.4vw, 150px); line-height: .86; letter-spacing: -.035em; color: #fff; }
+/* 3.1 Posters — 겹친 포스터가 펼쳐지는 어두운 전시실 */
+.posters { --p: 1; height: 320vh; background: var(--ink); color: var(--paper); }
+.posters__sticky { --q: clamp(0, calc((var(--p) - .12) * 1.7), 1); --w: min(50vh, 27vw); --spread: 112%; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.posters__head { position: absolute; z-index: 4; left: var(--g); top: 96px; width: min(380px, 80vw); display: grid; gap: 16px; opacity: calc(1 - var(--q) * .6); }
+.posters__head .label, .posters__head .label b { color: var(--paper); }
+.posters__head .body { color: rgba(242,238,231,.72); }
+.posters__stage { position: relative; width: var(--w); aspect-ratio: 3 / 4; margin-top: 6vh; }
+.pst { position: absolute; inset: 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.pst img { width: 100%; height: 100%; object-fit: cover; }
+.pst--1 { transform: translateX(calc(var(--q) * var(--spread) * -1)) rotate(calc((1 - var(--q)) * -9deg)) translateY(calc((1 - var(--q)) * 3%)); }
+.pst--3 { transform: translateX(calc(var(--q) * var(--spread))) rotate(calc((1 - var(--q)) * 7deg)) translateY(calc((1 - var(--q)) * 2%)); }
+.pst--2 { z-index: 2; transform: scale(calc(1.06 - var(--q) * .06)); }
+.posters__count { position: absolute; right: var(--g); bottom: 30px; font-family: var(--en); text-transform: uppercase; font-size: 13px; letter-spacing: .04em; opacity: var(--q); }
+.posters__count span { font-size: clamp(40px, 5vw, 90px); line-height: 1; margin-right: 8px; vertical-align: -.1em; }
+#contents > .posters:first-child { margin-top: var(--space); }
+@media (max-width: 760px) {
+  .palette { flex-direction: column; height: auto; }
+  .swatch { min-height: 84px; }
+  .posters__sticky { --w: min(56vw, 46vh); --spread: 58%; }
+  .posters__head { top: 72px; }
+}
 
 /* 3.4 Stories — 블루 룸 */
 .stories-room { margin-top: var(--space); background: var(--mblue); padding: clamp(80px, 10vw, 180px) 0 clamp(40px, 5vw, 90px); }
@@ -470,21 +460,6 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .expand__caption h3 { font-size: clamp(22px, 2.4vw, 44px); }
 
 
-@media (max-width: 760px) {
-  .colors { height: 300vh; }
-  .colors__sticky { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .colors__head { padding: 76px var(--g) 22px; gap: 12px; }
-  .colors__head .body { font-size: 13px; line-height: 1.7; }
-  .palette { grid-column: 1; grid-row: 2; }
-  .colors__hint { display: none; }
-  .swatch__lab { left: 50%; right: auto; bottom: 12px; translate: -50% 0; writing-mode: vertical-rl; rotate: 180deg; }
-  .swatch__lab b { font-size: 12px; padding: 8px 4px; }
-  .swatch__lab span { padding: 6px 3px; }
-  .pst__frame, .pst--2 .pst__frame { height: 58vh; }
-  .pst--1, .pst--3 { margin: 0; align-self: center; }
-  .posters__intro { width: 74vw; }
-  .posters__end { font-size: 15vw; }
-  .posters .hscroll__sticky { padding: 70px 0 40px; }
 }
 
 /* ---------- Lightbox / Toast ---------- */
@@ -561,10 +536,10 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .roll__c::after { top: 100%; }
 a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before, button:hover .roll__c::after { transform: translateY(-100%); }
 
-/* 로고 모션 — 패턴 레이어 · 버스트 */
+/* 로고 모션 — 별 · 동그라미 버스트 */
 .lm__f { overflow: visible; }
 .lm__in { position: relative; display: block; }
-.lm__pat { position: absolute; inset: 0; opacity: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; background-repeat: no-repeat; }
 .lm__burst { position: absolute; left: 50%; top: 46%; width: 0; height: 0; z-index: 1; pointer-events: none; }
-.lm__chip { position: absolute; left: 0; top: 0; width: clamp(56px, 7vw, 120px); aspect-ratio: 3 / 4; background-size: cover; background-position: center; box-shadow: 0 14px 30px rgba(20,40,60,.25); opacity: 0; }
-.lm__spark { position: absolute; left: 0; top: 0; width: clamp(24px, 2.6vw, 44px); opacity: 0; }
+.lm__dot { position: absolute; left: 0; top: 0; width: clamp(16px, 1.8vw, 32px); aspect-ratio: 1; border-radius: 50%; background: var(--c); opacity: 0; }
+.lm__plus { position: absolute; left: 0; top: 0; width: clamp(22px, 2.4vw, 42px); aspect-ratio: 1; opacity: 0; background: linear-gradient(var(--c), var(--c)) center / 100% 5px no-repeat, linear-gradient(var(--c), var(--c)) center / 5px 100% no-repeat; }
+.lm__spark { position: absolute; left: 0; top: 0; width: clamp(34px, 3.8vw, 68px); max-width: none; opacity: 0; }
