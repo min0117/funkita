@@ -536,7 +536,8 @@ html.js .palette.is-in .swatch { clip-path: inset(0 0 0 0); }
 .roll__c::after { top: 100%; }
 a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before, button:hover .roll__c::after { transform: translateY(-100%); }
 
-/* 로고 모션 — 별 · 동그라미 버스트 */
+/* 로고 모션 — 별 버스트 (색은 --c) */
+.lm__star { position: absolute; left: 0; top: 0; width: clamp(30px, 3.4vw, 60px); aspect-ratio: 1; opacity: 0; background: var(--c); -webkit-mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; mask: url("../assets/images/symbol-star.svg") center / contain no-repeat; }
 .lm__f { overflow: visible; }
 .lm__in { position: relative; display: block; }
 .lm__burst { position: absolute; left: 50%; top: 46%; width: 0; height: 0; z-index: 1; pointer-events: none; }

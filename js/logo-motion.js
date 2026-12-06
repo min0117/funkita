@@ -79,33 +79,26 @@
     const burstBox = document.createElement("div");
     burstBox.className = "lm__burst";
     root.insertBefore(burstBox, stage);
-    /* 사진 대신 별 · 동그라미 · 반짝이 — 캠페인 심볼(별)과 포인트 컬러만 사용 */
-    const SHAPES = ["star", "dot", "star-w", "spark", "dot", "star"];
-    const DOTS = ["#FFFFFF", "#E58CA4", "#E8BC50"];
-    const burst = (n = 10) => {
+    /* 별만 — 포인트 컬러로 몇 개만, 크기는 작게 · 크게 섞어서 */
+    const COLORS = ["#E8BC50", "#E58CA4", "#FFFFFF", "#64B2C4", "#F4EDE3", "#F2A07B"];
+    const burst = (n = 6) => {
       const r = root.getBoundingClientRect();
+      const off = Math.random() * Math.PI * 2;
       for (let k = 0; k < n; k++) {
-        const kind = SHAPES[(k + Math.floor(Math.random() * 6)) % SHAPES.length];
-        let el;
-        if (kind === "star" || kind === "star-w") {
-          el = document.createElement("img");
-          el.src = kind === "star" ? "assets/images/symbol-star.svg" : "assets/images/logo-parts/white-star.png";
-          el.className = "lm__spark";
-        } else {
-          el = document.createElement("i");
-          el.className = kind === "dot" ? "lm__dot" : "lm__plus";
-          el.style.setProperty("--c", DOTS[k % DOTS.length]);
-        }
+        const el = document.createElement("i");
+        el.className = "lm__star";
+        el.style.setProperty("--c", COLORS[(k + Math.floor(Math.random() * 6)) % COLORS.length]);
         burstBox.appendChild(el);
-        const ang = (k / n) * Math.PI * 2 + Math.random() * .5;
-        const dist = r.width * (.26 + Math.random() * .18);
-        const rot = (Math.random() - .5) * 220;
-        const sc = .8 + Math.random() * .6;
+        const ang = off + (k / n) * Math.PI * 2 + (Math.random() - .5) * .6;
+        const dist = r.width * (.27 + Math.random() * .14);
+        const rot = (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 180);
+        const sc = [.45, .7, 1, 1.4, 1.9][Math.floor(Math.random() * 5)];   // 크기 변화
         el.animate([
           { transform: "translate(-50%,-50%) translate(0,0) scale(.1) rotate(0deg)", opacity: 0 },
-          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist * .6}px, ${Math.sin(ang) * dist * .45}px) scale(${sc}) rotate(${rot * .5}deg)`, opacity: 1, offset: .35 },
-          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist * .75 + 24}px) scale(${sc * .7}) rotate(${rot}deg)`, opacity: 0 },
-        ], { duration: 1300 + Math.random() * 400, delay: k * 18, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => el.remove();
+          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist * .65}px, ${Math.sin(ang) * dist * .5}px) scale(${sc * 1.15}) rotate(${rot * .5}deg)`, opacity: 1, offset: .38 },
+          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist * .92}px, ${Math.sin(ang) * dist * .7 + 12}px) scale(${sc * .85}) rotate(${rot * .9}deg)`, opacity: 1, offset: .78 },
+          { transform: `translate(-50%,-50%) translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist * .75 + 20}px) scale(${sc * .3}) rotate(${rot}deg)`, opacity: 0 },
+        ], { duration: 1400 + Math.random() * 400, delay: k * 40, easing: "cubic-bezier(.16,1,.3,1)" }).onfinish = () => el.remove();
       }
     };
     const play = () => {
@@ -120,7 +113,7 @@
         anims.push(imgs[i].animate(KF[kind], { duration: DUR[kind], delay: delay + 250, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
       });
       const last = Math.max(...anims.map((a) => (a.effect.getTiming().delay || 0) + a.effect.getTiming().duration));
-      setTimeout(() => burst(16), last - 200);
+      setTimeout(() => burst(7), last - 200);
       clearTimeout(loopT);
       loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, last);
     };
@@ -140,7 +133,7 @@
       ticks.forEach((t, i) => t.animate([
         { opacity: 0, scale: .2 }, { opacity: 1, scale: 1.1, offset: .4 }, { opacity: 0, scale: 1.3 },
       ], { duration: 700, delay: 140 + i * 90, easing: E, fill: "both" }));
-      burst(10);
+      burst(4);
       if (starImg) starImg.animate([{ rotate: "0deg", scale: 1 }, { rotate: "-24deg", scale: 1.25, offset: .35 }, { rotate: "12deg", scale: .95, offset: .7 }, { rotate: "0deg", scale: 1 }], { duration: 900, easing: "ease-out" });
       clearTimeout(loopT);
       loopT = setTimeout(() => { if (inView && !document.hidden) boing(); else loopT = setTimeout(boing, 1500); }, 3800);
