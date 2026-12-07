@@ -99,7 +99,7 @@ body.menu-open .index-menu { clip-path: inset(0 0 0 0); visibility: visible; tra
 .index-menu__lettering { width: min(100%, 520px); justify-self: end; }
 
 .room { position: relative; }
-.chap__lead { margin-top: clamp(40px, 5vw, 80px); max-width: 860px; margin-left: auto; font-size: clamp(19px, 1.6vw, 28px); line-height: 1.65; }
+.chap__lead { margin-top: clamp(40px, 5vw, 80px); max-width: 640px; margin-left: auto; font-size: clamp(14px, 1.05vw, 17px); line-height: 1.75; }
 
 .section-head { margin-bottom: clamp(40px, 5vw, 90px); display: grid; gap: 22px; }
 .section-head--split { grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; }
