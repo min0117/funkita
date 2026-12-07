@@ -349,7 +349,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .site--m .site__sec { padding: 9cqw 6cqw; gap: 4cqw; }
 .site__k { font-family: var(--en); font-size: 1.1cqw; letter-spacing: .08em; color: var(--blue); }
 .site--m .site__k { font-size: 3.6cqw; }
-.site__h { font-weight: 700; font-size: 2.6cqw; line-height: 1.2; color: #1d2e8c; }
+.site__h { font-weight: 700; font-size: 2.6cqw; line-height: 1.2; color: #2F5F8A; }
 .site__grid4, .site__grid3, .site__grid2 { display: grid; gap: 1.2cqw; }
 .site__grid4 { grid-template-columns: repeat(4, 1fr); }
 .site__grid3 { grid-template-columns: repeat(3, 1fr); }
@@ -363,8 +363,8 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .site__posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; }
 .site__posters img { aspect-ratio: 3 / 4; object-fit: cover; }
 .site__poster { width: 70% !important; }
-.site__sec--pink { background: #F7D6DF; }
-.site__foot { background: #1d2e8c; color: #fff; padding: 3cqw 6cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1cqw; }
+.site__sec--pink { background: #F4EDE3; }
+.site__foot { background: #2F5F8A; color: #fff; padding: 3cqw 6cqw; display: flex; justify-content: space-between; align-items: center; font-size: 1cqw; }
 .site__foot img { width: 10cqw !important; }
 .site--m .site__foot img { width: 30cqw !important; }
 
@@ -576,13 +576,13 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .hero__title .hp img { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
 
 /* 3.5 PC 웹 — 판매(쇼핑) 사이트 구성 */
-.shop__bar { background: #1d2e8c; color: #fff; text-align: center; font-size: 1cqw; padding: .9cqw 0; letter-spacing: .02em; }
+.shop__bar { background: #2F5F8A; color: #fff; text-align: center; font-size: 1cqw; padding: .9cqw 0; letter-spacing: .02em; }
 .shop__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqw; }
-.shop__more { font-size: 1.05cqw; color: #1d2e8c; border-bottom: 1px solid currentColor; padding-bottom: .2cqw; }
+.shop__more { font-size: 1.05cqw; color: #2F5F8A; border-bottom: 1px solid currentColor; padding-bottom: .2cqw; }
 .shop__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; }
 .pc { display: grid; gap: .5cqw; color: #1c2024; }
 .pc__img { position: relative; aspect-ratio: 3 / 4; background-size: cover; background-color: #f3f0ea; }
-.pc__img em { position: absolute; left: .8cqw; top: .8cqw; font-style: normal; font-family: var(--en); font-size: .85cqw; background: #fff; color: #1d2e8c; padding: .2cqw .6cqw; }
+.pc__img em { position: absolute; left: .8cqw; top: .8cqw; font-style: normal; font-family: var(--en); font-size: .85cqw; background: #fff; color: #2F5F8A; padding: .2cqw .6cqw; }
 .pc__img u { position: absolute; right: .8cqw; top: .6cqw; text-decoration: none; color: #fff; font-size: 1.6cqw; line-height: 1; }
 .pc__dots { display: flex; gap: .4cqw; margin-top: .3cqw; }
 .pc__dots i { width: .9cqw; height: .9cqw; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
@@ -593,7 +593,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .shop__chips b { font-family: var(--en); font-size: 1.6cqw; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
 .shop__camp { display: grid; gap: 1.4cqw; justify-items: start; color: #fff; }
 .shop__camp p { font-size: 1.15cqw; line-height: 1.6; }
-.shop__btn { font-size: 1.05cqw; background: #fff; color: #1d2e8c; padding: .7cqw 1.6cqw; border-radius: 99px; font-weight: 700; }
+.shop__btn { font-size: 1.05cqw; background: #fff; color: #2F5F8A; padding: .7cqw 1.6cqw; border-radius: 99px; font-weight: 700; }
 .site__foot span { opacity: .8; }
 .ugc { display: grid; gap: .5cqw; color: #1c2024; }
 .ugc__img { position: relative; aspect-ratio: 4 / 5; background-size: cover; background-position: center; }
