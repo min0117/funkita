@@ -681,13 +681,3 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .ov__slogan { display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(28,32,36,.75); }
 .ov__slogan b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
 .lm__stage { filter: drop-shadow(0 10px 0 rgba(28,32,36,.14)); }
-
-/* 로고 모션 — 팝 스탬프 : 다 차면 핑크 · 옐로 그림자가 툭 어긋나게 찍힘 (레트로 인쇄 느낌) */
-.lm__stage { --sx: 0px; filter: drop-shadow(0 10px 0 rgba(28,32,36,.14)); }
-.lm.is-pop .lm__stage { animation: lmStamp .5s cubic-bezier(.3,1.6,.5,1) both; filter: drop-shadow(var(--pp) var(--pp) 0 #E58CA4) drop-shadow(var(--pp) var(--pp) 0 #E8BC50); }
-.lm { --pp: clamp(4px, .55vw, 9px); }
-@keyframes lmStamp {
-  0% { filter: drop-shadow(0 0 0 #E58CA4) drop-shadow(0 0 0 #E8BC50); }
-  60% { filter: drop-shadow(calc(var(--pp) * 1.6) calc(var(--pp) * 1.6) 0 #E58CA4) drop-shadow(calc(var(--pp) * 1.6) calc(var(--pp) * 1.6) 0 #E8BC50); }
-  100% { filter: drop-shadow(var(--pp) var(--pp) 0 #E58CA4) drop-shadow(var(--pp) var(--pp) 0 #E8BC50); }
-}
