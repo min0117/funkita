@@ -572,7 +572,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .hero__ui .hero__scroll i::after { background: #fff; }
 
 /* 메인 원단 톤 다운 — 쨍한 색을 죽여 흰 레터링이 주인공이 되도록 (레인 조각도 같은 톤) */
-.hero__fill, .lane.is-pop .l-pop { filter: saturate(.58) brightness(.84) contrast(.88); }
+.hero__fill, .lane.is-pop .l-pop { filter: none; }
 .hero__title { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
 
 /* 3.5 PC 웹 — 판매(쇼핑) 사이트 구성 */
@@ -690,3 +690,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 4.6 Swim Event — 원본(1536px)보다 크게 늘리지 않음 */
 .event { width: min(100%, 1320px); margin-left: auto; margin-right: auto; }
 .booth, .goods__hero { max-width: 1320px; margin-left: auto; margin-right: auto; }
+
+/* 메인 사진 — 다이빙대에서 하늘로 : 레터링은 왼쪽 빈 하늘에 */
+.hero__title { left: 28%; height: min(72vh, 52vw); }
+@media (max-width: 760px), (max-aspect-ratio: 10/11) { .hero__title { left: 34%; top: 70%; height: auto; width: min(62vw, 46svh) !important; } }

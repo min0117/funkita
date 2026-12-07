@@ -25,8 +25,8 @@
   if (lanes) lanes.style.display = "none";
 
   // 원단 이미지 (가로 화면은 와이드)
-  const pickImg = () => (window.innerWidth > window.innerHeight ? "lycra-wave-wide" : "lycra-wave");
-  const setImg = () => Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=hd1)`, backgroundSize: "cover", backgroundPosition: "center" });
+  const pickImg = () => "hero-c";
+  const setImg = () => Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=1)`, backgroundSize: "cover", backgroundPosition: window.innerWidth > window.innerHeight ? "68% 40%" : "74% 30%" });
   setImg();
 
   // 앞서 밀려오는 블루 물결 레이어
@@ -114,6 +114,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=hd1`;
+  im.src = `assets/images/${pickImg()}.jpg?v=1`;
   setTimeout(go, 2500);
 })();
