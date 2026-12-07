@@ -689,3 +689,4 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 
 /* 4.6 Swim Event — 원본(1536px)보다 크게 늘리지 않음 */
 .event { width: min(100%, 1320px); margin-left: auto; margin-right: auto; }
+.booth, .goods__hero { max-width: 1320px; margin-left: auto; margin-right: auto; }
