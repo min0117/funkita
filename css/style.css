@@ -603,3 +603,8 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 메인 — 먼저 밀려오는 블루 물결 */
 .hero__sea { position: absolute; inset: 0; z-index: 2; background: var(--mblue); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
 .hero__fill { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+
+/* 엔딩 크레딧 — 검정 대신 연한 회색 */
+.credits { color: rgba(40,52,62,.55); border-top-color: rgba(40,52,62,.18); }
+.credits dt { opacity: .75; }
+.credits .to-top { color: rgba(40,52,62,.6); }
