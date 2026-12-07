@@ -686,3 +686,6 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .expand { height: auto; width: min(100% - 2 * var(--g), 1440px); margin-left: auto; margin-right: auto; aspect-ratio: 1671 / 941; }
 .expand__caption { left: clamp(16px, 2.4vw, 40px); bottom: clamp(16px, 3vw, 44px); }
 @media (max-width: 760px) { .expand { width: 100%; } }
+
+/* 4.6 Swim Event — 원본(1536px)보다 크게 늘리지 않음 */
+.event { width: min(100%, 1320px); margin-left: auto; margin-right: auto; }
