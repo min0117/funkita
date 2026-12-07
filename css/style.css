@@ -314,7 +314,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .lm__sw--pink { stroke: var(--pink); }
 .lm__sw--blue { z-index: -1; }
 .lm__ticks--pink { stroke: #F4B6C8; } .lm__ticks--blue { stroke: #9CC8EE; }
-.lm__f img { width: 100%; display: block; filter: drop-shadow(0 10px 0 rgba(28,32,36,.14)); }
+.lm__f img { width: 100%; display: block; }
 .lm.is-idle .lm__f { animation: lmBob 3.4s ease-in-out var(--k, 0s) infinite; }
 .lm.is-idle .lm__f--star { animation: lmStar 6s linear infinite; }
 @keyframes lmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5%); } }
@@ -573,7 +573,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 
 /* 메인 원단 톤 다운 — 쨍한 색을 죽여 흰 레터링이 주인공이 되도록 (레인 조각도 같은 톤) */
 .hero__fill, .lane.is-pop .l-pop { filter: saturate(.58) brightness(.84) contrast(.88); }
-.hero__title .hp img { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
+.hero__title { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
 
 /* 3.5 PC 웹 — 판매(쇼핑) 사이트 구성 */
 .shop__bar { background: #2F5F8A; color: #fff; text-align: center; font-size: 1cqw; padding: .9cqw 0; letter-spacing: .02em; }
@@ -680,3 +680,4 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .ov__essence .body { font-size: 14px; }
 .ov__slogan { display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(28,32,36,.75); }
 .ov__slogan b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+.lm__stage { filter: drop-shadow(0 10px 0 rgba(28,32,36,.14)); }
