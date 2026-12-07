@@ -281,7 +281,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .ending__lettering { width: min(52vw, 66vh, 820px); }
 .ending__kr { font-weight: 700; font-size: clamp(17px, 1.5vw, 26px); }
 .ending__logo { width: min(240px, 50vw); margin-top: 3vw; opacity: .9; }
-.ending__thanks { font-family: var(--en); text-transform: uppercase; font-size: clamp(60px, 13vw, 260px); line-height: .85; letter-spacing: -.04em; margin-top: 4vw; }
+.ending__thanks { font-family: var(--en); text-transform: uppercase; font-size: clamp(32px, 5vw, 96px); line-height: .9; letter-spacing: -.03em; margin-top: 2.5vw; }
 .credits { margin-top: clamp(80px, 10vw, 180px); padding-top: 22px; border-top: 1px solid rgba(28,32,36,.24); display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
 .credits dl { display: flex; gap: clamp(20px, 4vw, 70px); flex-wrap: wrap; }
 .credits dt { font-family: var(--en); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .5; margin-bottom: 6px; }
