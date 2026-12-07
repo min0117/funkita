@@ -328,7 +328,7 @@ html.js .expand:not(.is-in) .expand__caption { opacity: 0; transform: translateY
 .mockup-pair .mockup:nth-child(2) { margin-top: 8vh; }
 
 /* 7.5 Web & App — 페이지가 스크롤됨 */
-.devices { --p: 1; height: 520vh; margin-top: var(--space); }
+.devices { --p: 1; height: 680vh; margin-top: var(--space); }
 .devices__sticky { --q: clamp(0, calc(var(--p) * 4), 1); --m: clamp(0, calc((var(--p) - .1) * 4), 1); --s: clamp(0, calc((var(--p) - .22) * 1.4), 1); position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .devices__head { position: absolute; left: var(--g); top: 96px; width: min(300px, 80vw); display: grid; gap: 14px; z-index: 3; }
 .devices__map { margin-top: 8px; border-top: 1px solid var(--rule); counter-reset: dm; }
@@ -460,7 +460,7 @@ html.js .palette.is-in .swatch { clip-path: inset(0 0 0 0); }
 /* 3.6 팝업 캡션 : 밝은 바닥 위 진한 글씨 (박스 없음) */
 .expand__caption { color: var(--ink); }
 .expand__caption .label, .expand__caption .label b, .expand__caption .label b::after { color: var(--ink); opacity: 1; }
-.expand__caption h3 { font-size: clamp(24px, 2.6vw, 48px); }
+.expand__caption h3 { font-size: clamp(18px, 1.7vw, 30px); }
 
 
 }
@@ -572,3 +572,24 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 메인 원단 톤 다운 — 쨍한 색을 죽여 흰 레터링이 주인공이 되도록 (레인 조각도 같은 톤) */
 .hero__fill, .lane.is-pop .l-pop { filter: saturate(.58) brightness(.84) contrast(.88); }
 .hero__title .hp img { filter: drop-shadow(0 8px 0 rgba(28,32,36,.3)); }
+
+/* 3.5 PC 웹 — 판매(쇼핑) 사이트 구성 */
+.shop__bar { background: #1d2e8c; color: #fff; text-align: center; font-size: 1cqw; padding: .9cqw 0; letter-spacing: .02em; }
+.shop__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqw; }
+.shop__more { font-size: 1.05cqw; color: #1d2e8c; border-bottom: 1px solid currentColor; padding-bottom: .2cqw; }
+.shop__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqw; }
+.pc { display: grid; gap: .5cqw; color: #1c2024; }
+.pc__img { position: relative; aspect-ratio: 3 / 4; background-size: cover; background-color: #f3f0ea; }
+.pc__img em { position: absolute; left: .8cqw; top: .8cqw; font-style: normal; font-family: var(--en); font-size: .85cqw; background: #fff; color: #1d2e8c; padding: .2cqw .6cqw; }
+.pc__img u { position: absolute; right: .8cqw; top: .6cqw; text-decoration: none; color: #fff; font-size: 1.6cqw; line-height: 1; }
+.pc__dots { display: flex; gap: .4cqw; margin-top: .3cqw; }
+.pc__dots i { width: .9cqw; height: .9cqw; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+.pc b { font-weight: 500; font-size: 1.15cqw; }
+.pc__price { font-weight: 700; font-size: 1.15cqw; }
+.shop__chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+.shop__chips a { position: relative; aspect-ratio: 16 / 10; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 1.2cqw; }
+.shop__chips b { font-family: var(--en); font-size: 1.6cqw; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.shop__camp { display: grid; gap: 1.4cqw; justify-items: start; color: #fff; }
+.shop__camp p { font-size: 1.15cqw; line-height: 1.6; }
+.shop__btn { font-size: 1.05cqw; background: #fff; color: #1d2e8c; padding: .7cqw 1.6cqw; border-radius: 99px; font-weight: 700; }
+.site__foot span { opacity: .8; }
