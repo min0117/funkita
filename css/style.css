@@ -599,3 +599,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .ugc__img { position: relative; aspect-ratio: 4 / 5; background-size: cover; background-position: center; }
 .ugc__img em { position: absolute; left: .9cqw; bottom: .9cqw; font-style: normal; font-size: 1cqw; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .ugc__tag { font-size: 1.1cqw; font-weight: 500; }
+
+/* 메인 — 먼저 밀려오는 블루 물결 */
+.hero__sea { position: absolute; inset: 0; z-index: 2; background: var(--mblue); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+.hero__fill { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
