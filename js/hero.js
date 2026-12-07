@@ -25,7 +25,7 @@
   if (lanes) lanes.style.display = "none";
 
   // 원단 이미지 (가로 화면은 와이드)
-  const pickImg = () => (window.innerWidth > window.innerHeight ? "fabric-wave-wide" : "fabric-wave");
+  const pickImg = () => (window.innerWidth > window.innerHeight ? "lycra-wave-wide" : "lycra-wave");
   const setImg = () => Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg)`, backgroundSize: "cover", backgroundPosition: "center" });
   setImg();
 
