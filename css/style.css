@@ -662,3 +662,21 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
   .ov__vs .is-us { text-align: left; }
 }
 .ov .ov__k { font-size: 11px; line-height: 1.4; color: var(--muted); }
+
+/* 오버뷰 정리 — 제목 블록은 왼쪽 한 줄 정렬, 단 너비 통일, 높이 맞춤 */
+.ov__head { grid-template-columns: 1fr; gap: 14px; align-items: start; }
+.ov__title { font-size: clamp(24px, 2.4vw, 40px); }
+.ov__brand { grid-template-columns: 1.1fr 1fr; align-items: start; }
+.ov__intro .body { max-width: 560px; }
+.ov__list li, .ov__three li, .ov__plan > div { display: grid; align-content: start; gap: 4px; }
+.ov__list h4, .ov__three h4, .ov__plan h4 { margin-bottom: 4px; }
+.ov li p, .ov article p, .ov__plan p, .ov__values p { font-size: 13.5px; line-height: 1.75; word-break: keep-all; }
+.ov .body { word-break: keep-all; }
+.ov__comp article { display: grid; align-content: start; gap: 4px; }
+.ov__comp h4 { margin-top: 2px; }
+.ov__plan { grid-template-columns: repeat(3, 1fr); }
+.ov__msg img { width: 150px; margin: 4px 0 10px; }
+.ov__lang { grid-template-columns: repeat(3, 1fr); align-items: start; }
+.ov__essence .body { font-size: 14px; }
+.ov__slogan { display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(28,32,36,.75); }
+.ov__slogan b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
