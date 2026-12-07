@@ -129,12 +129,12 @@
     };
     let timers = [];
     const play = () => {
-      root.classList.remove("is-idle", "is-done", "is-full", "is-settled");
+      root.classList.remove("is-idle", "is-done", "is-full", "is-settled", "is-pop");
       clearTimeout(loopT);
       timers.forEach(clearTimeout); timers = [];
       anims.forEach((a) => a.cancel());
       anims = [];
-      if (reduce) { root.classList.add("is-idle", "is-done", "is-full", "is-settled"); return; }
+      if (reduce) { root.classList.add("is-idle", "is-done", "is-full", "is-settled", "is-pop"); return; }
       root.classList.add("is-playing");
       // ① 아무것도 없는 상태에서 흰 글씨가 아래부터 물처럼 차오름
       const FILL = 1450;
@@ -147,6 +147,7 @@
         stage.animate([{ scale: 1 }, { scale: "1.035 .965", offset: .3 }, { scale: ".99 1.015", offset: .65 }, { scale: 1 }], { duration: 650, easing: "ease-out" });
         burst(7);
         timers.push(setTimeout(() => root.classList.add("is-settled"), 350));
+        timers.push(setTimeout(() => root.classList.add("is-pop"), 260));
       }, FILL - 60));
       loopT = setTimeout(() => { root.classList.add("is-idle", "is-done"); root.classList.remove("is-playing"); boing(); }, FILL + 1400);
     };
@@ -159,7 +160,19 @@
     const boing = () => {
       if (reduce) return;
       const E = "cubic-bezier(.3,1.4,.5,1)";
-      stage.animate([{ scale: 1 }, { scale: "1.12 .94", offset: .22 }, { scale: ".97 1.04", offset: .45 }, { scale: "1.02 .99", offset: .7 }, { scale: 1 }], { duration: 900, easing: "ease-out" });
+      // 글자 조각마다 시간차로 '뽁뽁' 튀어 오름 : TOO → BOLD → TO → BLEND IN. → 별
+      const ORDER = ["too", "b1", "o", "l", "d1", "to", "b2", "len", "d2", "in", "dot", "star"];
+      ORDER.forEach((k, i) => {
+        const el = root.querySelector(`[data-part="${k}"] .lm__in`);
+        if (!el) return;
+        el.animate([
+          { transform: "translateY(0) scale(1)" },
+          { transform: "translateY(4%) scale(1.08, .9)", offset: .18 },
+          { transform: "translateY(-16%) scale(.95, 1.07)", offset: .45 },
+          { transform: "translateY(2%) scale(1.04, .96)", offset: .72 },
+          { transform: "translateY(0) scale(1)" },
+        ], { duration: 620, delay: i * 55, easing: "ease-out", composite: "add" });
+      });
       sws.forEach((sw, i) => sw.animate([
         { strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: .35 }, { strokeDashoffset: 0, opacity: 1, offset: .62 }, { strokeDashoffset: -100, opacity: 1 },
       ], { duration: 1700, delay: 40 + i * 90, easing: "cubic-bezier(.22,.8,.2,1)", fill: "both" }));
