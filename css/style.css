@@ -208,8 +208,8 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 .mockup__frame { overflow: hidden; }
 .mockup__frame img { width: 100%; }
 .mockup--full { --p: .5; }
-.mockup--full .mockup__frame { --q: clamp(0, calc(var(--p) * 2.1), 1); clip-path: inset(0 calc((1 - var(--q)) * 12%)); }
-.mockup--full .mockup__frame img { transform: scale(calc(1.22 - var(--q) * .22)); }
+.mockup--full .mockup__frame { --q: clamp(0, calc(var(--p) * 2.1), 1); clip-path: inset(0 calc((1 - var(--q)) * 12%)); width: min(100% - 2 * var(--g), 1320px); margin: 0 auto; }
+.mockup--full .mockup__frame img { transform: none; }
 .mockup--offset { --p: .5; margin-top: clamp(80px, 12vw, 220px); grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: end; padding-left: var(--g); gap: clamp(24px, 3vw, 60px); }
 .mockup--offset figcaption { flex-direction: column; gap: 10px; padding-bottom: 6vh; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.4; }
 .mockup--offset .mockup__frame img { transform: translateY(calc((var(--p) - .5) * -8%)) scale(1.1); }
