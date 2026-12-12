@@ -694,3 +694,8 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 메인 사진 — 다이빙대에서 하늘로 : 레터링은 왼쪽 빈 하늘에 */
 .hero__title { left: 28%; height: min(72vh, 52vw); }
 @media (max-width: 760px), (max-aspect-ratio: 10/11) { .hero__title { left: 34%; top: 70%; height: auto; width: min(62vw, 46svh) !important; } }
+
+/* 4.7 Goods & Package — 섹션 시작이 보이도록 제목을 진하게, 사진과 간격 */
+.goods { margin-top: calc(var(--space) * 1.4); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid rgba(28,32,36,.18); }
+.goods .section-head { margin-bottom: clamp(36px, 4vw, 72px); }
+.goods .display { color: var(--ink); font-size: clamp(36px, 4.2vw, 76px); }
