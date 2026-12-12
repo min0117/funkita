@@ -26,7 +26,18 @@
 
   // 원단 이미지 (가로 화면은 와이드)
   const pickImg = () => "hero-c";
-  const setImg = () => Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=tone1)`, backgroundSize: "cover", backgroundPosition: window.innerWidth > window.innerHeight ? "68% 40%" : "74% 30%" });
+  /* 사진 배치 : 인물 머리가 화면 위에서 약 20% 지점에 오도록 (원본 2304×1658, 머리 y≈427) */
+  const setImg = () => {
+    const W = window.innerWidth, H = window.innerHeight, iw = 2304, ih = 1658, head = 427, cx = .66;
+    const land = W > H;
+    const want = land ? .2 : .14;
+    let sc = Math.max(W / iw, (H * (1 - want)) / (ih - head));
+    let oy = want * H - head * sc;
+    if (oy + ih * sc < H) oy = H - ih * sc;
+    if (oy > 0) oy = 0;
+    const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .66 : .5) - iw * cx * sc));
+    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=tone2)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
+  };
   setImg();
 
   // 앞서 밀려오는 블루 물결 레이어
@@ -114,6 +125,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=tone1`;
+  im.src = `assets/images/${pickImg()}.jpg?v=tone2`;
   setTimeout(go, 2500);
 })();
