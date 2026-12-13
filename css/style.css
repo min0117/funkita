@@ -702,7 +702,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 
 /* 1.2 경쟁사 사진 — 세로 인물 사진이 잘리지 않도록 세로 비율 + 얼굴 기준 */
 .ov__comp img { aspect-ratio: 4 / 5; object-position: 50% 15%; }
-.ov__comp img { object-position: 50% 50%; aspect-ratio: 1902 / 2160; }
+.ov__comp article:nth-child(2) img { object-position: 50% 55%; }
 
 /* 메인 하단 카피 — 얇게 */
 .hero__msg { font-weight: 400; font-size: clamp(13px, .95vw, 16px); letter-spacing: 0; }
