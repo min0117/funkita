@@ -729,3 +729,49 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .ov__img img { object-position: 50% 50%; object-fit: cover; }
 .ov__tr { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; letter-spacing: 0; color: var(--muted); font-weight: 400; }
 .pkgs .pkg:nth-child(8) { grid-column: 3 / 11; margin-top: 8vh; }
+
+/* ---------- 5.3 AI Moodboard ---------- */
+.mood { margin-top: var(--space); }
+.mood__grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 15vw, 260px); gap: clamp(8px, 1vw, 16px); margin-top: clamp(28px, 3vw, 50px); }
+.mood__i { position: relative; overflow: hidden; margin: 0; }
+.mood__i img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mood__i figcaption { position: absolute; left: 10px; bottom: 10px; font-family: var(--en); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(51,58,64,.55); padding: 4px 8px; }
+.mood__i--1 { grid-column: span 2; grid-row: span 2; }
+.mood__i--1 img { object-position: 75% 60%; }
+.mood__i--2 { grid-row: span 2; }
+.mood__i--5 img { object-position: 50% 30%; }
+.mood__rules { list-style: none; padding: 0; margin: clamp(24px, 2.6vw, 40px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.mood__rules li { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.mood__rules b { display: block; font-family: var(--en); font-weight: 400; font-size: 13px; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+
+/* ---------- 5.4 Graphic Elements ---------- */
+.gel { margin-top: var(--space); }
+.gel__list { list-style: none; padding: 0; margin: clamp(28px, 3vw, 50px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 28px); }
+.gel__list li { display: grid; gap: 8px; }
+.gel__art { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--blue); }
+.gel__art img { width: 38%; }
+.gel__art--wave svg { width: 78%; }
+.gel__art--sticker { background: var(--paper-2); }
+.gel__art--sticker i { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); }
+.gel__art--sticker i img { width: 58%; filter: brightness(0) invert(1); }
+.gel__list h4 { font-family: var(--en); font-weight: 400; font-size: 18px; text-transform: uppercase; margin-top: 8px; }
+.gel__list p { font-size: 14px; color: var(--muted); }
+
+/* ---------- 06 Key Visual ---------- */
+.kv { padding-top: var(--space); }
+.kv__main { margin: clamp(28px, 3vw, 50px) 0 0; }
+.kv__main img { width: 100%; display: block; }
+.kv__anatomy, .kv__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 28px); }
+.kv__anatomy { margin: clamp(22px, 2.4vw, 36px) 0 0; }
+.kv__anatomy li { border-top: 1px solid var(--rule); padding-top: 14px; }
+.kv__anatomy b { font-family: var(--en); font-weight: 400; font-size: 12px; color: var(--pink); }
+.kv__anatomy h4, .kv__grid h4 { font-family: var(--en); font-weight: 400; font-size: 17px; text-transform: uppercase; margin: 6px 0 6px; }
+.kv__anatomy p, .kv__grid p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.kv__apply { margin-top: var(--space); }
+.kv__grid { margin-top: clamp(28px, 3vw, 50px); }
+.kv__grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .mood__grid { grid-template-columns: repeat(2, 1fr); }
+  .mood__rules, .kv__anatomy, .kv__grid, .gel__list { grid-template-columns: 1fr 1fr; }
+}
+.kv__grid li:nth-child(2) img { object-position: 0% 50%; }
