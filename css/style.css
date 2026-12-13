@@ -775,3 +775,6 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
   .mood__rules, .kv__anatomy, .kv__grid, .gel__list { grid-template-columns: 1fr 1fr; }
 }
 .kv__grid li:nth-child(2) img { object-position: 0% 50%; }
+/* 5.1 서체 — 상단 · 가운데 구분선 제거 */
+.specimens { border-top: 0; }
+.specimen + .specimen { border-left: 0; }
