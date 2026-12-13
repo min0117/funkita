@@ -703,3 +703,12 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 1.2 경쟁사 사진 — 세로 인물 사진이 잘리지 않도록 세로 비율 + 얼굴 기준 */
 .ov__comp img { aspect-ratio: 4 / 5; object-position: 50% 15%; }
 .ov__comp article:nth-child(2) img { object-position: 50% 55%; }
+
+/* 메인 하단 카피 — 얇게 */
+.hero__msg { font-weight: 400; font-size: clamp(13px, .95vw, 16px); letter-spacing: 0; }
+
+/* 메인 보조 글씨 — 레터링만 튀도록 얇고 차분하게 (흰색 대신 블루 그레이) */
+.hero__ui .hk, .hero__ui .hero__msg, .hero__ui .hero__scroll { text-shadow: none; color: rgba(16,42,70,.55); font-weight: 400; }
+.hero__ui .hk span { color: rgba(16,42,70,.45); }
+.hero__ui .hero__scroll i { background: rgba(16,42,70,.2); }
+.hero__ui .hero__scroll i::after { background: rgba(16,42,70,.55); }

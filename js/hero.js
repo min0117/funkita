@@ -28,16 +28,16 @@
   const pickImg = () => "hero-c";
   /* 사진 배치 : 인물 머리가 화면 위에서 약 20% 지점에 오도록 (원본 3072×2211, 머리 y≈569) */
   const setImg = () => {
-    const W = window.innerWidth, H = window.innerHeight, iw = 3072, ih = 2211, head = 569, cx = .66;
+    // 전신 + 다이빙대가 보이도록 사진 아래쪽을 화면 아래에 맞추고, 손끝(y≈523)~바닥이 화면 92%에 들어오게
+    const W = window.innerWidth, H = window.innerHeight, iw = 3072, ih = 2211, top = 523, cx = .655;
     const land = W > H;
-    const want = land ? .2 : .14;
-    let sc = Math.max(W / iw, (H * (1 - want)) / (ih - head));
-    let oy = want * H - head * sc;
-    if (oy + ih * sc < H) oy = H - ih * sc;
-    if (oy > 0) oy = 0;
-    const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .66 : .5) - iw * cx * sc));
-    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=hq4)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
+    let sc = Math.max(W / iw, H / ih, (H * .92) / (ih - top));
+    let oy = H - ih * sc;
+    if (oy + top * sc < H * .03) oy = H * .03 - top * sc;   // 낮은 화면에선 손끝·머리가 잘리지 않게
+    const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .68 : .55) - iw * cx * sc));
+    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=hq5)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
   };
+
   setImg();
 
   // 앞서 밀려오는 블루 물결 레이어
@@ -125,6 +125,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=hq4`;
+  im.src = `assets/images/${pickImg()}.jpg?v=hq5`;
   setTimeout(go, 2500);
 })();
