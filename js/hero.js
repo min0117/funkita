@@ -28,13 +28,13 @@
   const pickImg = () => "hero-c";
   /* 사진 배치 : 하늘을 왼쪽 · 위로 넓힌 원본(4222×2511)에서 인물이 화면 높이의 약 2/3 크기로, 아래쪽(다이빙대)은 화면 바닥에 */
   const setImg = () => {
-    const W = window.innerWidth, H = window.innerHeight, iw = 4222, ih = 2511, top = 823, cx = .749;
+    const W = window.innerWidth, H = window.innerHeight, iw = 3104, ih = 1936, top = 700, cx = .78;
     const land = W > H;
     const sc = Math.max(W / iw, H / ih, (H * (land ? .66 : .6)) / (ih - top));
     let oy = H - ih * sc;
     if (oy + top * sc < H * .03) oy = H * .03 - top * sc;
     const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .7 : .55) - iw * cx * sc));
-    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=sky2)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
+    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=new2)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
   };
 
   setImg();
@@ -124,6 +124,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=sky2`;
+  im.src = `assets/images/${pickImg()}.jpg?v=new2`;
   setTimeout(go, 2500);
 })();
