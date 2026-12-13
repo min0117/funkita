@@ -723,3 +723,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 
 /* 메인 레터링 살짝 위로 */
 .hero__title { top: 46%; }
+
+/* 1.1 브랜드 사진 — 세로 사진이라 얼굴이 잘리지 않게 */
+.ov__img { aspect-ratio: 2118 / 2400; max-height: 74vh; width: auto; }
+.ov__img img { object-position: 50% 0%; object-fit: cover; transform-origin: 50% 0%; }
