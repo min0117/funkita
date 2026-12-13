@@ -26,16 +26,15 @@
 
   // 원단 이미지 (가로 화면은 와이드)
   const pickImg = () => "hero-c";
-  /* 사진 배치 : 인물 머리가 화면 위에서 약 20% 지점에 오도록 (원본 3072×2211, 머리 y≈569) */
+  /* 사진 배치 : 하늘을 왼쪽 · 위로 넓힌 원본(4222×2511)에서 인물이 화면 높이의 약 2/3 크기로, 아래쪽(다이빙대)은 화면 바닥에 */
   const setImg = () => {
-    // 전신 + 다이빙대가 보이도록 사진 아래쪽을 화면 아래에 맞추고, 손끝(y≈523)~바닥이 화면 92%에 들어오게
-    const W = window.innerWidth, H = window.innerHeight, iw = 3072, ih = 2211, top = 523, cx = .655;
+    const W = window.innerWidth, H = window.innerHeight, iw = 4222, ih = 2511, top = 823, cx = .749;
     const land = W > H;
-    let sc = Math.max(W / iw, H / ih, (H * .92) / (ih - top));
+    const sc = Math.max(W / iw, H / ih, (H * (land ? .66 : .6)) / (ih - top));
     let oy = H - ih * sc;
-    if (oy + top * sc < H * .03) oy = H * .03 - top * sc;   // 낮은 화면에선 손끝·머리가 잘리지 않게
-    const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .68 : .55) - iw * cx * sc));
-    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=hq5)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
+    if (oy + top * sc < H * .03) oy = H * .03 - top * sc;
+    const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .7 : .55) - iw * cx * sc));
+    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=hq6)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
   };
 
   setImg();
@@ -125,6 +124,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=hq5`;
+  im.src = `assets/images/${pickImg()}.jpg?v=hq6`;
   setTimeout(go, 2500);
 })();

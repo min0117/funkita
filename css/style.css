@@ -720,3 +720,6 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 }
 /* 웹 속 캠페인 배너 — 포스터가 블루 배경과 구분되도록 흰 테두리 + 그림자 */
 .site__posters img { border: .45cqw solid #fff; box-shadow: 0 .8cqw 1.6cqw rgba(16,42,70,.28); }
+
+/* 메인 레터링 살짝 위로 */
+.hero__title { top: 46%; }
