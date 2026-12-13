@@ -738,3 +738,10 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .stories-room .label, .stories-room .label b, .stories-room .label b::after { color: rgba(255,255,255,.85); }
 .stories-room .body { color: rgba(255,255,255,.9); }
 .pkgs .pkg:nth-child(9) { grid-column: 4 / 10; margin-top: 8vh; }
+/* 팝업 스토어 캡션 — 검정 대신 흰 글자 + 하단 블루 그라데이션 */
+.expand__media { position: relative; }
+.expand__media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; background: linear-gradient(to top, rgba(31,66,100,.62), rgba(31,66,100,0)); pointer-events: none; }
+.expand__caption { color: #fff; }
+.expand__caption .label, .expand__caption .label b, .expand__caption .label b::after { color: rgba(255,255,255,.9); }
+.expand__caption h3 { color: #fff; }
+.expand__caption p:last-child { color: rgba(255,255,255,.85); opacity: 1; }
