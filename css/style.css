@@ -737,3 +737,4 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .ending { color: #fff; }
 .stories-room .label, .stories-room .label b, .stories-room .label b::after { color: rgba(255,255,255,.85); }
 .stories-room .body { color: rgba(255,255,255,.9); }
+.pkgs .pkg:nth-child(9) { grid-column: 4 / 10; margin-top: 8vh; }
