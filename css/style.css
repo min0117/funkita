@@ -732,3 +732,4 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 5.1 서체 — 상단 · 가운데 구분선 제거 */
 .specimens { border-top: 0; }
 .specimen + .specimen { border-left: 0; }
+.pc__dots { display: none; }
