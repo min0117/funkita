@@ -712,3 +712,11 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .hero__ui .hk span { color: rgba(16,42,70,.45); }
 .hero__ui .hero__scroll i { background: rgba(16,42,70,.2); }
 .hero__ui .hero__scroll i::after { background: rgba(16,42,70,.55); }
+
+/* 4.5 PC 웹 — 휴대폰이 웹 화면을 가리지 않게 옆으로 */
+@media (min-width: 1001px) {
+  .devices__stage { width: min(52vw, 92vh); }
+  .mobile { right: calc(-21% - 2.4vw); bottom: auto; top: 4%; width: 21%; }
+}
+/* 웹 속 캠페인 배너 — 포스터가 블루 배경과 구분되도록 흰 테두리 + 그림자 */
+.site__posters img { border: .45cqw solid #fff; box-shadow: 0 .8cqw 1.6cqw rgba(16,42,70,.28); }
