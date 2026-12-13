@@ -727,3 +727,4 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 /* 1.1 브랜드 사진 — 16:10 */
 .ov__img { aspect-ratio: 16 / 10; }
 .ov__img img { object-position: 50% 50%; object-fit: cover; }
+.ov__tr { display: block; margin-top: 6px; font-size: 12px; line-height: 1.5; letter-spacing: 0; color: var(--muted); font-weight: 400; }
