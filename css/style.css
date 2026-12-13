@@ -13,7 +13,7 @@
 /* ---------- Tokens ---------- */
 :root {
   --paper: #F4EDE3;          /* 아이보리 · 기본 바탕 */
-  --mblue: #8EAAB8;          /* 채도 낮은 블루 */
+  --mblue: #437FB0;          /* 메인 블루 (팔레트 #437FB0) */
   --mint: #AAC1BB;           /* 민트 */
   --paper-2: #E8E2D8;        /* 한 톤 짙은 면 */
   --ink: #1C2024;            /* 전시실(어두운 방) · 본문 */
@@ -733,3 +733,7 @@ a:hover .roll__c::before, a:hover .roll__c::after, button:hover .roll__c::before
 .specimens { border-top: 0; }
 .specimen + .specimen { border-left: 0; }
 .pc__dots { display: none; }
+/* 블루 섹션 글자 — #437FB0 위에서 흰색 */
+.ending { color: #fff; }
+.stories-room .label, .stories-room .label b, .stories-room .label b::after { color: rgba(255,255,255,.85); }
+.stories-room .body { color: rgba(255,255,255,.9); }
