@@ -34,7 +34,7 @@
     let oy = H - ih * sc;
     if (oy + top * sc < H * .03) oy = H * .03 - top * sc;
     const ox = Math.min(0, Math.max(W - iw * sc, W * (land ? .7 : .55) - iw * cx * sc));
-    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=new2)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
+    Object.assign(fill.style, { backgroundImage: `url(assets/images/${pickImg()}.jpg?v=new3)`, backgroundSize: `${iw * sc}px ${ih * sc}px`, backgroundPosition: `${ox}px ${oy}px` });
   };
 
   setImg();
@@ -124,6 +124,6 @@
   const go = () => { if (!started) { started = true; intro(); } };
   const im = new Image();
   im.onload = im.onerror = go;
-  im.src = `assets/images/${pickImg()}.jpg?v=new2`;
+  im.src = `assets/images/${pickImg()}.jpg?v=new3`;
   setTimeout(go, 2500);
 })();
